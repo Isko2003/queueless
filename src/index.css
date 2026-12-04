@@ -13,4 +13,6 @@
   --color-success: #16a34a;
   --color-warning: #f59e0b;
   --color-error: #dc2626;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
