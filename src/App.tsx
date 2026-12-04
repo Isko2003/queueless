@@ -1,8 +1,8 @@
 import { APP_NAME, APP_TAGLINE } from "@/constants/app";
 function App() {
   return (
-    <main>
-      <h1>{APP_NAME}</h1>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-2 bg-slate-50">
+      <h1 className="text-4xl font-bold text-indigo-600">{APP_NAME}</h1>
       <p>{APP_TAGLINE}</p>
     </main>
   );
