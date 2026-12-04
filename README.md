@@ -2,32 +2,27 @@
 
 Less Waiting. More Living.
 
-## Getting Started
-
-**Requirements:** Node.js 20.19+ or 22.12+
+🚧 In development. Phase 1 (project setup) complete.
 
 ## What is QueueLess?
 
-QueueLess is a smart reservation platform that simplifies appointment and queue management between various service businesses and their customers.
+QueueLess is a reservation platform that lets customers book appointments with service businesses and helps businesses manage those bookings.
 
 ## Tech Stack
 
-- React JS
+- React
 - TypeScript
 - Tailwind CSS
 - Vite
 
-## How you can run the project?
+## Getting Started
+
+**Requirements:** Node.js 20.19+ or 22.12+
 
 1. Install dependencies:
 
    ```bash
    npm install
-   ```
-
-   ```
-
-
    ```
 
 2. Create your local environment file:
@@ -37,8 +32,7 @@ QueueLess is a smart reservation platform that simplifies appointment and queue 
    ```
 
 3. Start the dev server:
+
    ```bash
    npm run dev
    ```
-
-🚧 In development. Phase 1 (project setup) complete.
