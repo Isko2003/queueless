@@ -1,22 +1,21 @@
-import { APP_NAME, APP_TAGLINE } from '@/constants/app'
-import { Button } from './components/ui/Button'
+import { useState } from 'react'
+import { Input } from '@/components/ui/Input'
 
 function App() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-2 bg-background text-foreground">
-      <h1 className="text-4xl font-bold text-primary">{APP_NAME}</h1>
-      <p className="text-center text-xl text-muted">{APP_TAGLINE}</p>
+  const [email, setEmail] = useState('')
+  const error = email && !email.includes('@') ? 'Düzgün email daxil edin' : undefined
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => console.log('clicked')}>Primary</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="ghost" size="sm">
-          Ghost sm
-        </Button>
-        <Button size="lg">Large</Button>
-        <Button disabled>Disabled</Button>
-        <Button className="bg-error">Override</Button>
-      </div>
+  return (
+    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 bg-background text-foreground">
+      <Input
+        label="Email"
+        type="email"
+        placeholder="you@example.com"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        error={error}
+      />
+      <p className="text-sm text-muted">Uzunluq: {email.length}</p>
     </main>
   )
 }
