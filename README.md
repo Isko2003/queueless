@@ -1,10 +1,10 @@
+# QueueLess
+
+Less Waiting. More Living.
+
 ## Getting Started
 
 **Requirements:** Node.js 20.19+ or 22.12+
-
-## Project Name and Tagline
-
-QueueLess - Less Waiting. More Living.
 
 ## What is QueueLess?
 
