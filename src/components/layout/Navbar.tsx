@@ -53,11 +53,7 @@ export function Navbar() {
           <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
             {NAV_LINKS.map((item) => (
               <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  className={navLinkClass}
-                  onClick={() => setIsOpen((open) => !open)}
-                >
+                <NavLink to={item.to} className={navLinkClass} onClick={() => setIsOpen(false)}>
                   {item.label}
                 </NavLink>
               </li>
