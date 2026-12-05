@@ -1,31 +1,10 @@
-import {
-  Camera,
-  Dumbbell,
-  Flower2,
-  LayoutGrid,
-  Scissors,
-  Smile,
-  Sparkles,
-  Stethoscope,
-  type LucideIcon,
-} from 'lucide-react'
-import { CATEGORIES, type CategorySlug } from '@/features/businesses/categories'
+import { CATEGORIES } from '@/features/businesses/categories'
 import { Section } from '@/components/layout/Section'
 import { Link } from 'react-router'
 import { ROUTES } from '@/constants/routes'
 import { buildExploreSearch } from '@/features/businesses/explore-search'
 import { Card } from '@/components/ui/Card'
-
-const CATEGORY_ICONS: Record<CategorySlug, LucideIcon> = {
-  'barber-shops': Scissors,
-  'beauty-salons': Sparkles,
-  'medical-clinics': Stethoscope,
-  'dental-clinics': Smile,
-  'fitness-centers': Dumbbell,
-  'massage-centers': Flower2,
-  'photography-studios': Camera,
-  'other-services': LayoutGrid,
-}
+import { CATEGORY_ICONS } from '@/features/businesses/category-icons'
 
 export function CategoriesSection() {
   return (
