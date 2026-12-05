@@ -13,5 +13,5 @@ export function buildExploreSearch(search: ExploreSearch): string {
   if (location) params.set('location', location)
 
   const result = params.toString()
-  return result ? `${result}` : ''
+  return result ? `?${result}` : ''
 }
