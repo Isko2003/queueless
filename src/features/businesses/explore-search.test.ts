@@ -8,9 +8,9 @@ describe('buildExploreSearch', () => {
 
   const cases: { name: string; input: ExploreSearch; expected: string }[] = [
     {
-      name: 'query and location',
-      input: { query: 'barber', location: 'Baku' },
-      expected: '?query=barber&location=Baku',
+      name: 'query, location and category together',
+      input: { query: 'barber', location: 'Baku', category: 'barber-shops' },
+      expected: '?query=barber&location=Baku&category=barber-shops',
     },
     {
       name: 'trimmed value with special characters',

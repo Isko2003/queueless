@@ -123,6 +123,8 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Production SPA rewrite configuration for Vercel (Phase 12).
 - Booking route decision: `/booking/:businessId` or `/business/:slug/book` (before Phase 7).
 - Phase 3 final checks: contrast measurements, search URL cases, `bg-gradient-to-b` behaviour.
+- Business cards link to `ROUTES.business(slug)`, which is a 404 until Phase 6 adds the details page.
+- Replace `DEMO_BUSINESSES` with database data in Phase 6.
 
 ## 13. Decision log
 
@@ -133,3 +135,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Inter is self-hosted through Fontsource.
 - `tailwind-merge` v3 is used with Tailwind v4.
 - Vitest is used for unit tests.
+- 2026-12-05: Business cards live in `features/businesses`. Card visuals are generated from category icons for now. Photography is evaluated in the Landing Visual Upgrade.
