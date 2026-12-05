@@ -1,0 +1,135 @@
+# QueueLess: Roadmap and Development Standards
+
+> Living document. Update it whenever a decision changes. Last updated: 2026-12-05.
+
+## 1. Quality bar
+
+QueueLess is built as a polished, production-quality SaaS platform for a professional portfolio, not as a tutorial project. In practice:
+
+- A consistent design system (tokens and shared components).
+- Complete UI states: loading, empty, error and success.
+- Accessible by default: keyboard, visible focus, contrast, semantic HTML.
+- Verified engineering: strict TypeScript, tests for core logic, database-enforced integrity, Row Level Security.
+- Honest documentation: implemented and planned features are clearly separated, and demo content is labelled.
+
+## 2. Roadmapgit branch --show-current
+
+The original 12 phases are unchanged. Every phase ends with a design checkpoint (section 3.1).
+
+| Phase | Scope                                                           | Status                                   |
+| ----- | --------------------------------------------------------------- | ---------------------------------------- |
+| 1     | Project initialization                                          | Done                                     |
+| 2     | Design system                                                   | Done                                     |
+| 3     | Landing page (10 sections)                                      | In progress, then Landing Visual Upgrade |
+| 4     | Authentication                                                  | Planned                                  |
+| 5     | Database                                                        | Planned                                  |
+| 6     | Business discovery                                              | Planned                                  |
+| 7     | Booking engine                                                  | Planned                                  |
+| 8     | Customer dashboard                                              | Planned                                  |
+| 9     | Business dashboard                                              | Planned                                  |
+| 10    | Advanced features (waiting list, realtime, rescheduling, email) | Planned                                  |
+| 11    | Quality assurance                                               | Planned                                  |
+| 12    | Deployment                                                      | Planned                                  |
+
+Phase 3 sections: Navbar (done in Phase 2), Hero, Search, How It Works and Popular Categories (functional baseline implemented). Remaining: Featured Businesses, Why QueueLess, Benefits for Business Owners, Call to Action, Footer. Then the Landing Visual Upgrade, the final checklist, and the merge.
+
+## 3. Process additions (approved 2026-12-05)
+
+### 3.1 Design checkpoint (end of every phase)
+
+Review the UI at 375px, 768px and 1280px:
+
+- [ ] Spacing and alignment are consistent (vertical rhythm, container widths).
+- [ ] Typography scale and hierarchy are clear (one `h1` per page, logical heading levels).
+- [ ] Visual hierarchy: the primary action is obvious on every screen.
+- [ ] Hover, focus-visible and disabled states exist and look intentional.
+- [ ] Responsive behaviour is designed for each width, not just shrunk.
+- [ ] Loading, empty and error states are present where data is involved.
+- [ ] Contrast of normal text is at least 4.5:1.
+- [ ] No console errors or warnings.
+
+### 3.2 Landing Visual Upgrade
+
+A separate step after all 10 landing sections exist and before the Phase 3 merge. Scope: consistent section rhythm and backgrounds, typography polish, the hero preview (section 7), imagery (section 5), scroll-reveal and hover interactions (section 4), responsive refinement, an accessibility pass. No new functionality.
+
+## 4. Motion standards
+
+Principle: motion guides attention and gives feedback. Content must never depend on it.
+
+- Allowed: scroll-reveal (once per element), staggered entrances, hover and focus transitions, small state transitions.
+- Not allowed: looping or autoplaying animation, parallax, scroll-jacking, long animations.
+- Animate `opacity` and `transform` only. Do not animate layout properties (`width`, `height`, `top`).
+- Guideline values: hover 150-200ms; reveal 400-500ms; movement of at most 16-24px; ease-out; stagger of 60-100ms between items.
+- `prefers-reduced-motion`: no movement, content visible immediately. Verify in DevTools: Rendering panel, "Emulate CSS media feature prefers-reduced-motion".
+- Content must never stay hidden if an animation fails to run.
+
+Tooling decision rule: CSS first (Tailwind transitions plus a small `IntersectionObserver` hook). Adopt Motion for React only if we need exit animations (modals, toasts, route transitions), layout animations, gesture-driven interactions or orchestration that CSS would make significantly longer or less accessible. The decision is recorded in section 13.
+
+## 5. Imagery and assets
+
+- Use only original assets or properly licensed images. Verify the licence terms at the time of use.
+- Record every asset in `docs/ASSETS.md`: file, source URL, author, licence, date, modifications.
+- Provide explicit `width` and `height` (prevents layout shift), `loading="lazy"` below the fold, modern formats and responsive sizes. Target under 200 KB per image unless justified.
+- Meaningful `alt` text for content images. Empty `alt=""` for decorative images.
+
+## 6. Demo data
+
+- Demo businesses and content are clearly labelled in the UI (a visible "Demo" label or note).
+- In code, demo data lives in files and constants with a `demo` or `DEMO_` prefix. In the database it lives in `supabase/seed.sql` with a header comment.
+- Fictional names only. Use `example.com` for emails. Do not present invented ratings or testimonials as real.
+
+## 7. Hero preview
+
+An illustrative booking interface built from our own React components. It is decorative: not interactive, hidden from assistive technology (`aria-hidden`), not focusable, and never presented as a working booking interface. No fake user counts or testimonials.
+
+## 8. Design references
+
+Linear, Cal.com and Calendly are references for visual quality, typography, spacing, interactions and UX decisions. We study the principles and never copy layouts, copy, assets or brand identity.
+
+## 9. Engineering conventions
+
+- UI text is English. Code is English. Mentoring communication is Azerbaijani.
+- i18n-ready habits: no concatenated sentences, `Intl`-based formatting helpers, list content stored as data, no fixed-width text containers.
+- Components use semantic tokens only (`bg-primary`), never raw palette classes (`bg-indigo-600`).
+- Components use named exports. Pages use default exports. Classes are composed with `cn()`.
+- Component props extend native element props. Variants use union types with `Record` maps.
+- Dependency direction: `pages` to `features` to shared code. Page-specific components live next to the page.
+- Routes come from the `ROUTES` constant.
+- TypeScript is strict. No `any`. Avoid `as` assertions.
+- Accessibility baseline: semantic HTML, labelled form fields, `aria-label` on icon-only buttons, visible focus.
+- Only `VITE_` public values reach the browser. Secrets never enter the frontend.
+- Git: Conventional Commits, one branch per phase, LF line endings.
+- Pure logic is unit-tested with Vitest.
+
+## 10. Change control
+
+- A new dependency needs: its purpose, alternatives considered, and a decision-log entry.
+- Existing components are rewritten only for a stated reason.
+
+## 11. Definition of done (per task)
+
+- [ ] `npm run format`, `npm run lint`, `npm run test:run` and `npm run build` all pass.
+- [ ] No console errors. Keyboard check done.
+- [ ] Design checkpoint done if the task ends a phase.
+- [ ] This document is updated if a standard changed.
+- [ ] Commits are small, use Conventional Commits, and are pushed.
+
+## 12. Known follow-ups
+
+- `/login` and `/register` routes (Phase 4). Hero links currently lead to a 404.
+- The `?role=business-owner` URL contract: define it once, validate it with Zod, map it to `UserRole`.
+- Tighten `ExploreSearch.category` to `CategorySlug` when URL parsing is added (Phase 6).
+- Navbar: close on `Escape` and manage focus (Phase 11).
+- Production SPA rewrite configuration for Vercel (Phase 12).
+- Booking route decision: `/booking/:businessId` or `/business/:slug/book` (before Phase 7).
+- Phase 3 final checks: contrast measurements, search URL cases, `bg-gradient-to-b` behaviour.
+
+## 13. Decision log
+
+- 2026-12-05: Design checkpoints and the Landing Visual Upgrade approved.
+- 2026-12-05: UI language is English. Mentoring communication is Azerbaijani.
+- 2026-12-05: Motion library not yet adopted. CSS-first, decision rule in section 4.
+- React Router in declarative mode (TanStack Query will be the data layer).
+- Inter is self-hosted through Fontsource.
+- `tailwind-merge` v3 is used with Tailwind v4.
+- Vitest is used for unit tests.
