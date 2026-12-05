@@ -62,6 +62,8 @@ Principle: motion guides attention and gives feedback. Content must never depend
 - Guideline values: hover 150-200ms; reveal 400-500ms; movement of at most 16-24px; ease-out; stagger of 60-100ms between items.
 - `prefers-reduced-motion`: no movement, content visible immediately. Verify in DevTools: Rendering panel, "Emulate CSS media feature prefers-reduced-motion".
 - Content must never stay hidden if an animation fails to run.
+- Prefer `opacity` and `transform`. Cheap paint properties (`color`, `background-color`, `border-color`, `box-shadow`) are acceptable for hover and focus feedback. Do not animate layout properties (`width`, `height`, `top`, `margin`).
+- Movement (translate, scale) is wrapped in `motion-safe:`.
 
 Tooling decision rule: CSS first (Tailwind transitions plus a small `IntersectionObserver` hook). Adopt Motion for React only if we need exit animations (modals, toasts, route transitions), layout animations, gesture-driven interactions or orchestration that CSS would make significantly longer or less accessible. The decision is recorded in section 13.
 
@@ -100,6 +102,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Only `VITE_` public values reach the browser. Secrets never enter the frontend.
 - Git: Conventional Commits, one branch per phase, LF line endings.
 - Pure logic is unit-tested with Vitest.
+- Clickable cards use the stretched-link pattern: one real link on the heading, an `::after` overlay, and a focus ring on the card via `has-[:focus-visible]`.
 
 ## 10. Change control
 
@@ -125,6 +128,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Phase 3 final checks: contrast measurements, search URL cases, `bg-gradient-to-b` behaviour.
 - Business cards link to `ROUTES.business(slug)`, which is a 404 until Phase 6 adds the details page.
 - Replace `DEMO_BUSINESSES` with database data in Phase 6.
+- `getCategoryName` throws on an unknown slug. When categories come from the database (Phase 6), validate and map at the data boundary instead of inside components.
 
 ## 13. Decision log
 
