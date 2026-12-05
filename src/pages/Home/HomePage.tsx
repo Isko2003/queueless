@@ -1,10 +1,9 @@
-import { APP_NAME, APP_TAGLINE } from '@/constants/app'
+import { HeroSection } from './sections/HeroSection'
 
 export default function HomePage() {
   return (
     <div>
-      <h1>{APP_NAME}</h1>
-      <p>{APP_TAGLINE}</p>
+      <HeroSection />
     </div>
   )
 }
