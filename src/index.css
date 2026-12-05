@@ -15,6 +15,9 @@
   --color-success: #16a34a;
   --color-warning: #f59e0b;
   --color-error: #dc2626;
+  --color-success-strong: #166534;
+  --color-warning-strong: #92400e;
+  --color-error-strong: #b91c1c;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
