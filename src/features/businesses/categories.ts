@@ -10,3 +10,9 @@ export const CATEGORIES = [
 ] as const
 
 export type CategorySlug = (typeof CATEGORIES)[number]['slug']
+
+export function getCategoryName(slug: CategorySlug): string {
+  const category = CATEGORIES.find((c) => c.slug === slug)
+  if (!category) throw new Error(`Unknown category slug: ${slug}`)
+  return category.name
+}
