@@ -2,7 +2,7 @@
 
 Less Waiting. More Living.
 
-🚧 In development. Phase 1 (project setup) complete.
+🚧 In development. Phase 2 (design system) complete.
 
 ## What is QueueLess?
 
@@ -14,6 +14,9 @@ QueueLess is a reservation platform that lets customers book appointments with s
 - TypeScript
 - Tailwind CSS
 - Vite
+- React Router
+- Lucide
+- Inter (Fontsource)
 
 ## Getting Started
 
