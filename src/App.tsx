@@ -1,22 +1,18 @@
-import { useState } from 'react'
-import { Input } from '@/components/ui/Input'
+import { Route, Routes } from 'react-router'
+import RootLayout from '@/components/layout/RootLayout'
+import HomePage from '@/pages/Home/HomePage'
+import ExplorePage from '@/pages/Explore/ExplorePage'
+import NotFoundPage from './pages/NotFound/NotFoundPage'
 
 function App() {
-  const [email, setEmail] = useState('')
-  const error = email && !email.includes('@') ? 'Düzgün email daxil edin' : undefined
-
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 bg-background text-foreground">
-      <Input
-        label="Email"
-        type="email"
-        placeholder="you@example.com"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        error={error}
-      />
-      <p className="text-sm text-muted">Uzunluq: {email.length}</p>
-    </main>
+    <Routes>
+      <Route element={<RootLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="explore" element={<ExplorePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
