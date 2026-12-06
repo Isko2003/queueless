@@ -1,4 +1,5 @@
 import { Section } from '@/components/layout/Section'
+import { Reveal } from '@/components/ui/Reveal'
 import { CalendarCheck, CircleCheck, Search, type LucideIcon } from 'lucide-react'
 
 interface HowItWorksStep {
@@ -32,7 +33,7 @@ export function HowItWorksSection() {
       description="Booking an appointment takes three simple steps."
       className="border-y border-border bg-surface"
     >
-      <div className="relative">
+      <Reveal className="relative">
         <div
           aria-hidden="true"
           className="absolute top-7 right-[calc((100%-4rem)/6)] left-[calc((100%-4rem)/6)] hidden border-t-2 border-dashed border-primary/30 md:block"
@@ -63,7 +64,7 @@ export function HowItWorksSection() {
             )
           })}
         </ol>
-      </div>
+      </Reveal>
     </Section>
   )
 }

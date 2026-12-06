@@ -1,4 +1,6 @@
 import { Section } from '@/components/layout/Section'
+import { Reveal } from '@/components/ui/Reveal'
+import { STAGGER_MS } from '@/constants/motion'
 import {
   Bell,
   CalendarCheck,
@@ -55,17 +57,19 @@ export function WhyQueueLessSection() {
       description="Built to make booking simple for customers and reliable for businesses."
     >
       <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map((feature) => {
+        {FEATURES.map((feature, index) => {
           const Icon = feature.icon
           return (
-            <li key={feature.title} className="flex gap-4">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Icon size={22} />
-              </span>
-              <div>
-                <h3 className="font-semibold">{feature.title}</h3>
-                <p className="mt-1 text-sm text-foreground/70">{feature.description}</p>
-              </div>
+            <li key={feature.title}>
+              <Reveal delay={index * STAGGER_MS} className="flex gap-4">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Icon size={22} />
+                </span>
+                <div>
+                  <h3 className="font-semibold">{feature.title}</h3>
+                  <p className="mt-1 text-sm text-foreground/70">{feature.description}</p>
+                </div>
+              </Reveal>
             </li>
           )
         })}

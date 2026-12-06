@@ -1,6 +1,8 @@
 import { Section } from '@/components/layout/Section'
 import { Badge } from '@/components/ui/Badge'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { Reveal } from '@/components/ui/Reveal'
+import { STAGGER_MS } from '@/constants/motion'
 import { ROUTES } from '@/constants/routes'
 import { BusinessCard } from '@/features/businesses/components/BusinessCard'
 import { DEMO_BUSINESSES } from '@/features/businesses/demo-businesses'
@@ -18,9 +20,11 @@ export function FeaturedBusinessesSection() {
       </div>
 
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {DEMO_BUSINESSES.map((business) => (
+        {DEMO_BUSINESSES.map((business, index) => (
           <li key={business.slug}>
-            <BusinessCard business={business} />
+            <Reveal delay={index * STAGGER_MS} className="h-full">
+              <BusinessCard business={business} />
+            </Reveal>
           </li>
         ))}
       </ul>
