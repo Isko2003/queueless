@@ -27,7 +27,11 @@ const STEPS: HowItWorksStep[] = [
 
 export function HowItWorksSection() {
   return (
-    <Section heading="How It Works" description="Booking an appointment takes three simple steps.">
+    <Section
+      heading="How It Works"
+      description="Booking an appointment takes three simple steps."
+      className="border-y border-border bg-surface"
+    >
       <ol className="grid gap-8 md:grid-cols-3">
         {STEPS.map((step, index) => {
           const Icon = step.icon

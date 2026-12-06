@@ -7,7 +7,7 @@ export function CtaSection() {
   const headingId = useId()
 
   return (
-    <section aria-labelledby={headingId} className="pb-16 sm:pb-20">
+    <section aria-labelledby={headingId} className="pb-12 sm:pb-16">
       <Container>
         <div className="rounded-2xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12 sm:py-16">
           <h2

@@ -13,7 +13,7 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-0 size-96 rounded-full bg-secondary/20 blur-3xl"
       />
-      <Container className="relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-28">
+      <Container className="relative grid items-center gap-12 pt-12 pb-10 sm:pt-20 sm:pb-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pt-24 lg:pb-14">
         <div className="text-center lg:text-left">
           <h1
             id="hero-heading"
