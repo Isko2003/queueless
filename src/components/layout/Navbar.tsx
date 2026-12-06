@@ -1,11 +1,11 @@
-import { APP_NAME } from '@/constants/app'
 import { NAV_LINKS } from '@/constants/navigation'
 import { cn } from '@/lib/cn'
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { NavLink } from 'react-router'
 import { Button } from '../ui/Button'
 import { Menu, X } from 'lucide-react'
 import { Container } from './Container'
+import { Logo } from './Logo'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -17,12 +17,10 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface/80 backdrop-blur-md">
       <nav aria-label="Main">
         <Container className="flex items-center justify-between py-3">
-          <Link to="/" className="text-lg font-bold text-primary">
-            {APP_NAME}
-          </Link>
+          <Logo />
 
           <ul className="hidden items-center gap-6 md:flex">
             {NAV_LINKS.map((item) => (
