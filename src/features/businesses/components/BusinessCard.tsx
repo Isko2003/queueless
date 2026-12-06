@@ -16,12 +16,18 @@ export function BusinessCard({ business }: BusinessCardProps) {
 
   return (
     <Card className="group relative flex h-full flex-col overflow-hidden p-0 transition duration-200 ease-out hover:shadow-md has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary motion-safe:hover:-translate-y-0.5">
-      <div className="flex h-36 items-center justify-center bg-linear-to-br from-primary/15 to-secondary/10">
-        <Icon size={44} className="text-primary" />
+      <div className="relative flex h-36 items-center justify-center overflow-hidden bg-linear-to-br from-primary/15 to-secondary/10">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(var(--color-primary)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent)] bg-size-[16px_16px] opacity-30"
+        />
+        <span className="relative flex size-16 items-center justify-center rounded-2xl bg-surface shadow-sm">
+          <Icon size={32} className="text-primary" />
+        </span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <Badge className="self-start">{getCategoryName(business.categorySlug)}</Badge>
-        <h3 className="text-lg font-semibold">
+        <h3 className="line-clamp-2 min-h-[2lh] text-lg font-semibold">
           <Link
             to={ROUTES.business(business.slug)}
             className="after:absolute after:inset-0 focus-visible:outline-hidden"
