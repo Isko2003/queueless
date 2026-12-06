@@ -53,7 +53,6 @@ export function WhyQueueLessSection() {
     <Section
       heading="Why QueueLess?"
       description="Built to make booking simple for customers and reliable for businesses."
-      className="border-y border-border bg-surface"
     >
       <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map((feature) => {

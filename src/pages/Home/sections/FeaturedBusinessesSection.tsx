@@ -10,10 +10,11 @@ export function FeaturedBusinessesSection() {
     <Section
       heading="Featured Businesses"
       description="A preview of how businesses appear on QueueLess."
+      className="border-y border-border bg-surface"
     >
-      <div className="mb-6 flex items-center gap-2">
+      <div className="mb-8 flex items-center justify-center gap-2 text-sm text-foreground/70">
         <Badge variant="warning">Demo</Badge>
-        <p className="text-sm">Sample businesses for demonstration. All names are fictional.</p>
+        <p>Sample businesses for demonstration. All names are fictional.</p>
       </div>
 
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

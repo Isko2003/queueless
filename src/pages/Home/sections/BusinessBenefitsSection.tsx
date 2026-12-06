@@ -27,7 +27,10 @@ export function BusinessBenefitsSection() {
   const headingId = useId()
 
   return (
-    <section aria-labelledby={headingId} className="py-12 sm:py-16">
+    <section
+      aria-labelledby={headingId}
+      className="border-y border-border bg-surface py-12 sm:py-16"
+    >
       <Container className="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <h2 id={headingId} className="text-3xl font-bold tracking-tight text-balance">
