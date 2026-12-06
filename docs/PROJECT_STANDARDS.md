@@ -129,6 +129,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Business cards link to `ROUTES.business(slug)`, which is a 404 until Phase 6 adds the details page.
 - Replace `DEMO_BUSINESSES` with database data in Phase 6.
 - `getCategoryName` throws on an unknown slug. When categories come from the database (Phase 6), validate and map at the data boundary instead of inside components.
+- Before deployment (Phase 12), audit all landing page copy: every claim must describe a feature that exists.
 
 ## 13. Decision log
 
