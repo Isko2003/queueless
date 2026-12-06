@@ -32,21 +32,38 @@ export function HowItWorksSection() {
       description="Booking an appointment takes three simple steps."
       className="border-y border-border bg-surface"
     >
-      <ol className="grid gap-8 md:grid-cols-3">
-        {STEPS.map((step, index) => {
-          const Icon = step.icon
-          return (
-            <li key={step.title} className="flex flex-col items-center text-center">
-              <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Icon size={28} />
-              </span>
-              <p className="mt-4 text-sm font-semibold text-primary">Step {index + 1}</p>
-              <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
-              <p className="mt-2 text-foreground/70">{step.description}</p>
-            </li>
-          )
-        })}
-      </ol>
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="absolute top-7 right-[calc((100%-4rem)/6)] left-[calc((100%-4rem)/6)] hidden border-t-2 border-dashed border-primary/30 md:block"
+        />
+        <ol className="relative grid md:grid-cols-3 md:gap-8">
+          {STEPS.map((step, index) => {
+            const Icon = step.icon
+            return (
+              <li
+                key={step.title}
+                className="relative flex gap-4 pb-10 last:pb-0 md:flex-col md:items-center md:pb-0 md:text-center"
+              >
+                {index < STEPS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-14 bottom-0 left-7 w-px -translate-x-1/2 bg-primary/30 md:hidden"
+                  />
+                )}
+                <span className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
+                  <Icon size={26} />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-primary">Step {index + 1}</p>
+                  <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-foreground/70">{step.description}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
     </Section>
   )
 }
