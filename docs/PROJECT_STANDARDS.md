@@ -141,3 +141,5 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - `tailwind-merge` v3 is used with Tailwind v4.
 - Vitest is used for unit tests.
 - 2026-12-05: Business cards live in `features/businesses`. Card visuals are generated from category icons for now. Photography is evaluated in the Landing Visual Upgrade.
+- 2026-12-06: Motion library not adopted for the landing page. Revisit in Phase 8-9 for exit and layout animations.
+- 2026-12-06: No stock photography in Phase 3. Hero uses an illustrative component preview, business cards use generated visuals.
