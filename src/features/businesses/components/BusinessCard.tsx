@@ -27,7 +27,7 @@ export function BusinessCard({ business }: BusinessCardProps) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <Badge className="self-start">{getCategoryName(business.categorySlug)}</Badge>
-        <h3 className="line-clamp-2 min-h-[2lh] text-lg font-semibold">
+        <h3 className="line-clamp-2 text-lg font-semibold">
           <Link
             to={ROUTES.business(business.slug)}
             className="after:absolute after:inset-0 focus-visible:outline-hidden"
