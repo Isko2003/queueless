@@ -23,7 +23,7 @@ export function HeroSection() {
           <ButtonLink to={ROUTES.explore} size="lg">
             Explore Businesses
           </ButtonLink>
-          <ButtonLink to={`${ROUTES.register}?role=business-owner`} variant="outline" size="lg">
+          <ButtonLink to={`${ROUTES.registerAsBusinessOwner}`} variant="outline" size="lg">
             List Your Business
           </ButtonLink>
         </div>
