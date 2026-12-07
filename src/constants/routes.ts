@@ -1,8 +1,11 @@
+export const ROLE_QUERY_PARAM = 'role'
+export const BUSINESS_OWNER_QUERY_VALUE = 'business-owner'
+
 export const ROUTES = {
   home: '/',
   explore: '/explore',
   login: '/login',
   register: '/register',
   business: (slug: string) => `/business/${encodeURIComponent(slug)}`,
-  registerAsBusinessOwner: '/register?role=business-owner',
+  registerAsBusinessOwner: `/register?${ROLE_QUERY_PARAM}=${BUSINESS_OWNER_QUERY_VALUE}`,
 } as const
