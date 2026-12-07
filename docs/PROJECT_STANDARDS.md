@@ -16,20 +16,20 @@ QueueLess is built as a polished, production-quality SaaS platform for a profess
 
 The original 12 phases are unchanged. Every phase ends with a design checkpoint (section 3.1).
 
-| Phase | Scope                                                           | Status                                   |
-| ----- | --------------------------------------------------------------- | ---------------------------------------- |
-| 1     | Project initialization                                          | Done                                     |
-| 2     | Design system                                                   | Done                                     |
-| 3     | Landing page (10 sections)                                      | In progress, then Landing Visual Upgrade |
-| 4     | Authentication                                                  | Planned                                  |
-| 5     | Database                                                        | Planned                                  |
-| 6     | Business discovery                                              | Planned                                  |
-| 7     | Booking engine                                                  | Planned                                  |
-| 8     | Customer dashboard                                              | Planned                                  |
-| 9     | Business dashboard                                              | Planned                                  |
-| 10    | Advanced features (waiting list, realtime, rescheduling, email) | Planned                                  |
-| 11    | Quality assurance                                               | Planned                                  |
-| 12    | Deployment                                                      | Planned                                  |
+| Phase | Scope                                                           | Status      |
+| ----- | --------------------------------------------------------------- | ----------- |
+| 1     | Project initialization                                          | Done        |
+| 2     | Design system                                                   | Done        |
+| 3     | Landing page (10 sections)                                      | Done        |
+| 4     | Authentication                                                  | In Progress |
+| 5     | Database                                                        | Planned     |
+| 6     | Business discovery                                              | Planned     |
+| 7     | Booking engine                                                  | Planned     |
+| 8     | Customer dashboard                                              | Planned     |
+| 9     | Business dashboard                                              | Planned     |
+| 10    | Advanced features (waiting list, realtime, rescheduling, email) | Planned     |
+| 11    | Quality assurance                                               | Planned     |
+| 12    | Deployment                                                      | Planned     |
 
 Phase 3 sections: Navbar (done in Phase 2), Hero, Search, How It Works and Popular Categories (functional baseline implemented). Remaining: Featured Businesses, Why QueueLess, Benefits for Business Owners, Call to Action, Footer. Then the Landing Visual Upgrade, the final checklist, and the merge.
 

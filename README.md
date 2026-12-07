@@ -39,3 +39,7 @@ QueueLess is a reservation platform that lets customers book appointments with s
    ```bash
    npm run dev
    ```
+
+## Status
+
+Phase 3 (landing page) complete
