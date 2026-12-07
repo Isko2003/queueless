@@ -16,7 +16,7 @@ export function CtaSection() {
           >
             Ready to spend less time waiting?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-balance text-primary-foreground/80">
+          <p className="mx-auto mt-4 max-w-xl text-balance text-primary-foreground/90">
             Find a business and book your next appointment, or bring your own business to QueueLess.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
