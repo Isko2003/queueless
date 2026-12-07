@@ -1,0 +1,9 @@
+import { requireEnv } from './require-env'
+
+export const env = {
+  supabaseUrl: requireEnv('VITE_SUPABASE_URL', import.meta.env.VITE_SUPABASE_URL),
+  supabasePublishableKey: requireEnv(
+    'VITE_SUPABASE_PUBLISHABLE_KEY',
+    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+  ),
+}
