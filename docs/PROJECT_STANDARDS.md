@@ -130,6 +130,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Replace `DEMO_BUSINESSES` with database data in Phase 6.
 - `getCategoryName` throws on an unknown slug. When categories come from the database (Phase 6), validate and map at the data boundary instead of inside components.
 - Before deployment (Phase 12), audit all landing page copy: every claim must describe a feature that exists.
+- Email confirmation is OFF for development. Enable it with a real SMTP provider before deployment (Phase 12).
 
 ## 13. Decision log
 
