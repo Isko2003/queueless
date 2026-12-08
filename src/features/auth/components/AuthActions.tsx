@@ -2,9 +2,11 @@ import { Button } from '@/components/ui/Button'
 import { useAuth } from '../use-auth'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ROUTES } from '@/constants/routes'
+import { useProfile } from '../use-profile'
 
 export function AuthActions() {
   const { user, isLoading, signOut } = useAuth()
+  const { data: profile } = useProfile()
 
   async function handleSignOut() {
     try {
@@ -25,9 +27,14 @@ export function AuthActions() {
 
   if (user) {
     return (
-      <Button variant="outline" size="sm" onClick={() => void handleSignOut()}>
-        Sign out
-      </Button>
+      <>
+        <span className="hidden max-w-40 truncate text-sm text-foreground/70 lg:inline">
+          {profile ? (profile.full_name ?? profile.email) : ''}
+        </span>
+        <Button variant="outline" size="sm" onClick={() => void handleSignOut()}>
+          Sign out
+        </Button>
+      </>
     )
   }
 
