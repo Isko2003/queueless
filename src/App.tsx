@@ -1,11 +1,17 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import RootLayout from '@/app/RootLayout'
 import HomePage from '@/pages/Home/HomePage'
 import ExplorePage from '@/pages/Explore/ExplorePage'
 import NotFoundPage from './pages/NotFound/NotFoundPage'
-import RegisterPage from './pages/Register/RegisterPage'
 import { GuestOnlyRoute } from './features/auth/components/GuestOnlyRoute'
-import LoginPage from './pages/Login/LoginPage'
+import { ProtectedRoute } from './features/auth/components/ProtectedRoute'
+import { RoleRoute } from './features/auth/components/RoleRoute'
+
+const LoginPage = lazy(() => import('@/pages/Login/LoginPage'))
+const RegisterPage = lazy(() => import('@/pages/Register/RegisterPage'))
+const DashboardPage = lazy(() => import('@/pages/Dashboard/DashboardPage'))
+const BusinessDashboardPage = lazy(() => import('@/pages/BusinessDashboard/BusinessDashboardPage'))
 
 function App() {
   return (
@@ -16,6 +22,14 @@ function App() {
         <Route element={<GuestOnlyRoute />}>
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
+        </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route element={<RoleRoute allow="customer" />}>
+            <Route path="dashboard" element={<DashboardPage />} />
+          </Route>
+          <Route element={<RoleRoute allow="business_owner" />}>
+            <Route path="business-dashboard" element={<BusinessDashboardPage />} />
+          </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
