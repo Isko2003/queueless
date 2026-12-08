@@ -8,4 +8,6 @@ export const ROUTES = {
   register: '/register',
   business: (slug: string) => `/business/${encodeURIComponent(slug)}`,
   registerAsBusinessOwner: `/register?${ROLE_QUERY_PARAM}=${BUSINESS_OWNER_QUERY_VALUE}`,
+  dashboard: '/dashboard',
+  businessDashboard: '/business-dashboard',
 } as const
