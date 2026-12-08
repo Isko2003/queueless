@@ -1,11 +1,15 @@
 import { NAV_LINKS } from '@/constants/navigation'
 import { cn } from '@/lib/cn'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { Button } from '../ui/Button'
 import { Menu, X } from 'lucide-react'
 import { Container } from './Container'
 import { Logo } from './Logo'
+
+interface NavbarProps {
+  actions?: ReactNode
+}
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -13,24 +17,28 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'text-primary' : 'text-muted',
   )
 
-export function Navbar() {
+export function Navbar({ actions }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/80 backdrop-blur-md">
       <nav aria-label="Main">
         <Container className="flex items-center justify-between py-3">
-          <Logo />
+          <div className="flex items-center gap-8">
+            <Logo />
 
-          <ul className="hidden items-center gap-6 md:flex">
-            {NAV_LINKS.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} className={navLinkClass}>
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
+            <ul className="hidden items-center gap-6 md:flex">
+              {NAV_LINKS.map((item) => (
+                <li key={item.to}>
+                  <NavLink to={item.to} className={navLinkClass}>
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="hidden items-center gap-2 md:flex">{actions}</div>
 
           <Button
             variant="ghost"
@@ -58,6 +66,13 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
+
+            <div
+              className="flex flex-col gap-2 border-t border-border pt-3 pb-3"
+              onClick={() => setIsOpen(false)}
+            >
+              {actions}
+            </div>
           </Container>
         </div>
       )}
