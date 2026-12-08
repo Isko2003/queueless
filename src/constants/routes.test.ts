@@ -9,3 +9,9 @@ describe('ROUTES.business', () => {
     expect(ROUTES.business('a b/c')).toBe('/business/a%20b%2Fc')
   })
 })
+
+describe('ROUTES.registerAsBusinessOwner', () => {
+  it('points to the registration page with the business-owner role', () => {
+    expect(ROUTES.registerAsBusinessOwner).toBe('/register?role=business-owner')
+  })
+})

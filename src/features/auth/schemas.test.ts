@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { registerSchema } from '@/features/auth/schemas'
+import type { ZodType } from 'zod'
+import { loginSchema, registerSchema } from '@/features/auth/schemas'
+
+function failedFields(schema: ZodType, input: unknown) {
+  const result = schema.safeParse(input)
+  return result.success ? [] : result.error.issues.map((issue) => issue.path[0])
+}
 
 const valid = {
   fullName: 'Aysel Mammadova',
@@ -14,32 +20,42 @@ describe('registerSchema', () => {
   })
 
   it('rejects a 7-character password', () => {
-    const result = registerSchema.safeParse({
-      ...valid,
-      password: 'abc1234',
-      confirmPassword: 'abc1234',
-    })
-    expect(result.success).toBe(false)
+    expect(
+      failedFields(registerSchema, {
+        ...valid,
+        password: 'abc1234',
+        confirmPassword: 'abc1234',
+      }),
+    ).toEqual(['password'])
   })
 
   it('rejects a mismatched confirmPassword', () => {
-    const result = registerSchema.safeParse({
-      ...valid,
-      confirmPassword: 'wrong-horse',
-    })
-    expect(result.success).toBe(false)
-    if (!result.success) {
-      expect(result.error.issues[0].path).toEqual(['confirmPassword'])
-    }
+    expect(failedFields(registerSchema, { ...valid, confirmPassword: 'wrong-horse' })).toEqual([
+      'confirmPassword',
+    ])
   })
 
   it('rejects an invalid email', () => {
-    const result = registerSchema.safeParse({ ...valid, email: 'not-an-email' })
-    expect(result.success).toBe(false)
+    expect(failedFields(registerSchema, { ...valid, email: 'not-an-email' })).toEqual(['email'])
   })
 
   it('rejects a whitespace-only fullName', () => {
-    const result = registerSchema.safeParse({ ...valid, fullName: '   ' })
-    expect(result.success).toBe(false)
+    expect(failedFields(registerSchema, { ...valid, fullName: '   ' })).toEqual(['fullName'])
+  })
+})
+
+describe('loginSchema', () => {
+  const validLogin = { email: 'aysel@example.com', password: 'correct-horse' }
+
+  it('accepts valid credentials', () => {
+    expect(loginSchema.safeParse(validLogin).success).toBe(true)
+  })
+
+  it('rejects an empty password', () => {
+    expect(failedFields(loginSchema, { ...validLogin, password: '' })).toEqual(['password'])
+  })
+
+  it('rejects an invalid email', () => {
+    expect(failedFields(loginSchema, { ...validLogin, email: 'not-an-email' })).toEqual(['email'])
   })
 })
