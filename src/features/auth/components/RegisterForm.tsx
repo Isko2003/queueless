@@ -1,11 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { UserRole } from '@/features/auth/types'
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
 import { useForm } from 'react-hook-form'
 import { registerSchema, type RegisterValues } from '../schemas'
 import { supabase } from '@/lib/supabase'
-import { ROUTES } from '@/constants/routes'
 import { Input } from '@/components/ui/Input'
 import { Button } from '@/components/ui/Button'
 
@@ -14,7 +12,6 @@ interface RegisterFormProps {
 }
 
 export function RegisterForm({ role }: RegisterFormProps) {
-  const navigate = useNavigate()
   const [isEmailSent, setIsEmailSent] = useState(false)
   const {
     register,
@@ -40,11 +37,7 @@ export function RegisterForm({ role }: RegisterFormProps) {
       setError('root', { message: error.message })
       return
     }
-    if (data.session) {
-      navigate(ROUTES.home)
-      return
-    }
-    setIsEmailSent(true)
+    if (!data.session) setIsEmailSent(true)
   }
 
   if (isEmailSent) {
