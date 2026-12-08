@@ -1,11 +1,13 @@
-import { ROUTES } from '@/constants/routes'
+import { PageLoader } from '@/components/common/Spinner'
 import { useAuth } from '@/features/auth/use-auth'
-import { Navigate, Outlet } from 'react-router'
+import { Navigate, Outlet, useLocation } from 'react-router'
+import { getRedirectPath } from '../redirect'
 
 export function GuestOnlyRoute() {
   const { user, isLoading } = useAuth()
+  const location = useLocation()
 
-  if (isLoading) return null
-  if (user) return <Navigate to={ROUTES.home} replace />
+  if (isLoading) return <PageLoader />
+  if (user) return <Navigate to={getRedirectPath(location.state)} replace />
   return <Outlet />
 }

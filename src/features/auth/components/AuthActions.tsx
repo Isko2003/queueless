@@ -1,8 +1,9 @@
 import { Button } from '@/components/ui/Button'
 import { useAuth } from '../use-auth'
 import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ROUTES } from '@/constants/routes'
 import { useProfile } from '../use-profile'
+import { ROUTES } from '@/constants/routes'
+import { DASHBOARD_PATHS } from '../role-routes'
 
 export function AuthActions() {
   const { user, isLoading, signOut } = useAuth()
@@ -28,9 +29,11 @@ export function AuthActions() {
   if (user) {
     return (
       <>
-        <span className="hidden max-w-40 truncate text-sm text-foreground/70 lg:inline">
-          {profile ? (profile.full_name ?? profile.email) : ''}
-        </span>
+        {profile && (
+          <ButtonLink to={DASHBOARD_PATHS[profile.role]} variant="ghost" size="sm">
+            Dashboard
+          </ButtonLink>
+        )}
         <Button variant="outline" size="sm" onClick={() => void handleSignOut()}>
           Sign out
         </Button>
