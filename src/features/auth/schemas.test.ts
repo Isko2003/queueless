@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { ZodType } from 'zod'
-import { loginSchema, registerSchema } from '@/features/auth/schemas'
+import {
+  loginSchema,
+  registerSchema,
+  forgotPasswordSchema,
+  updatePasswordSchema,
+} from '@/features/auth/schemas'
 
 function failedFields(schema: ZodType, input: unknown) {
   const result = schema.safeParse(input)
@@ -57,5 +62,35 @@ describe('loginSchema', () => {
 
   it('rejects an invalid email', () => {
     expect(failedFields(loginSchema, { ...validLogin, email: 'not-an-email' })).toEqual(['email'])
+  })
+})
+
+describe('forgotPasswordSchema', () => {
+  it('accepts a valid email', () => {
+    expect(forgotPasswordSchema.safeParse({ email: 'aysel@example.com' }).success).toBe(true)
+  })
+
+  it('rejects an invalid email', () => {
+    expect(failedFields(forgotPasswordSchema, { email: 'not-an-email' })).toEqual(['email'])
+  })
+})
+
+describe('updatePasswordSchema', () => {
+  const validUpdate = { password: 'correct-horse', confirmPassword: 'correct-horse' }
+
+  it('accepts matching valid passwords', () => {
+    expect(updatePasswordSchema.safeParse(validUpdate).success).toBe(true)
+  })
+
+  it('rejects a 7-character password', () => {
+    expect(
+      failedFields(updatePasswordSchema, { password: 'abc1234', confirmPassword: 'abc1234' }),
+    ).toEqual(['password'])
+  })
+
+  it('rejects a mismatched confirmPassword', () => {
+    expect(
+      failedFields(updatePasswordSchema, { ...validUpdate, confirmPassword: 'wrong-horse' }),
+    ).toEqual(['confirmPassword'])
   })
 })

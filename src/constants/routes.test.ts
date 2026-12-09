@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ROUTES } from '@/constants/routes'
+import { ROUTES } from './routes'
 
 describe('ROUTES.business', () => {
   it('builds a path from a slug', () => {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { updatePasswordSchema, type UpdatePasswordValues } from '../schemas'
+import { updatePasswordSchema, type UpdatePasswordValues } from '@/features/auth/schemas'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { supabase } from '@/lib/supabase'
 import { Input } from '@/components/ui/Input'
@@ -31,8 +31,13 @@ export function UpdatePasswordForm() {
   if (isUpdated) {
     return (
       <div role="status">
-        <p className="mt-2 text-sm text-foreground/70">Your password has been updated.</p>
-        <ButtonLink to={ROUTES.home}>Go to home page</ButtonLink>
+        <h2 className="text-xl font-semibold">Password updated</h2>
+        <p className="mt-2 text-sm text-foreground/70">
+          You can now sign in with your new password.
+        </p>
+        <ButtonLink to={ROUTES.home} className="mt-4">
+          Go to home page
+        </ButtonLink>
       </div>
     )
   }
@@ -42,24 +47,24 @@ export function UpdatePasswordForm() {
       <Input
         label="Password"
         type="password"
-        autoComplete="password"
-        error={errors?.password?.message}
+        autoComplete="new-password"
+        error={errors.password?.message}
         {...register('password')}
+      />
+      <Input
+        label="Confirm password"
+        type="password"
+        autoComplete="new-password"
+        error={errors?.confirmPassword?.message}
+        {...register('confirmPassword')}
       />
       {errors.root && (
         <p role="alert" className="text-sm text-error">
           {errors.root.message}
         </p>
       )}
-      <Input
-        label="Confirm Password"
-        type="password"
-        autoComplete="confirmPassword"
-        error={errors?.confirmPassword?.message}
-        {...register('confirmPassword')}
-      />
       <Button type="submit" disabled={isSubmitting}>
-        {isUpdated ? 'Updating...' : 'Update Password'}
+        {isSubmitting ? 'Updating...' : 'Update Password'}
       </Button>
     </form>
   )
