@@ -103,6 +103,9 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Git: Conventional Commits, one branch per phase, LF line endings.
 - Pure logic is unit-tested with Vitest.
 - Clickable cards use the stretched-link pattern: one real link on the heading, an `::after` overlay, and a focus ring on the card via `has-[:focus-visible]`.
+- Shared UI in components/ never imports from features/. Feature-aware composition happens in app/ and pages/, using slots (props or children).
+- Server state uses TanStack Query. Each feature keeps api.ts (functions that throw on error), query-keys.ts and use-*.ts hooks. Query keys include the user id.
+- Route guards (GuestOnlyRoute, ProtectedRoute, RoleRoute) are layout routes. They improve UX only. RLS enforces access.
 
 ## 10. Change control
 
@@ -130,6 +133,10 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Replace `DEMO_BUSINESSES` with database data in Phase 6.
 - `getCategoryName` throws on an unknown slug. When categories come from the database (Phase 6), validate and map at the data boundary instead of inside components.
 - Before deployment (Phase 12), audit all landing page copy: every claim must describe a feature that exists.
+- Email confirmation is OFF for development. Enable it with a real SMTP provider before deployment (Phase 12).
+- Dashboards are placeholders until Phase 8 and 9. README must not list them as implemented.
+- Supabase default email service delivers only to organization members (2 emails per hour). Configure custom SMTP before deployment (Phase 12) and re-enable email confirmation.
+- Password changes from settings should require the current password (Phase 11).
 
 ## 13. Decision log
 
@@ -143,3 +150,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-05: Business cards live in `features/businesses`. Card visuals are generated from category icons for now. Photography is evaluated in the Landing Visual Upgrade.
 - 2026-12-06: Motion library not adopted for the landing page. Revisit in Phase 8-9 for exit and layout animations.
 - 2026-12-06: No stock photography in Phase 3. Hero uses an illustrative component preview, business cards use generated visuals.
+- 2026-12-08: TanStack Query v5 manages server state (profile, later bookings). AuthProvider keeps only the session.

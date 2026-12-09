@@ -1,7 +1,10 @@
+import { PageLoader } from '@/components/common/Spinner'
+import { Footer } from '@/components/layout/Footer'
+import { Navbar } from '@/components/layout/Navbar'
+import { ScrollToTop } from '@/components/layout/ScrollToTop'
+import { AuthActions } from '@/features/auth/components/AuthActions'
+import { Suspense } from 'react'
 import { Outlet } from 'react-router'
-import { Navbar } from './Navbar'
-import { Footer } from './Footer'
-import { ScrollToTop } from './ScrollToTop'
 
 export function RootLayout() {
   return (
@@ -13,9 +16,11 @@ export function RootLayout() {
       >
         Skip to main content
       </a>
-      <Navbar />
+      <Navbar actions={<AuthActions />} />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-hidden">
-        <Outlet />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

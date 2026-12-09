@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ROUTES } from '@/constants/routes'
+import { ROUTES } from './routes'
 
 describe('ROUTES.business', () => {
   it('builds a path from a slug', () => {
@@ -7,5 +7,11 @@ describe('ROUTES.business', () => {
   })
   it('does not let a slash create extra path segments', () => {
     expect(ROUTES.business('a b/c')).toBe('/business/a%20b%2Fc')
+  })
+})
+
+describe('ROUTES.registerAsBusinessOwner', () => {
+  it('points to the registration page with the business-owner role', () => {
+    expect(ROUTES.registerAsBusinessOwner).toBe('/register?role=business-owner')
   })
 })
