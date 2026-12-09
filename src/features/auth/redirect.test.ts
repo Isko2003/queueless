@@ -14,6 +14,10 @@ describe('getRedirectPath', () => {
     [{ from: '//evil.com' }, ROUTES.home],
     [{ from: '/\\evil.com' }, ROUTES.home],
     [{ from: '' }, ROUTES.home],
+    [{ from: '/\t/evil.com' }, ROUTES.home],
+    [{ from: '/\n/evil.com' }, ROUTES.home],
+    [{ from: 'javascript:alert(1)' }, ROUTES.home],
+    [{ from: '/dashboard#section' }, '/dashboard#section'],
   ])('state=%j -> %s', (input, expected) => {
     expect(getRedirectPath(input)).toBe(expected)
   })
