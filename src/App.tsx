@@ -12,6 +12,8 @@ const LoginPage = lazy(() => import('@/pages/Login/LoginPage'))
 const RegisterPage = lazy(() => import('@/pages/Register/RegisterPage'))
 const DashboardPage = lazy(() => import('@/pages/Dashboard/DashboardPage'))
 const BusinessDashboardPage = lazy(() => import('@/pages/BusinessDashboard/BusinessDashboardPage'))
+const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPassword/ForgotPasswordPage'))
+const UpdatePasswordPage = lazy(() => import('@/pages/UpdatePassword/UpdatePasswordPage'))
 
 function App() {
   return (
@@ -22,8 +24,10 @@ function App() {
         <Route element={<GuestOnlyRoute />}>
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
+          <Route path="forgot-password" element={<ForgotPasswordPage />} />
         </Route>
         <Route element={<ProtectedRoute />}>
+          <Route path="update-password" element={<UpdatePasswordPage />} />
           <Route element={<RoleRoute allow="customer" />}>
             <Route path="dashboard" element={<DashboardPage />} />
           </Route>
