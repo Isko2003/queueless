@@ -10,4 +10,6 @@ export const ROUTES = {
   registerAsBusinessOwner: `/register?${ROLE_QUERY_PARAM}=${BUSINESS_OWNER_QUERY_VALUE}`,
   dashboard: '/dashboard',
   businessDashboard: '/business-dashboard',
+  forgotPassword: '/forgot-password',
+  updatePassword: '/update-password',
 } as const
