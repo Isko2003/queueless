@@ -16,21 +16,25 @@ Status: approved 2026-12-10. Update this file when the schema changes.
 - One owner has one business (`businesses.owner_id` unique).
 - One business has one calendar (no staff or resources in v1).
 - Deleting a user cascades to their data. Anonymising instead is a production follow-up.
+- `businesses.country` is an ISO 3166-1 alpha-2 code; display names come from `Intl.DisplayNames`.
+- Only a profile with role `business_owner` can create a business (insert policy). Owners cannot delete a business; they deactivate it.
+- Clients write businesses through column-level grants only. `owner_id`, `rating_*`, `is_demo` and timestamps are never client-writable.
+- `owner_id` is a readable opaque UUID; it is not personal data.
 
 ## Tables
 
-| Table | Key columns | Constraints |
-| --- | --- | --- |
-| categories | name, slug, description, sort_order | unique slug and name; seeded in a migration |
-| businesses | owner_id, category_id, name, slug, description, address, city, country, phone, email, logo_url, cover_image_url, timezone, buffer_minutes, slot_interval_minutes, auto_confirm, cancellation_notice_hours, rating_avg, rating_count, is_active, is_demo | unique owner_id and slug, slug format check, buffer >= 0 |
-| services | business_id, name, description, price, duration_minutes, is_active | price >= 0, duration 5-480, unique (business_id, name) |
-| working_hours | business_id, day_of_week, opening_time, closing_time, is_closed | unique (business_id, day_of_week), closing > opening when open |
-| business_breaks | business_id, day_of_week, start_time, end_time | end > start |
-| blocked_periods | business_id, starts_at, ends_at, reason | ends > starts |
-| appointments | customer_id, business_id, service_id, starts_at, ends_at, blocks_until, status, total_price, customer_notes, status_reason | ends > starts, overlap exclusion |
-| waiting_list | customer_id, business_id, service_id, preferred_date, preferred_start_time, preferred_end_time, status, notified_at | partial unique (customer_id, service_id, preferred_date) where status = 'active' |
-| notifications | user_id, type, title, message, appointment_id, is_read | cascade on appointment |
-| reviews | customer_id, business_id, appointment_id, rating, comment | unique appointment_id, rating 1-5 |
+| Table           | Key columns                                                                                                                                                                                                                                             | Constraints                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| categories      | name, slug, description, sort_order                                                                                                                                                                                                                     | unique slug and name; seeded in a migration                                      |
+| businesses      | owner_id, category_id, name, slug, description, address, city, country, phone, email, logo_url, cover_image_url, timezone, buffer_minutes, slot_interval_minutes, auto_confirm, cancellation_notice_hours, rating_avg, rating_count, is_active, is_demo | unique owner_id and slug, slug format check, buffer >= 0                         |
+| services        | business_id, name, description, price, duration_minutes, is_active                                                                                                                                                                                      | price >= 0, duration 5-480, unique (business_id, name)                           |
+| working_hours   | business_id, day_of_week, opening_time, closing_time, is_closed                                                                                                                                                                                         | unique (business_id, day_of_week), closing > opening when open                   |
+| business_breaks | business_id, day_of_week, start_time, end_time                                                                                                                                                                                                          | end > start                                                                      |
+| blocked_periods | business_id, starts_at, ends_at, reason                                                                                                                                                                                                                 | ends > starts                                                                    |
+| appointments    | customer_id, business_id, service_id, starts_at, ends_at, blocks_until, status, total_price, customer_notes, status_reason                                                                                                                              | ends > starts, overlap exclusion                                                 |
+| waiting_list    | customer_id, business_id, service_id, preferred_date, preferred_start_time, preferred_end_time, status, notified_at                                                                                                                                     | partial unique (customer_id, service_id, preferred_date) where status = 'active' |
+| notifications   | user_id, type, title, message, appointment_id, is_read                                                                                                                                                                                                  | cascade on appointment                                                           |
+| reviews         | customer_id, business_id, appointment_id, rating, comment                                                                                                                                                                                               | unique appointment_id, rating 1-5                                                |
 
 `appointments.total_price` is a snapshot of the price at booking time. `blocks_until` is `ends_at` plus the buffer at booking time. `rating_avg` and `rating_count` are maintained by a trigger on `reviews`. `businesses.is_demo` drives the visible demo label.
 
@@ -51,17 +55,17 @@ Two active appointments of one business cannot overlap. `[)` means adjacent slot
 
 Appointment writes go through `security definer` functions only; nobody gets direct INSERT, UPDATE or DELETE on `appointments`.
 
-| Table | Read | Direct write |
-| --- | --- | --- |
-| categories | everyone | none |
-| businesses | everyone (active), owner (own) | owner: create and update allowed columns; never `owner_id` or `rating_*` |
-| services, working_hours, business_breaks | everyone (active business) | owner CRUD on own business |
-| blocked_periods | owner only | owner CRUD |
-| appointments | customer (own), owner (own business) | none (functions only) |
-| waiting_list | customer (own), owner (own business) | customer creates and cancels own |
-| notifications | own only | own `is_read` only |
-| reviews | everyone | customer, only for own completed appointment |
-| profiles | own; owners read customers with appointments at their business | own: full_name, phone, avatar_url |
+| Table                                    | Read                                                           | Direct write                                                             |
+| ---------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| categories                               | everyone                                                       | none                                                                     |
+| businesses                               | everyone (active), owner (own)                                 | owner: create and update allowed columns; never `owner_id` or `rating_*` |
+| services, working_hours, business_breaks | everyone (active business)                                     | owner CRUD on own business                                               |
+| blocked_periods                          | owner only                                                     | owner CRUD                                                               |
+| appointments                             | customer (own), owner (own business)                           | none (functions only)                                                    |
+| waiting_list                             | customer (own), owner (own business)                           | customer creates and cancels own                                         |
+| notifications                            | own only                                                       | own `is_read` only                                                       |
+| reviews                                  | everyone                                                       | customer, only for own completed appointment                             |
+| profiles                                 | own; owners read customers with appointments at their business | own: full_name, phone, avatar_url                                        |
 
 Customers get free slots from `get_available_slots`, which returns only free times. `notifications` joins the Realtime publication (Realtime applies RLS).
 
