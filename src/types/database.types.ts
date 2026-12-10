@@ -39,6 +39,128 @@ export type Database = {
   }
   public: {
     Tables: {
+      businesses: {
+        Row: {
+          address: string | null
+          auto_confirm: boolean
+          buffer_minutes: number
+          cancellation_notice_hours: number
+          category_id: string
+          city: string | null
+          country: string
+          cover_image_url: string | null
+          created_at: string
+          description: string | null
+          email: string | null
+          id: string
+          is_active: boolean
+          is_demo: boolean
+          logo_url: string | null
+          name: string
+          owner_id: string
+          phone: string | null
+          rating_avg: number | null
+          rating_count: number
+          slot_interval_minutes: number
+          slug: string
+          timezone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          auto_confirm?: boolean
+          buffer_minutes?: number
+          cancellation_notice_hours?: number
+          category_id: string
+          city?: string | null
+          country?: string
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          email?: string | null
+          id?: string
+          is_active?: boolean
+          is_demo?: boolean
+          logo_url?: string | null
+          name: string
+          owner_id: string
+          phone?: string | null
+          rating_avg?: number | null
+          rating_count?: number
+          slot_interval_minutes?: number
+          slug: string
+          timezone?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          auto_confirm?: boolean
+          buffer_minutes?: number
+          cancellation_notice_hours?: number
+          category_id?: string
+          city?: string | null
+          country?: string
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          email?: string | null
+          id?: string
+          is_active?: boolean
+          is_demo?: boolean
+          logo_url?: string | null
+          name?: string
+          owner_id?: string
+          phone?: string | null
+          rating_avg?: number | null
+          rating_count?: number
+          slot_interval_minutes?: number
+          slug?: string
+          timezone?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "businesses_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "businesses_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      categories: {
+        Row: {
+          description: string | null
+          id: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
