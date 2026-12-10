@@ -137,6 +137,8 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Dashboards are placeholders until Phase 8 and 9. README must not list them as implemented.
 - Supabase default email service delivers only to organization members (2 emails per hour). Configure custom SMTP before deployment (Phase 12) and re-enable email confirmation.
 - Password changes from settings should require the current password (Phase 11).
+- Anonymise instead of deleting user data in production.
+- No staff or resource scheduling: one calendar per business (document in the README).
 
 ## 13. Decision log
 
@@ -151,3 +153,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-06: Motion library not adopted for the landing page. Revisit in Phase 8-9 for exit and layout animations.
 - 2026-12-06: No stock photography in Phase 3. Hero uses an illustrative component preview, business cards use generated visuals.
 - 2026-12-08: TanStack Query v5 manages server state (profile, later bookings). AuthProvider keeps only the session.
+- 2026-12-10: Database design approved (docs/DATABASE_DESIGN.md): one business per owner, one calendar per business, cascade on user deletion.
