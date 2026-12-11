@@ -18,9 +18,9 @@ Status: approved 2026-12-10. Update this file when the schema changes.
 - Deleting a user cascades to their data. Anonymising instead is a production follow-up.
 - `businesses.country` is an ISO 3166-1 alpha-2 code; display names come from `Intl.DisplayNames`.
 - Only a profile with role `business_owner` can create a business (insert policy). Owners cannot delete a business; they deactivate it.
-- Clients write businesses through column-level grants only. `owner_id`, `rating_*`, `is_demo` and timestamps are never client-writable.
+- Clients write businesses through column-level grants only. `owner_id` can be set on insert (RLS requires it to be the caller's own id) but never updated. `rating_*`, `is_demo` and timestamps are never client-writable.
 - `owner_id` is a readable opaque UUID; it is not personal data.
-- LS asymmetry: INSERT violations raise an error; UPDATE and DELETE on rows the user cannot see affect 0 rows silently. The app must check affected rows.
+- RLS asymmetry: INSERT violations raise an error; UPDATE and DELETE on rows the user cannot see affect 0 rows silently. The app must check affected rows.
 - working_hours supports a single same-day interval per day; overnight hours are not supported. Breaks cover lunch.
 - public.owns_business(uuid) is a security invoker helper for ownership policies.
 
@@ -58,17 +58,17 @@ Two active appointments of one business cannot overlap. `[)` means adjacent slot
 
 Appointment writes go through `security definer` functions only; nobody gets direct INSERT, UPDATE or DELETE on `appointments`.
 
-| Table                                    | Read                                                           | Direct write                                                             |
-| ---------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| categories                               | everyone                                                       | none                                                                     |
-| businesses                               | everyone (active), owner (own)                                 | owner: create and update allowed columns; never `owner_id` or `rating_*` |
-| services, working_hours, business_breaks | everyone (active business)                                     | owner CRUD on own business                                               |
-| blocked_periods                          | owner only                                                     | owner CRUD                                                               |
-| appointments                             | customer (own), owner (own business)                           | none (functions only)                                                    |
-| waiting_list                             | customer (own), owner (own business)                           | customer creates and cancels own                                         |
-| notifications                            | own only                                                       | own `is_read` only                                                       |
-| reviews                                  | everyone                                                       | customer, only for own completed appointment                             |
-| profiles                                 | own; owners read customers with appointments at their business | own: full_name, phone, avatar_url                                        |
+| Table                                    | Read                                                           | Direct write                                                                        |
+| ---------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| categories                               | everyone                                                       | none                                                                                |
+| businesses                               | everyone (active), owner (own)                                 | owner: create and update allowed columns; never update `owner_id`, never `rating_*` |
+| services, working_hours, business_breaks | everyone (active business)                                     | owner CRUD on own business                                                          |
+| blocked_periods                          | owner only                                                     | owner CRUD                                                                          |
+| appointments                             | customer (own), owner (own business)                           | none (functions only)                                                               |
+| waiting_list                             | customer (own), owner (own business)                           | customer creates and cancels own                                                    |
+| notifications                            | own only                                                       | own `is_read` only                                                                  |
+| reviews                                  | everyone                                                       | customer, only for own completed appointment                                        |
+| profiles                                 | own; owners read customers with appointments at their business | own: full_name, phone, avatar_url                                                   |
 
 Customers get free slots from `get_available_slots`, which returns only free times. `notifications` joins the Realtime publication (Realtime applies RLS).
 
