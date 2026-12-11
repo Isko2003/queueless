@@ -1,6 +1,6 @@
 # QueueLess: Roadmap and Development Standards
 
-> Living document. Update it whenever a decision changes. Last updated: 2026-12-05.
+> Living document. Update it whenever a decision changes. Last updated: 2026-12-11.
 
 ## 1. Quality bar
 
@@ -12,7 +12,7 @@ QueueLess is built as a polished, production-quality SaaS platform for a profess
 - Verified engineering: strict TypeScript, tests for core logic, database-enforced integrity, Row Level Security.
 - Honest documentation: implemented and planned features are clearly separated, and demo content is labelled.
 
-## 2. Roadmapgit branch --show-current
+## 2. Roadmap
 
 The original 12 phases are unchanged. Every phase ends with a design checkpoint (section 3.1).
 
@@ -31,7 +31,7 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 11    | Quality assurance                                               | Planned     |
 | 12    | Deployment                                                      | Planned     |
 
-Phase 3 sections: Navbar (done in Phase 2), Hero, Search, How It Works and Popular Categories (functional baseline implemented). Remaining: Featured Businesses, Why QueueLess, Benefits for Business Owners, Call to Action, Footer. Then the Landing Visual Upgrade, the final checklist, and the merge.
+Phase 3 completed: all 10 landing page sections implemented, followed by the Landing Visual Upgrade, responsive refinement and accessibility improvements. See `docs/PROGRESS.md` for implementation details and verification status.
 
 ## 3. Process additions (approved 2026-12-05)
 
