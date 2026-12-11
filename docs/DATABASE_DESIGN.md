@@ -83,6 +83,6 @@ Foreign keys are not indexed automatically. Add: businesses(owner_id), (category
 3. services, working_hours, business_breaks, blocked_periods
 4. appointments (exclusion, indexes, RLS, profiles policy for owners)
 5. waiting_list, notifications, reviews (rating trigger, Realtime)
-6. `supabase/demo-seed.sql` (not a migration, `is_demo = true`)
+6. `supabase/seed.sql` (not a migration, `is_demo = true`)
 
 After every migration: regenerate `src/types/database.types.ts`, run `npm run check`.

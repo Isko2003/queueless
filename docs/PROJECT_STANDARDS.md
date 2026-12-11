@@ -155,3 +155,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-06: No stock photography in Phase 3. Hero uses an illustrative component preview, business cards use generated visuals.
 - 2026-12-08: TanStack Query v5 manages server state (profile, later bookings). AuthProvider keeps only the session.
 - 2026-12-10: Database design approved (docs/DATABASE_DESIGN.md): one business per owner, one calendar per business, cascade on user deletion.
+- 2026-12-11: Demo seed file is `supabase/seed.sql` (Supabase default, loaded by `db reset`). It is not a migration and only contains `is_demo = true` data.
