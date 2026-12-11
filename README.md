@@ -2,7 +2,7 @@
 
 Less Waiting. More Living.
 
-+🚧 In development.
+🚧 In development.
 
 ## What is QueueLess?
 
@@ -46,4 +46,4 @@ QueueLess is a reservation platform that lets customers book appointments with s
 
 ## Status
 
-- Authentication and the landing page are implemented, and the database schema is in progress. Business discovery, booking and the dashboards are planned and not available yet. See `docs/PROGRESS.md` for detailed status.
+Authentication and the landing page are implemented, and the database schema is in progress. Business discovery, booking and the dashboards are planned and not available yet. See `docs/PROGRESS.md` for detailed status.
