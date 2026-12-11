@@ -2,7 +2,7 @@
 
 Less Waiting. More Living.
 
-🚧 In development. Phase 2 (design system) complete.
++🚧 In development.
 
 ## What is QueueLess?
 
@@ -15,6 +15,10 @@ QueueLess is a reservation platform that lets customers book appointments with s
 - Tailwind CSS
 - Vite
 - React Router
+- TanStack Query
+- React Hook Form and Zod
+- Supabase (PostgreSQL, Authentication, Row Level Security)
+- Vitest
 - Lucide
 - Inter (Fontsource)
 
@@ -42,4 +46,4 @@ QueueLess is a reservation platform that lets customers book appointments with s
 
 ## Status
 
-Phase 3 (landing page) complete
+- Authentication and the landing page are implemented, and the database schema is in progress. Business discovery, booking and the dashboards are planned and not available yet. See `docs/PROGRESS.md` for detailed status.
