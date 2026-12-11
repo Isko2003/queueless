@@ -106,6 +106,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Shared UI in components/ never imports from features/. Feature-aware composition happens in app/ and pages/, using slots (props or children).
 - Server state uses TanStack Query. Each feature keeps api.ts (functions that throw on error), query-keys.ts and use-*.ts hooks. Query keys include the user id.
 - Route guards (GuestOnlyRoute, ProtectedRoute, RoleRoute) are layout routes. They improve UX only. RLS enforces access.
+- After every migration run npm run gen:types and commit the result.
 
 ## 10. Change control
 

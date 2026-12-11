@@ -20,6 +20,9 @@ Status: approved 2026-12-10. Update this file when the schema changes.
 - Only a profile with role `business_owner` can create a business (insert policy). Owners cannot delete a business; they deactivate it.
 - Clients write businesses through column-level grants only. `owner_id`, `rating_*`, `is_demo` and timestamps are never client-writable.
 - `owner_id` is a readable opaque UUID; it is not personal data.
+- LS asymmetry: INSERT violations raise an error; UPDATE and DELETE on rows the user cannot see affect 0 rows silently. The app must check affected rows.
+- working_hours supports a single same-day interval per day; overnight hours are not supported. Breaks cover lunch.
+- public.owns_business(uuid) is a security invoker helper for ownership policies.
 
 ## Tables
 
@@ -71,7 +74,7 @@ Customers get free slots from `get_available_slots`, which returns only free tim
 
 ## Indexes
 
-Foreign keys are not indexed automatically. Add: businesses(owner_id), (category_id), (city); services(business_id); appointments(business_id, starts_at), (customer_id, starts_at); notifications(user_id, is_read, created_at desc); waiting_list(business_id, preferred_date) where status = 'active'. Name search (`pg_trgm`) arrives in Phase 6.
+Foreign keys are not indexed automatically. Add: businesses(owner_id), (category_id), (city); The unique (business_id, name) index on services and (business_id, day_of_week) on working_hours also serve lookups by business_id (leftmost prefix). appointments(business_id, starts_at), (customer_id, starts_at); notifications(user_id, is_read, created_at desc); waiting_list(business_id, preferred_date) where status = 'active'. Name search (`pg_trgm`) arrives in Phase 6.
 
 ## Migration plan
 
