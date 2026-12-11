@@ -123,8 +123,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 
 ## 12. Known follow-ups
 
-- `/login` and `/register` routes (Phase 4). Hero links currently lead to a 404.
-- The `?role=business-owner` URL contract: define it once, validate it with Zod, map it to `UserRole`.
 - Tighten `ExploreSearch.category` to `CategorySlug` when URL parsing is added (Phase 6).
 - Navbar: close on `Escape` and manage focus (Phase 11).
 - Production SPA rewrite configuration for Vercel (Phase 12).
@@ -156,3 +154,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-08: TanStack Query v5 manages server state (profile, later bookings). AuthProvider keeps only the session.
 - 2026-12-10: Database design approved (docs/DATABASE_DESIGN.md): one business per owner, one calendar per business, cascade on user deletion.
 - 2026-12-11: Demo seed file is `supabase/seed.sql` (Supabase default, loaded by `db reset`). It is not a migration and only contains `is_demo = true` data.
+- 2026-12-11: The `?role=business-owner` param is parsed by a plain function (`parseRoleParam`), not Zod. Unknown values fall back to `customer`. The database trigger accepts only `business_owner`, everything else becomes `customer`.
