@@ -24,7 +24,7 @@ QueueLess is a reservation platform that lets customers book appointments with s
 
 ## Getting Started
 
-**Requirements:** Node.js 20.19+ or 22.12+
+**Requirements:** Node.js 22.22+ (22.x, 24.x or 26+) and a Supabase project
 
 1. Install dependencies:
 
@@ -32,7 +32,7 @@ QueueLess is a reservation platform that lets customers book appointments with s
    npm install
    ```
 
-2. Create your local environment file:
+2. Create your local environment file and fill in your Supabase project URL and publishable key:
 
    ```bash
    cp .env.example .env.local
