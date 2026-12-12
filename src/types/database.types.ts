@@ -39,6 +39,77 @@ export type Database = {
   }
   public: {
     Tables: {
+      appointments: {
+        Row: {
+          blocks_until: string
+          business_id: string
+          created_at: string
+          customer_id: string
+          customer_notes: string | null
+          ends_at: string
+          id: string
+          service_id: string
+          starts_at: string
+          status: Database["public"]["Enums"]["appointment_status"]
+          status_reason: string | null
+          total_price: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocks_until: string
+          business_id: string
+          created_at?: string
+          customer_id: string
+          customer_notes?: string | null
+          ends_at: string
+          id?: string
+          service_id: string
+          starts_at: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          status_reason?: string | null
+          total_price: number
+          updated_at?: string
+        }
+        Update: {
+          blocks_until?: string
+          business_id?: string
+          created_at?: string
+          customer_id?: string
+          customer_notes?: string | null
+          ends_at?: string
+          id?: string
+          service_id?: string
+          starts_at?: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          status_reason?: string | null
+          total_price?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_service_fkey"
+            columns: ["service_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id", "business_id"]
+          },
+        ]
+      }
       blocked_periods: {
         Row: {
           business_id: string
