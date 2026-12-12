@@ -23,6 +23,9 @@ Status: approved 2026-12-10. Update this file when the schema changes.
 - RLS asymmetry: INSERT violations raise an error; UPDATE and DELETE on rows the user cannot see affect 0 rows silently. The app must check affected rows.
 - working_hours supports a single same-day interval per day; overnight hours are not supported. Breaks cover lunch.
 - public.owns_business(uuid) is a security invoker helper for ownership policies.
+- appointments reference services through a composite key (service_id, business_id), so a service must belong to the same business. The key is DEFERRABLE INITIALLY DEFERRED so cascade deletes work in any order; deleting a service that has appointments fails at commit.
+- Pending appointments hold their slot. Add automatic expiry of unanswered pending requests (Phase 7 or 10).
+- Clients have SELECT only on appointments. Direct writes fail with permission denied (42501); no RLS asymmetry applies because there is no write privilege.
 
 ## Tables
 
@@ -74,7 +77,7 @@ Customers get free slots from `get_available_slots`, which returns only free tim
 
 ## Indexes
 
-Foreign keys are not indexed automatically. Add: businesses(owner_id), (category_id), (city); The unique (business_id, name) index on services and (business_id, day_of_week) on working_hours also serve lookups by business_id (leftmost prefix). appointments(business_id, starts_at), (customer_id, starts_at); notifications(user_id, is_read, created_at desc); waiting_list(business_id, preferred_date) where status = 'active'. Name search (`pg_trgm`) arrives in Phase 6.
+Foreign keys are not indexed automatically. Add: businesses(owner_id), (category_id), (city); The unique (business_id, name) index on services and (business_id, day_of_week) on working_hours also serve lookups by business_id (leftmost prefix). appointments(business_id, starts_at), (customer_id, starts_at); notifications(user_id, is_read, created_at desc); waiting_list(business_id, preferred_date) where status = 'active'. Name search (`pg_trgm`) arrives in Phase 6. appointments(service_id, business_id)
 
 ## Migration plan
 

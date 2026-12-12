@@ -138,6 +138,8 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Password changes from settings should require the current password (Phase 11).
 - Anonymise instead of deleting user data in production.
 - No staff or resource scheduling: one calendar per business (document in the README).
+- Booking function must reject owners booking their own business and enforce valid status transitions.
+- Update the Supabase CLI after Phase 5 (3.5.0 -> latest) with --save-exact.
 
 ## 13. Decision log
 
