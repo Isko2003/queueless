@@ -178,6 +178,7 @@ The status above reflects the migration files inspected on 2026-12-11. Always ve
    - Customer and business-owner read policies.
    - Owner access to customer profiles for customers with appointments at their business.
    - No direct client INSERT, UPDATE or DELETE on appointments.
+   - Verified: 19 SQL checks (overlap, buffer, composite FK, RLS visibility, deferred FK).
 3. Test Migration 4 thoroughly, including RLS and overlapping appointments.
 4. Regenerate database types using `npm run gen:types`.
 5. Run `npm run check` and report the actual result.
