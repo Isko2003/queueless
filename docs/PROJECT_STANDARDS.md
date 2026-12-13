@@ -140,6 +140,9 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - No staff or resource scheduling: one calendar per business (document in the README).
 - Booking function must reject owners booking their own business and enforce valid status transitions.
 - Update the Supabase CLI after Phase 5 (3.5.0 -> latest) with --save-exact.
+- Public reviews expose customer_id. Serve reviews through a view that shows only a display name (Phase 10).
+- Owners need to see names of waiting-list customers: extend the profiles policy (Phase 10).
+- Add automatic expiry for pending appointments and past waiting-list entries (status 'expired').
 
 ## 13. Decision log
 
