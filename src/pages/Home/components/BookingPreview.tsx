@@ -33,7 +33,7 @@ const SLOTS: PreviewSlot[] = [
 const slotClasses: Record<SlotState, string> = {
   available: 'border border-border',
   selected: 'bg-primary text-primary-foreground',
-  unavailable: 'border border-border text-foreground/40 line-through',
+  unavailable: 'border border-border text-foreground/60 line-through',
 }
 
 export function BookingPreview() {

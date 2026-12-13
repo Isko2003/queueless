@@ -1,6 +1,6 @@
 # QueueLess: Roadmap and Development Standards
 
-> Living document. Update it whenever a decision changes. Last updated: 2026-12-05.
+> Living document. Update it whenever a decision changes. Last updated: 2026-12-11.
 
 ## 1. Quality bar
 
@@ -12,7 +12,7 @@ QueueLess is built as a polished, production-quality SaaS platform for a profess
 - Verified engineering: strict TypeScript, tests for core logic, database-enforced integrity, Row Level Security.
 - Honest documentation: implemented and planned features are clearly separated, and demo content is labelled.
 
-## 2. Roadmapgit branch --show-current
+## 2. Roadmap
 
 The original 12 phases are unchanged. Every phase ends with a design checkpoint (section 3.1).
 
@@ -21,8 +21,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 1     | Project initialization                                          | Done        |
 | 2     | Design system                                                   | Done        |
 | 3     | Landing page (10 sections)                                      | Done        |
-| 4     | Authentication                                                  | In Progress |
-| 5     | Database                                                        | Planned     |
+| 4     | Authentication                                                  | Done        |
+| 5     | Database                                                        | In Progress |
 | 6     | Business discovery                                              | Planned     |
 | 7     | Booking engine                                                  | Planned     |
 | 8     | Customer dashboard                                              | Planned     |
@@ -31,7 +31,7 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 11    | Quality assurance                                               | Planned     |
 | 12    | Deployment                                                      | Planned     |
 
-Phase 3 sections: Navbar (done in Phase 2), Hero, Search, How It Works and Popular Categories (functional baseline implemented). Remaining: Featured Businesses, Why QueueLess, Benefits for Business Owners, Call to Action, Footer. Then the Landing Visual Upgrade, the final checklist, and the merge.
+Phase 3 completed: all 10 landing page sections implemented, followed by the Landing Visual Upgrade, responsive refinement and accessibility improvements. See `docs/PROGRESS.md` for implementation details and verification status.
 
 ## 3. Process additions (approved 2026-12-05)
 
@@ -106,6 +106,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Shared UI in components/ never imports from features/. Feature-aware composition happens in app/ and pages/, using slots (props or children).
 - Server state uses TanStack Query. Each feature keeps api.ts (functions that throw on error), query-keys.ts and use-*.ts hooks. Query keys include the user id.
 - Route guards (GuestOnlyRoute, ProtectedRoute, RoleRoute) are layout routes. They improve UX only. RLS enforces access.
+- After every migration run npm run gen:types and commit the result.
 
 ## 10. Change control
 
@@ -122,8 +123,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 
 ## 12. Known follow-ups
 
-- `/login` and `/register` routes (Phase 4). Hero links currently lead to a 404.
-- The `?role=business-owner` URL contract: define it once, validate it with Zod, map it to `UserRole`.
 - Tighten `ExploreSearch.category` to `CategorySlug` when URL parsing is added (Phase 6).
 - Navbar: close on `Escape` and manage focus (Phase 11).
 - Production SPA rewrite configuration for Vercel (Phase 12).
@@ -137,6 +136,13 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Dashboards are placeholders until Phase 8 and 9. README must not list them as implemented.
 - Supabase default email service delivers only to organization members (2 emails per hour). Configure custom SMTP before deployment (Phase 12) and re-enable email confirmation.
 - Password changes from settings should require the current password (Phase 11).
+- Anonymise instead of deleting user data in production.
+- No staff or resource scheduling: one calendar per business (document in the README).
+- Booking function must reject owners booking their own business and enforce valid status transitions.
+- Update the Supabase CLI after Phase 5 (3.5.0 -> latest) with --save-exact.
+- Public reviews expose customer_id. Serve reviews through a view that shows only a display name (Phase 10).
+- Owners need to see names of waiting-list customers: extend the profiles policy (Phase 10).
+- Add automatic expiry for pending appointments and past waiting-list entries (status 'expired').
 
 ## 13. Decision log
 
@@ -151,3 +157,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-06: Motion library not adopted for the landing page. Revisit in Phase 8-9 for exit and layout animations.
 - 2026-12-06: No stock photography in Phase 3. Hero uses an illustrative component preview, business cards use generated visuals.
 - 2026-12-08: TanStack Query v5 manages server state (profile, later bookings). AuthProvider keeps only the session.
+- 2026-12-10: Database design approved (docs/DATABASE_DESIGN.md): one business per owner, one calendar per business, cascade on user deletion.
+- 2026-12-11: Demo seed file is `supabase/seed.sql` (Supabase default, loaded by `db reset`). It is not a migration and only contains `is_demo = true` data.
+- 2026-12-11: The `?role=business-owner` param is parsed by a plain function (`parseRoleParam`), not Zod. Unknown values fall back to `customer`. The database trigger accepts only `business_owner`, everything else becomes `customer`.
