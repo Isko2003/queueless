@@ -592,6 +592,34 @@ export type Database = {
     }
     Functions: {
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
+      search_businesses: {
+        Args: {
+          p_category_slug?: string
+          p_limit?: number
+          p_location?: string
+          p_min_rating?: number
+          p_offset?: number
+          p_query?: string
+          p_sort?: string
+        }
+        Returns: {
+          address: string
+          category_name: string
+          category_slug: string
+          city: string
+          cover_image_url: string
+          created_at: string
+          description: string
+          id: string
+          is_demo: boolean
+          logo_url: string
+          name: string
+          rating_avg: number
+          rating_count: number
+          slug: string
+          total_count: number
+        }[]
+      }
     }
     Enums: {
       appointment_status:
