@@ -1,8 +1,17 @@
-export interface ExploreSearch {
+import type { CategorySlug } from './categories'
+import type { BusinessSort } from './types'
+
+export const DEFAULT_SORT: BusinessSort = 'name'
+
+export interface ExploreFilters {
   query?: string
   location?: string
-  category?: string
+  category?: CategorySlug
+  sort: BusinessSort
+  page: number
 }
+
+export type ExploreSearch = Partial<ExploreFilters>
 
 export function buildExploreSearch(search: ExploreSearch): string {
   const params = new URLSearchParams()
@@ -14,6 +23,14 @@ export function buildExploreSearch(search: ExploreSearch): string {
   if (query) params.set('query', query)
   if (location) params.set('location', location)
   if (category) params.set('category', category)
+
+  if (search.sort && search.sort !== DEFAULT_SORT) {
+    params.set('sort', search.sort)
+  }
+
+  if (search.page && search.page > 1) {
+    params.set('page', String(search.page))
+  }
 
   const result = params.toString()
   return result ? `?${result}` : ''
