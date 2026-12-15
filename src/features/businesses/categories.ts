@@ -23,9 +23,5 @@ export function isCategorySlug(value: string): value is CategorySlug {
 }
 
 export function toCategorySlug(value: string): CategorySlug {
-  if (isCategorySlug(value)) {
-    return value
-  } else {
-    return 'other-services'
-  }
+  return isCategorySlug(value) ? value : FALLBACK_CATEGORY_SLUG
 }
