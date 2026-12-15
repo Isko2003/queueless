@@ -22,8 +22,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 2     | Design system                                                   | Done        |
 | 3     | Landing page (10 sections)                                      | Done        |
 | 4     | Authentication                                                  | Done        |
-| 5     | Database                                                        | In Progress |
-| 6     | Business discovery                                              | Planned     |
+| 5     | Database                                                        | Done        |
+| 6     | Business discovery                                              | In Progress |
 | 7     | Booking engine                                                  | Planned     |
 | 8     | Customer dashboard                                              | Planned     |
 | 9     | Business dashboard                                              | Planned     |

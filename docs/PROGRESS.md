@@ -71,6 +71,9 @@ Completed:
 - Completed: five migrations (extensions and enums; categories and businesses; services and schedule; appointments with the overlap exclusion constraint; waiting list, notifications and reviews with a rating trigger and Realtime), RLS on every table, column-level grants, generated types, `gen:types` script, demo seed script.
 - Verification (developer-reported): SQL checks per migration: 2 (exclusion demo), 8, 34, 19 and 45; RLS, grants and function audit queries; `npm run check` passes (55 tests).
 - Last commit on the branch: fill in. Merge commit: fill in after the merge.
+- Audit (developer-reported): RLS enabled on 11 of 11 public tables; anon has SELECT only on 6 public tables; client writes limited to explicit columns; two SECURITY DEFINER functions, both with an empty search_path; demo seed verified (8 businesses, 19 services).
+- Last commit on the branch and merge: PR #3, merge commit `b140654` (developer-reported).
+- Advisors (developer-reported): Security and Performance Advisor show no errors. Supabase CLI updated to 3.6.0.
 
 **Branch:** `phase-5-database`
 
