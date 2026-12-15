@@ -107,6 +107,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Server state uses TanStack Query. Each feature keeps api.ts (functions that throw on error), query-keys.ts and use-*.ts hooks. Query keys include the user id.
 - Route guards (GuestOnlyRoute, ProtectedRoute, RoleRoute) are layout routes. They improve UX only. RLS enforces access.
 - After every migration run npm run gen:types and commit the result.
+- UI components never import supabase or generated database types. They use feature hooks and domain types. Rows are mapped in mappers.ts using an honest boundary type, because generated RPC return types do not carry nullability.
 
 ## 10. Change control
 
@@ -123,14 +124,12 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 
 ## 12. Known follow-ups
 
-- Tighten `ExploreSearch.category` to `CategorySlug` when URL parsing is added (Phase 6).
 - Navbar: close on `Escape` and manage focus (Phase 11).
 - Production SPA rewrite configuration for Vercel (Phase 12).
 - Booking route decision: `/booking/:businessId` or `/business/:slug/book` (before Phase 7).
 - Phase 3 final checks: contrast measurements, search URL cases, `bg-gradient-to-b` behaviour.
 - Business cards link to `ROUTES.business(slug)`, which is a 404 until Phase 6 adds the details page.
 - Replace `DEMO_BUSINESSES` with database data in Phase 6.
-- `getCategoryName` throws on an unknown slug. When categories come from the database (Phase 6), validate and map at the data boundary instead of inside components.
 - Before deployment (Phase 12), audit all landing page copy: every claim must describe a feature that exists.
 - Email confirmation is OFF for development. Enable it with a real SMTP provider before deployment (Phase 12).
 - Dashboards are placeholders until Phase 8 and 9. README must not list them as implemented.
