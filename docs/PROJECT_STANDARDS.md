@@ -1,6 +1,6 @@
 # QueueLess: Roadmap and Development Standards
 
-> Living document. Update it whenever a decision changes. Last updated: 2026-12-11.
+> Living document. Update it whenever a decision changes. Last updated: 2026-12-16.
 
 ## 1. Quality bar
 
@@ -94,10 +94,13 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - i18n-ready habits: no concatenated sentences, `Intl`-based formatting helpers, list content stored as data, no fixed-width text containers.
 - Components use semantic tokens only (`bg-primary`), never raw palette classes (`bg-indigo-600`).
 - Components use named exports. Pages use default exports. Classes are composed with `cn()`.
+- Use the `@/` alias for imports outside the current folder's siblings.
+- Component props extend native element props. Variants use union types with `Record` maps.
 - Component props extend native element props. Variants use union types with `Record` maps.
 - Dependency direction: `pages` to `features` to shared code. Page-specific components live next to the page.
 - Routes come from the `ROUTES` constant.
 - TypeScript is strict. No `any`. Avoid `as` assertions.
+- Untrusted input (URL, forms, API) is parsed once at the boundary into a typed object; invalid values fall back to defaults. Keep heavy libraries out of modules imported by the main bundle.
 - Accessibility baseline: semantic HTML, labelled form fields, `aria-label` on icon-only buttons, visible focus.
 - Only `VITE_` public values reach the browser. Secrets never enter the frontend.
 - Git: Conventional Commits, one branch per phase, LF line endings.

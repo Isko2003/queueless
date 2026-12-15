@@ -23,13 +23,16 @@ Status: approved 2026-12-14.
 
 ## URL contract: `/explore`
 
-| Param      | Rule                                                             |
-| ---------- | ---------------------------------------------------------------- |
-| `query`    | trimmed, max 100 characters, empty means absent                  |
-| `location` | trimmed, max 100 characters                                      |
-| `category` | must be a known category slug, otherwise ignored                 |
-| `sort`     | `name` (default) or `newest` (`rating` only when the flag is on) |
-| `page`     | positive integer, default 1                                      |
+| Param      | Rule                                                                                            |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| `query`    | Trimmed, max 100 characters; empty means absent. Values longer than 100 characters are ignored. |
+| `location` | Trimmed, max 100 characters; values longer than 100 characters are ignored.                     |
+| `category` | Must be a known category slug; otherwise ignored.                                               |
+| `sort`     | `name` (default) or `newest`; `rating` is ignored until Phase 10.                               |
+| `page`     | Positive integer, default 1, capped at 1000.                                                    |
+
+- The first value wins for repeated params.
+- The URL builder (`explore-search.ts`) and parser (`explore-params.ts`) are separate files so Zod stays out of the landing bundle.
 
 Invalid values fall back to defaults. Canonical URLs omit defaults. Parsing is done once in `parseExploreSearch` (Zod); the same type is used by `buildExploreSearch`.
 
