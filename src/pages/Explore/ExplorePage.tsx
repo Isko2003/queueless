@@ -9,6 +9,10 @@ import { useSearchParams } from 'react-router'
 import { BusinessCardSkeleton } from './components/BusinessCardSkeleton'
 import { ErrorState } from '@/components/common/ErrorState'
 import { cn } from '@/lib/cn'
+import { ExploreSearchForm } from './components/ExploreSearchForm'
+import { getResultsStatus } from './results-status'
+
+const RESULTS_GRID = 'mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'
 
 export default function ExplorePage() {
   const [searchParams] = useSearchParams()
@@ -17,15 +21,22 @@ export default function ExplorePage() {
     toSearchParams(filters),
   )
 
-  const statusText = isPending
-    ? 'Loading businesses…'
-    : data
-      ? `${data.total} ${data.total === 1 ? 'business' : 'businesses'} found`
-      : 'Unable to load businesses.'
+  const statusText = getResultsStatus({
+    isPending,
+    isError,
+    isPlaceholderData,
+    total: data?.total,
+    itemCount: data?.items.length ?? 0,
+    page: filters.page,
+  })
 
   return (
     <Container className="py-12">
+      <title>Explore businesses – QueueLess</title>
+
       <h1 className="text-3xl font-bold">Explore businesses</h1>
+
+      <ExploreSearchForm filters={filters} />
 
       <p role="status" className="mt-3 text-sm text-foreground/70">
         {statusText}
@@ -39,10 +50,7 @@ export default function ExplorePage() {
           }}
         />
       ) : isPending ? (
-        <ul
-          aria-hidden="true"
-          className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <ul aria-hidden="true" className={RESULTS_GRID}>
           {Array.from({ length: 6 }, (_, index) => (
             <li key={index}>
               <BusinessCardSkeleton />
@@ -78,10 +86,7 @@ export default function ExplorePage() {
       ) : (
         <ul
           aria-busy={isPlaceholderData}
-          className={cn(
-            'mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3',
-            isPlaceholderData && 'opacity-60',
-          )}
+          className={cn(RESULTS_GRID, isPlaceholderData && 'opacity-60')}
         >
           {data.items.map((business) => (
             <li key={business.id}>
