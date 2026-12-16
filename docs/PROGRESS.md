@@ -196,6 +196,43 @@ The status above reflects the migration files inspected on 2026-12-11. Always ve
 
 ---
 
+## Phase 6: Discovery (IN PROGRESS)
+
+**Branch:** `phase-6-discovery`
+**Design:** `docs/DISCOVERY_DESIGN.md` (approved 2026-12-14)
+
+### Completed
+
+- Step 1: ...
+- Step 2: ...
+- Step 3: ...
+
+### Technical decisions
+
+- ...
+
+### Verification
+
+- Developer-reported: ...
+- Tool-verified (2026-12-16, clean clone of the branch): ...
+- Not yet verified: ...
+
+### Known discrepancies
+
+- ...
+
+### Remaining
+
+- Step 4: ...
+- Step 5: ...
+- Step 6: ...
+- Step 7: ...
+
+**Last code commit at the time of writing:** `...`
+**Exact next step:** ...
+
+---
+
 ## Current Project Status
 
 - Current phase: Phase 5 – Database.

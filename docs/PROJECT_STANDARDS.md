@@ -1,6 +1,6 @@
 # QueueLess: Roadmap and Development Standards
 
-> Living document. Update it whenever a decision changes. Last updated: 2026-12-16.
+> Living document. Update it whenever a decision changes. Last updated: 2026-12-17.
 
 ## 1. Quality bar
 
@@ -111,6 +111,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Route guards (GuestOnlyRoute, ProtectedRoute, RoleRoute) are layout routes. They improve UX only. RLS enforces access.
 - After every migration run npm run gen:types and commit the result.
 - UI components never import supabase or generated database types. They use feature hooks and domain types. Rows are mapped in mappers.ts using an honest boundary type, because generated RPC return types do not carry nullability.
+- Form drafts live in component state; committed filters live in the URL. Reset a draft from props by adjusting state during render, not with an effect or a key.
 
 ## 10. Change control
 
@@ -145,6 +146,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Public reviews expose customer_id. Serve reviews through a view that shows only a display name (Phase 10).
 - Owners need to see names of waiting-list customers: extend the profiles policy (Phase 10).
 - Add automatic expiry for pending appointments and past waiting-list entries (status 'expired').
+- Decide whether select changes should replace history entries (keyboard users).
 
 ## 13. Decision log
 
