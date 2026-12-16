@@ -35,3 +35,9 @@ export function buildExploreSearch(search: ExploreSearch): string {
   const result = params.toString()
   return result ? `?${result}` : ''
 }
+
+export function hasActiveFilters(filters: ExploreFilters): boolean {
+  return (
+    Boolean(filters.query || filters.location || filters.category) || filters.sort !== DEFAULT_SORT
+  )
+}
