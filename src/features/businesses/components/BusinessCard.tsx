@@ -25,8 +25,13 @@ export function BusinessCard({ business }: BusinessCardProps) {
           <Icon size={32} className="text-primary" />
         </span>
       </div>
+
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <Badge className="self-start">{getCategoryName(business.categorySlug)}</Badge>
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          <Badge>{getCategoryName(business.categorySlug)}</Badge>
+          {business.isDemo && <Badge variant="warning">Demo</Badge>}
+        </div>
+
         <h3 className="line-clamp-2 text-lg font-semibold">
           <Link
             to={ROUTES.business(business.slug)}
@@ -35,11 +40,18 @@ export function BusinessCard({ business }: BusinessCardProps) {
             {business.name}
           </Link>
         </h3>
-        <p className="flex items-center gap-1.5 text-sm text-foreground/70">
-          <MapPin size={16} />
-          {business.city}
-        </p>
-        <p className="line-clamp-2 text-sm text-foreground/70">{business.description}</p>
+
+        {business.city && (
+          <p className="flex items-center gap-1.5 text-sm text-foreground/70">
+            <MapPin size={16} />
+            {business.city}
+          </p>
+        )}
+
+        {business.description && (
+          <p className="line-clamp-2 text-sm text-foreground/70">{business.description}</p>
+        )}
+
         <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary">
           View details
           <ArrowRight
