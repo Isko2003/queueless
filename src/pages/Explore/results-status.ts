@@ -1,6 +1,7 @@
 export interface ResultsStatusInput {
   isPending: boolean
   isError: boolean
+  isPaused: boolean
   isPlaceholderData: boolean
   total: number | undefined
   itemCount: number
@@ -8,22 +9,14 @@ export interface ResultsStatusInput {
 }
 
 export function getResultsStatus(input: ResultsStatusInput): string {
-  const { isError, isPending, isPlaceholderData, itemCount, page, total } = input
+  const { isError, isPaused, isPending, isPlaceholderData, itemCount, page, total } = input
 
-  switch (true) {
-    case isError:
-      return ''
-    case isPending:
-      return 'Loading businesses…'
-    case isPlaceholderData:
-      return 'Updating results…'
-    case itemCount === 0 && page > 1:
-      return 'This page does not exist.'
-    case itemCount === 0:
-      return 'No businesses found.'
-    case total === 1:
-      return '1 business found.'
-    default:
-      return `${total} businesses found.`
-  }
+  if (isError) return ''
+  if (isPaused) return 'You appear to be offline. Results will load when you reconnect.'
+  if (isPending) return 'Loading businesses…'
+  if (isPlaceholderData) return 'Updating results…'
+  if (itemCount === 0) return page > 1 ? 'This page does not exist.' : 'No businesses found.'
+
+  const count = total ?? itemCount
+  return count === 1 ? '1 business found.' : `${count} businesses found.`
 }

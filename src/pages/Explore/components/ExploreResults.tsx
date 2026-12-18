@@ -18,13 +18,14 @@ interface ExploreResultsProps {
 }
 
 export function ExploreResults({ filters }: ExploreResultsProps) {
-  const { data, isPending, isError, isPlaceholderData, refetch } = useBusinessSearch(
+  const { data, isPending, isPaused, isError, isPlaceholderData, refetch } = useBusinessSearch(
     toSearchParams(filters),
   )
 
   const statusText = getResultsStatus({
     isPending,
     isError,
+    isPaused,
     isPlaceholderData,
     total: data?.total,
     itemCount: data?.items.length ?? 0,
@@ -38,6 +39,15 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
   let body: ReactNode
   if (isError) {
     body = <ErrorState message="We could not load businesses." onRetry={() => void refetch()} />
+  } else if (isPending && isPaused) {
+    body = (
+      <div className="py-16 text-center">
+        <h2 className="text-xl font-semibold">You are offline</h2>
+        <p className="mt-2 text-sm text-foreground/70">
+          Businesses will load automatically when your connection is back.
+        </p>
+      </div>
+    )
   } else if (isPending) {
     body = (
       <ul aria-hidden="true" className={RESULTS_GRID}>

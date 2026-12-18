@@ -10,6 +10,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: false,
         isError: true,
+        isPaused: false,
         isPlaceholderData: false,
         total: 8,
         itemCount: 8,
@@ -22,6 +23,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: true,
         isError: false,
+        isPaused: false,
         isPlaceholderData: false,
         total: undefined,
         itemCount: 0,
@@ -34,6 +36,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: false,
         isError: false,
+        isPaused: false,
         isPlaceholderData: true,
         total: 8,
         itemCount: 8,
@@ -46,6 +49,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: false,
         isError: false,
+        isPaused: false,
         isPlaceholderData: false,
         total: 8,
         itemCount: 0,
@@ -58,6 +62,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: false,
         isError: false,
+        isPaused: false,
         isPlaceholderData: false,
         total: 0,
         itemCount: 0,
@@ -70,6 +75,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: false,
         isError: false,
+        isPaused: false,
         isPlaceholderData: false,
         total: 1,
         itemCount: 1,
@@ -82,6 +88,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: false,
         isError: false,
+        isPaused: false,
         isPlaceholderData: false,
         total: 8,
         itemCount: 8,
@@ -90,16 +97,17 @@ describe('getResultsStatus', () => {
       expected: '8 businesses found.',
     },
     {
-      name: 'returns plural business message when total is undefined',
+      name: 'uses item count when total is undefined',
       input: {
         isPending: false,
         isError: false,
+        isPaused: false,
         isPlaceholderData: false,
         total: undefined,
         itemCount: 2,
         page: 1,
       },
-      expected: 'undefined businesses found.',
+      expected: '2 businesses found.',
     },
   ])('$name', ({ input, expected }) => {
     expect(getResultsStatus(input)).toBe(expected)
@@ -111,6 +119,7 @@ describe('getResultsStatus', () => {
       input: {
         isPending: true,
         isError: true,
+        isPaused: false,
         isPlaceholderData: false,
         total: undefined,
         itemCount: 0,
@@ -123,12 +132,65 @@ describe('getResultsStatus', () => {
       input: {
         isPending: false,
         isError: false,
+        isPaused: false,
         isPlaceholderData: true,
         total: 0,
         itemCount: 0,
         page: 1,
       },
       expected: 'Updating results…',
+    },
+    {
+      name: 'prioritizes error over offline state',
+      input: {
+        isPending: false,
+        isError: true,
+        isPaused: true,
+        isPlaceholderData: false,
+        total: undefined,
+        itemCount: 0,
+        page: 1,
+      },
+      expected: '',
+    },
+    {
+      name: 'prioritizes offline state over pending state',
+      input: {
+        isPending: true,
+        isError: false,
+        isPaused: true,
+        isPlaceholderData: false,
+        total: undefined,
+        itemCount: 0,
+        page: 1,
+      },
+      expected: 'You appear to be offline. Results will load when you reconnect.',
+    },
+    {
+      name: 'prioritizes offline state when existing data is available',
+      input: {
+        isPending: false,
+        isError: false,
+        isPaused: true,
+        isPlaceholderData: false,
+        total: 8,
+        itemCount: 3,
+        page: 1,
+      },
+      expected: 'You appear to be offline. Results will load when you reconnect.',
+    },
+    {
+      name: 'prioritizes offline state over placeholder data',
+      input: {
+        isPending: false,
+        isError: false,
+        isPaused: true,
+        isPlaceholderData: true,
+        total: 8,
+        itemCount: 3,
+        page: 1,
+      },
+      expected: 'You appear to be offline. Results will load when you reconnect.',
     },
   ])('priority: $name', ({ input, expected }) => {
     expect(getResultsStatus(input)).toBe(expected)
