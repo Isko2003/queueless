@@ -83,7 +83,7 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
           onChange={(e) => setQuery(e.target.value)}
         />
         <Input
-          label="location"
+          label="Location"
           name="location"
           maxLength={100}
           placeholder="City or address..."

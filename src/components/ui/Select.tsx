@@ -13,11 +13,9 @@ export function Select({ label, error, id, className, children, ref, ...props }:
 
   return (
     <div className="flex flex-col gap-1.5">
-      {label && (
-        <label htmlFor={selectId} className="text-sm font-medium text-foreground">
-          {label}
-        </label>
-      )}
+      <label htmlFor={selectId} className="text-sm font-medium text-foreground">
+        {label}
+      </label>
 
       <select
         id={selectId}
@@ -26,7 +24,6 @@ export function Select({ label, error, id, className, children, ref, ...props }:
         aria-describedby={error ? errorId : undefined}
         className={cn(
           'h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-foreground',
-          'placeholder:text-muted',
           'focus-visible:outline-2 focus-visible:outline-primary',
           'disabled:cursor-not-allowed disabled:opacity-50',
           error && 'border-error focus-visible:outline-error',
