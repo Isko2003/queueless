@@ -73,6 +73,8 @@ The profiles migration is separate from the numbered database design migration p
 
 Migration 3 tests 1–9 were reported as passed by the developer.
 
+Phase 6 in progress. Steps 1-4 done (search function, data layer, URL contract, Explore page). Step 5 next: Featured Businesses from the database, remove BusinessSummary and demo-businesses.ts. Unverified items are listed in PROGRESS.md.
+
 ### Latest reported project verification
 
 `npm run check`:

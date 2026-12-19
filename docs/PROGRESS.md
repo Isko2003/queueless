@@ -207,6 +207,15 @@ The status above reflects the migration files inspected on 2026-12-11. Always ve
 - Step 2: ...
 - Step 3: ...
 
+### Phase 6: Business discovery (in progress, branch `phase-6-discovery`)
+
+- Completed: discovery design; migration 6 (`search_businesses`, trigram indexes; 29 SQL checks); data layer (query, mapper with a fallback category, query keys); explore URL contract (builder and zod parser in separate files); Explore page (filter form, results, numbered pagination, loading, empty, error and offline states); lazy-loaded Explore page.
+- Verification (seen output): `npm run check` passes with 151 tests. Main chunk 580.27 kB (gzip 170.60); ExplorePage 8.93 kB; zod and schemas in separate chunks.
+- Verification (developer-reported): offline state and recovery; select changes pushed one history entry per arrow press (fixed with replace); focus stays on the activated page link; landing loaded only the main chunk.
+- Not verified: focus when "Next" disappears on the last page; scroll restoration on Back with pagination; Lighthouse for /explore; the full landing-to-explore flow.
+- Last commit before Step 5: `6c3607a`.
+- Next step: Step 5 (Featured Businesses read from the database).
+
 ### Technical decisions
 
 - ...

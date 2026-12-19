@@ -104,6 +104,8 @@ The first and last pages remain visible when ellipses are used. The current page
 - A normal left click invokes the optional `onNavigate` callback from the link click handler. Explore uses this callback to scroll to the top.
 - Modified clicks (Ctrl, Meta, Shift or Alt), middle clicks and other non-plain clicks do not invoke the scroll callback. This preserves the current tab's scroll position when opening a page in another tab or using modified navigation.
 - Scrolling is handled in the click event, not in an effect. Browser Back and Forward can therefore use the browser's scroll restoration behaviour.
+- Select changes replace the history entry. Keyboard arrows fire one change event per option; pushing would make Back undo one option at a time. Search submit, pagination and "Clear filters" push.
+- Known gap: after a pagination click the viewport scrolls to the top but focus stays on the link. When "Next" disappears on the last page, the focused element is removed. Proposed fix: move focus to the results heading after pagination.
 
 ### Pagination tests
 
