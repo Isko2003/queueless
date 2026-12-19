@@ -1,6 +1,6 @@
 # QueueLess: Roadmap and Development Standards
 
-> Living document. Update it whenever a decision changes. Last updated: 2026-12-18.
+> Living document. Update it whenever a decision changes. Last updated: 2026-12-19.
 
 ## 1. Quality bar
 
@@ -102,6 +102,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - TypeScript is strict. No `any`. Avoid `as` assertions.
 - Untrusted input (URL, forms, API) is parsed once at the boundary into a typed object; invalid values fall back to defaults. Keep heavy libraries out of modules imported by the main bundle.
 - Accessibility baseline: semantic HTML, labelled form fields, `aria-label` on icon-only buttons, visible focus.
+- Heading levels never skip. When a region has no visible heading, add a visually hidden one.
 - Only `VITE_` public values reach the browser. Secrets never enter the frontend.
 - Git: Conventional Commits, one branch per phase, LF line endings.
 - Pure logic is unit-tested with Vitest.
@@ -149,6 +150,8 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Owners need to see names of waiting-list customers: extend the profiles policy (Phase 10).
 - Add automatic expiry for pending appointments and past waiting-list entries (status 'expired').
 - Decide select history behaviour (push vs replace) and pagination focus management after the keyboard tests.
+- Business cards ignore logo and cover images until Storage is wired up (Phase 9).
+- Skeleton cards are shorter than real cards, which causes a small layout shift.
 
 ## 13. Decision log
 

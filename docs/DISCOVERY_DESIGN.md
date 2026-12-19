@@ -114,6 +114,7 @@ The first and last pages remain visible when ellipses are used. The current page
 ## Screens and states
 
 - Explore: filter form (`role="search"`), result count in a live region (`role="status"`), card grid, numbered pagination (`nav` with `aria-label`, `aria-current="page"`).
+- The results region has a visually hidden `h2` so heading levels do not skip (`h1`, `h2`, card `h3`).
 - States: loading skeleton, offline state, empty (with "clear filters"), error (retry), out-of-range page (link to page 1).
 - Business page `/business/:slug`: business, category, active services, working hours and breaks, not-found state for missing or inactive businesses.
 - The Demo label comes from `businesses.is_demo`.
