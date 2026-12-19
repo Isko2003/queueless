@@ -51,7 +51,7 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
     sort: filters.sort,
   }
 
-  function apply(values: FormValues) {
+  function apply(values: FormValues, options?: { replace?: boolean }) {
     const params = new URLSearchParams({
       query: values.query,
       location: values.location,
@@ -60,7 +60,7 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
     })
 
     const filterFromForm = parseExploreSearch(params)
-    navigate({ pathname: ROUTES.explore, search: buildExploreSearch(filterFromForm) })
+    navigate({ pathname: ROUTES.explore, search: buildExploreSearch(filterFromForm) }, options)
   }
 
   return (
@@ -94,7 +94,7 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
           label="Category"
           name="category"
           value={current.category}
-          onChange={(e) => apply({ ...current, category: e.target.value })}
+          onChange={(e) => apply({ ...current, category: e.target.value }, { replace: true })}
         >
           <option value="">All categories</option>
           {CATEGORIES.map((category) => (
@@ -107,7 +107,7 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
           label="Sort by"
           name="sort"
           value={current.sort}
-          onChange={(e) => apply({ ...current, sort: e.target.value })}
+          onChange={(e) => apply({ ...current, sort: e.target.value }, { replace: true })}
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
