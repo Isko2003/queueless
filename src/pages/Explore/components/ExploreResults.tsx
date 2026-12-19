@@ -109,6 +109,7 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
 
   return (
     <>
+      <h2 className="sr-only">Results</h2>
       <p role="status" className="mt-3 text-sm text-foreground/70">
         {statusText}
       </p>
