@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseExploreSearch, toSearchParams } from './explore-params'
+import { EXPLORE_PAGE_SIZE, parseExploreSearch, toSearchParams } from './explore-params'
 import { buildExploreSearch, type ExploreSearch } from './explore-search'
 
 function parse(search: string) {
@@ -148,5 +148,8 @@ describe('toSearchParams', () => {
       page: 2,
       pageSize: 12,
     })
+  })
+  it('uses the page size approved in DISCOVERY_DESIGN.md', () => {
+    expect(EXPLORE_PAGE_SIZE).toBe(12)
   })
 })
