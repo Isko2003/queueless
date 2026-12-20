@@ -105,7 +105,7 @@ The first and last pages remain visible when ellipses are used. The current page
 - Modified clicks (Ctrl, Meta, Shift or Alt), middle clicks and other non-plain clicks do not invoke the scroll callback. This preserves the current tab's scroll position when opening a page in another tab or using modified navigation.
 - Scrolling is handled in the click event, not in an effect. Browser Back and Forward can therefore use the browser's scroll restoration behaviour.
 - Select changes replace the history entry. Keyboard arrows fire one change event per option; pushing would make Back undo one option at a time. Search submit, pagination and "Clear filters" push.
-- Known gap: after a pagination click the viewport scrolls to the top but focus stays on the link. When "Next" disappears on the last page, the focused element is removed. Proposed fix: move focus to the results heading after pagination.
+- Known gap: after a pagination click, the viewport scrolls to the top but focus stays on the activated page link. Focus behaviour when the Next link disappears on the last page has not yet been verified. Proposed fix: move focus to the results heading after pagination.
 
 ### Pagination tests
 
@@ -121,14 +121,18 @@ The first and last pages remain visible when ellipses are used. The current page
 - Business page `/business/:slug`: business, category, active services, working hours and breaks, not-found state for missing or inactive businesses.
 - The Demo label comes from `businesses.is_demo`.
 
+## Featured Businesses (landing page)
+
+- The landing page shows the newest four active businesses (`sort: 'newest'`, page size 4), until a curation flag exists.
+- The Demo note above the cards is shown only when a displayed business has `is_demo = true`.
+- The landing page must not import `explore-params` (it pulls in zod).
+
 ## Steps
 
-1. Migration 6 (`search_businesses`) with SQL tests
-2. Data layer: types, row-to-UI mapping with a fallback for unknown category slugs, query keys, `useBusinessSearch`
-3. `parseExploreSearch` and tightening `ExploreSearch.category` to `CategorySlug`
-4. Explore page
-5. Landing "Featured Businesses" reads from the database; remove `demo-businesses.ts`
+1. Migration 6 (`search_businesses`) with SQL tests (done)
+2. Data layer: types, row-to-UI mapping with a fallback for unknown category slugs, query keys, `useBusinessSearch` (done)
+3. `parseExploreSearch` and tightening `ExploreSearch.category` to `CategorySlug` (done)
+4. Explore page (done)
+5. Landing "Featured Businesses" reads from the database; remove `demo-businesses.ts` (done)
 6. Business details page
 7. Design checkpoint and phase closure
-
-Featured Businesses on the landing page shows the newest four active businesses (sort 'newest'), until a curation flag exists. The Demo note is shown only when a displayed business has is_demo = true. The landing page must not import explore-params (zod).
