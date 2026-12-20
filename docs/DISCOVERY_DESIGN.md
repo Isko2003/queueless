@@ -130,3 +130,5 @@ The first and last pages remain visible when ellipses are used. The current page
 5. Landing "Featured Businesses" reads from the database; remove `demo-businesses.ts`
 6. Business details page
 7. Design checkpoint and phase closure
+
+Featured Businesses on the landing page shows the newest four active businesses (sort 'newest'), until a curation flag exists. The Demo note is shown only when a displayed business has is_demo = true. The landing page must not import explore-params (zod).

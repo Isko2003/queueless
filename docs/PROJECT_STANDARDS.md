@@ -136,7 +136,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Booking route decision: `/booking/:businessId` or `/business/:slug/book` (before Phase 7).
 - Phase 3 final checks: contrast measurements, search URL cases, `bg-gradient-to-b` behaviour.
 - Business cards link to `ROUTES.business(slug)`, which is a 404 until Phase 6 adds the details page.
-- Replace `DEMO_BUSINESSES` with database data in Phase 6.
 - Before deployment (Phase 12), audit all landing page copy: every claim must describe a feature that exists.
 - Email confirmation is OFF for development. Enable it with a real SMTP provider before deployment (Phase 12).
 - Dashboards are placeholders until Phase 8 and 9. README must not list them as implemented.
@@ -152,6 +151,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Decide select history behaviour (push vs replace) and pagination focus management after the keyboard tests.
 - Business cards ignore logo and cover images until Storage is wired up (Phase 9).
 - Skeleton cards are shorter than real cards, which causes a small layout shift.
+- Seeded businesses share one created_at (a single transaction), so "newest" falls back to name order.
 
 ## 13. Decision log
 
