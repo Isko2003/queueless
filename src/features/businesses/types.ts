@@ -30,12 +30,3 @@ export interface BusinessSearchResult {
   items: BusinessListing[]
   total: number
 }
-
-export interface BusinessSummary {
-  slug: string
-  name: string
-  categorySlug: CategorySlug
-  city: string | null
-  description: string | null
-  isDemo?: boolean
-}
