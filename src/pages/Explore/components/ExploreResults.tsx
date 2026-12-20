@@ -8,7 +8,7 @@ import { EXPLORE_PAGE_SIZE, toSearchParams } from '@/features/businesses/explore
 import { buildExploreSearch, type ExploreFilters } from '@/features/businesses/explore-search'
 import { useBusinessSearch } from '@/features/businesses/use-business-search'
 import { cn } from '@/lib/cn'
-import { BusinessCardSkeleton } from '@/pages/Explore/components/BusinessCardSkeleton'
+import { BusinessCardSkeleton } from '@/features/businesses/components/BusinessCardSkeleton'
 import { getResultsStatus } from '@/pages/Explore/results-status'
 
 const RESULTS_GRID = 'mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'

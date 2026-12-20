@@ -1,14 +1,14 @@
 import { Card } from '@/components/ui/Card'
-import { CATEGORY_ICONS } from '../category-icons'
-import type { BusinessSummary } from '../types'
+import { CATEGORY_ICONS } from '@/features/businesses/category-icons'
+import type { BusinessListing } from '@/features/businesses/types'
 import { Badge } from '@/components/ui/Badge'
-import { getCategoryName } from '../categories'
+import { getCategoryName } from '@/features/businesses/categories'
 import { Link } from 'react-router'
 import { ROUTES } from '@/constants/routes'
 import { ArrowRight, MapPin } from 'lucide-react'
 
 interface BusinessCardProps {
-  business: BusinessSummary
+  business: BusinessListing
 }
 
 export function BusinessCard({ business }: BusinessCardProps) {
