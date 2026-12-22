@@ -2,16 +2,20 @@
 
 ## Working Protocol
 
-- Mentoring mode: concept, architecture, implementation, code explanation, testing, developer participation, confirmation.
-- Explanations are in Azerbaijani. Code, comments, UI text and commit messages are in English.
-- Each message completes one logical unit.
+- Mentoring mode: concept, architecture, implementation, code explanation, testing, developer participation and confirmation.
+- Explanations are in Azerbaijani. Code, comments, UI text, documentation content and commit messages are in English.
+- Each message should complete one logical unit.
+- Do not move to the next step until the current unit is implemented, reviewed, verified and documented.
 - Verification is recorded only after the developer runs the relevant checks and reports the actual result.
+- Never claim that a test, build, browser check or commit succeeded without actual output or reliable verification.
+- Prepare test files and test cases whenever possible. The developer focuses on implementing the main learning task and running tests.
 - One logical change per commit.
 - Commit hashes are copied from actual Git history, never invented.
 - Documentation must be updated after every major milestone.
 - Always inspect existing code, migrations and database state before making changes.
 - Never assume that a planned feature or migration has been implemented.
-- Phase 5 must be completed and verified before starting Phase 6.
+- Keep future-phase functionality separate from the current implementation.
+- Prefer simple, explicit and maintainable solutions over unnecessary abstractions.
 
 ---
 
@@ -66,141 +70,186 @@ Completed:
 
 ---
 
-### Phase 5: Database (done, branch `phase-5-database`)
-
-- Completed: five migrations (extensions and enums; categories and businesses; services and schedule; appointments with the overlap exclusion constraint; waiting list, notifications and reviews with a rating trigger and Realtime), RLS on every table, column-level grants, generated types, `gen:types` script, demo seed script.
-- Verification (developer-reported): SQL checks per migration: 2 (exclusion demo), 8, 34, 19 and 45; RLS, grants and function audit queries; `npm run check` passes (55 tests).
-- Last commit on the branch: fill in. Merge commit: fill in after the merge.
+## Phase 5: Database (DONE)
 
 **Branch:** `phase-5-database`
 
-### Existing migration files
+**Merge commit:** `b140654` (PR #3, developer-reported).
 
-The developer inspected `supabase/migrations/` on 2026-12-11. Four migration files were present:
+Completed five database migrations:
 
-1. `20261207204802_create_profiles.sql`
-2. `20261210191634_extensions_and_enums.sql`
-3. `20261210201826_categories_and_businesses.sql`
-4. `20261211080312_business_services_and_schedule.sql`
+1. Extensions and enums.
+2. Categories and businesses.
+3. Services and scheduling.
+4. Appointments with the overlap exclusion constraint.
+5. Waiting list, notifications and reviews with a rating trigger and Realtime.
 
-The profiles migration is separate from the numbered database design migration plan.
+Also completed:
 
-### Completed implementation
-
-- Profiles database migration.
-- Extensions and enums migration.
-- Categories and businesses migration.
-- Database types generation script.
+- RLS policies on every relevant table.
+- Column-level grants and revokes.
+- Database constraints and indexes.
+- Business ownership helper.
 - Generated Supabase database types.
-- Services and scheduling migration.
-- Database design documentation updated for businesses, services and scheduling.
-- RLS, grants, constraints and ownership helper implementation for the completed tables.
+- `npm run gen:types` script.
+- Demo seed script.
 
-### Migration: Services and Scheduling
+**Verification (developer-reported):**
 
-Implemented tables:
+- SQL checks per migration: 2, 8, 34, 19 and 45.
+- RLS, grants and function audit queries.
+- Migration 3 tests 1–9 passed.
+- `npm run check`: PASS with 55 tests at the time.
+- Supabase CLI updated to 3.6.0.
+- Security and Performance Advisors reported no errors.
 
-- `services`
-- `working_hours`
-- `business_breaks`
-- `blocked_periods`
+**Security audit (developer-reported):**
 
-Implemented security and database rules:
+- RLS enabled on 11 of 11 public tables.
+- Anonymous role has SELECT only on 6 public tables.
+- Client writes are limited to explicit columns.
+- Two SECURITY DEFINER functions, both with an empty `search_path`.
+- Demo seed verified: 8 businesses and 19 services.
 
-- PostgreSQL CHECK and UNIQUE constraints.
-- Foreign keys.
-- Indexes.
-- Row Level Security (RLS).
-- Column-level GRANT and REVOKE permissions.
-- `public.owns_business(uuid)` security-invoker helper function.
-- Public access restrictions for inactive businesses and services.
-- Owner-only write permissions where specified.
-- `services.business_id` is deliberately not updateable through client permissions.
+These are historical developer-reported results. They are not a substitute for checking the current database state.
 
-### Migration 3 – Tests 1–9 (PASSED)
+---
 
-All nine test groups were executed. The developer reported the expected results:
+### Phase 6: Business discovery (done, branch `phase-6-discovery`)
 
-1. Owner A successfully inserts a service into their own business. Result: `count = 2`.
-2. Owner B cannot insert a service into Owner A's business. Result: `42501` – RLS violation.
-3. Updating `business_id` is blocked by column-level permissions. Result: `42501` – permission denied.
-4. CHECK and UNIQUE constraints:
-   - `23514` – invalid service price.
-   - `23514` – invalid service duration.
-   - `23505` – duplicate service name.
-5. Owner B cannot update or delete Owner A's service. Owner A still sees `Haircut` with price `15.00`.
-6. Duplicate working-hours entry for the same business and day is rejected. Result: `23505`.
-7. Working-hours constraints:
-   - `23514` – invalid opening and closing times.
-   - `23514` – invalid day of week.
-   - Closed day with NULL opening and closing times is accepted.
-8. `owns_business()` returns `true` for Owner A and `false` for Owner B.
-9. Anonymous access:
-   - Active business: 1 visible service and 2 visible working-hours records.
-   - Deactivated service: 0 visible services.
-   - Deactivated business: 0 visible services and 0 visible working-hours records.
-   - Anonymous execution of `owns_business()` is blocked with `42501`.
-
-**Migration 3 test status:** All 9 test groups passed.
+- Completed: discovery design; migration 6 (`search_businesses`, trigram indexes; 29 SQL checks); data layer (query, mapper with a fallback category, query keys); explore URL contract (builder and zod parser in separate files); Explore page (filter form, results, numbered pagination, loading, empty, error and offline states); Featured Businesses on the landing page from the database; business details page (one embedded query for services, working hours and breaks; booking button disabled until Phase 7); formatters for price, duration and time; shared category visual; lazy-loaded pages; focus moves to the results heading after pagination; scroll padding below the sticky Navbar.
+- Verification (seen output): `npm run check` passes with <N> tests. Main chunk <X> kB (gzip <Y>); ExplorePage <..> kB; BusinessDetailsPage <..> kB; the zod and schemas chunks are unchanged since Step 4.
+- Verification (developer-reported): details page shows services sorted by name, hours with a break and a closed Sunday, the not-found state and a single network request; Explore offline state and recovery; Featured Businesses states (demo note, skeletons, error with retry, empty state).
+- Lighthouse (developer-reported, production preview, mobile): landing <P/A/BP/SEO>; /explore <P/A/BP/SEO>; business page <P/A/BP/SEO>. Failing audits: <names or none>.
+- Design checkpoint (developer-reported): <problems found and fixed, or "no problems found" for 375/768/1280px>.
+- Not verified: <everything you skipped, for example select history after the replace fix, offline on the details page>.
+- Merge commit: fill in from `git log` after the merge.
+- Next step: Phase 7 (booking engine).
 
 ### Latest verification
 
-The developer ran `npm run check` and reported:
+**Full project check (developer-reported):**
 
-- Prettier: PASS.
-- ESLint: PASS.
-- Vitest: 7 test files passed, 55 tests passed.
-- TypeScript (`tsc -b`): PASS.
-- Vite production build: PASS.
+- `npm run check`: PASS.
+- Vitest: 151 tests passed.
+- Production build: PASS.
 
-**Non-blocking warning:**
+**Latest reported bundle sizes:**
 
-- Vite reported a JavaScript chunk larger than 500 kB after minification.
-- The production build completed successfully.
-- Bundle optimization may be considered as a follow-up.
+| Bundle            |      Size |
+| ----------------- | --------: |
+| Main chunk        | 581.72 kB |
+| Main chunk (gzip) | 170.92 kB |
+| ExplorePage       |   7.69 kB |
+| Zod               |  40.22 kB |
+| Schemas           |  83.68 kB |
 
-### Current migration status
+The main JavaScript chunk exceeds Vite's 500 kB warning threshold.
 
-| Migration | Scope                                               | Status                        |
-| --------- | --------------------------------------------------- | ----------------------------- |
-| 1         | Extensions and enums                                | Implemented                   |
-| 2         | Categories and businesses                           | Implemented                   |
-| 3         | Services, working hours, breaks and blocked periods | Implemented; Tests 1–9 passed |
-| 4         | Appointments                                        | Not yet created               |
-| 5         | Waiting list, notifications and reviews             | Not yet created               |
-| 6         | Demo seed                                           | Not yet completed             |
+The Zod and schemas chunk sizes remained unchanged after the Featured Businesses implementation. This suggests the landing page does not import Zod, but a fresh browser Network check has not been completed.
 
-The status above reflects the migration files inspected on 2026-12-11. Always verify the actual repository before relying on this snapshot.
+**Additional verification (developer-reported):**
 
-### Remaining work
+- Explore offline state and recovery worked.
+- Featured Businesses displayed four demo businesses.
+- Demo note appeared above the cards.
+- Four loading skeletons appeared.
+- Error state displayed a retry action.
+- Empty state displayed a link to business-owner registration.
+- Seeded businesses appeared in alphabetical order.
 
-1. Inspect existing schema and policies before designing Migration 4.
-2. Implement appointments, including:
-   - Foreign keys and integrity constraints.
-   - Double-booking exclusion constraint.
-   - Required indexes.
-   - Customer and business-owner read policies.
-   - Owner access to customer profiles for customers with appointments at their business.
-   - No direct client INSERT, UPDATE or DELETE on appointments.
-   - Verified: 19 SQL checks (overlap, buffer, composite FK, RLS visibility, deferred FK).
-3. Test Migration 4 thoroughly, including RLS and overlapping appointments.
-4. Regenerate database types using `npm run gen:types`.
-5. Run `npm run check` and report the actual result.
-6. Implement and test Migration 5.
-7. Implement and verify the demo seed.
-8. Update database documentation and progress records after each milestone.
-9. Complete Phase 5 before moving to Phase 6 – Business Discovery.
+### Technical decisions
+
+- `search_businesses` is a security-invoker RPC.
+- Search explicitly filters active businesses.
+- Search input and location input are trimmed and limited to 100 characters.
+- Search special characters `%`, `_` and `\` are escaped.
+- Category filtering uses category slugs.
+- Pagination uses a page size of 12.
+- Search results use deterministic ordering.
+- Total result count is returned through `count(*) over()`.
+- TanStack Query uses `keepPreviousData`.
+- Query `staleTime` is 60 seconds.
+- Rating filtering and sorting remain disabled until Phase 10.
+- Explore page is lazy-loaded.
+- `parseExploreSearch` is kept separate from `explore-search.ts` to avoid importing Zod into the landing page bundle.
+- Select changes use history replacement (`replace`); search submission, pagination and Clear filters use history push.
+- Featured Businesses currently displays the newest four active businesses because a curation flag does not exist yet.
+- The landing page uses a plain search parameter object rather than importing `explore-params`.
+
+### Known discrepancies and limitations
+
+- Seeded businesses share the same `created_at` because they were inserted in a single transaction. PostgreSQL's transaction timestamp is stable within that transaction. Therefore, the `newest` sort falls back to alphabetical name ordering for these seeded records.
+- Rating filters and rating sorting are intentionally disabled until Phase 10.
+- Business cards link to `/business/:slug`, but the business details page is not implemented yet.
+- Business logo and cover images remain unused until Storage is wired up in Phase 9.
+- Booking is not implemented yet.
+- Reviews are not displayed on the business details page; they belong to Phase 10.
+
+### Not yet verified
+
+- Browser Network check confirming the landing page loads only the expected JavaScript chunks.
+- Select history replacement behaviour after the committed fix.
+- Focus behaviour when the Next pagination link disappears on the last page.
+- Scroll restoration when using browser Back after pagination.
+- Lighthouse audit for `/explore`.
+- Full landing-to-Explore user flow.
+- Business card navigation target after the details page is implemented.
+
+Do not mark these checks as completed without actual developer-reported results.
+
+### Remaining steps
+
+**Step 6 – Business details page**
+
+Route: `/business/:slug`
+
+Expected functionality:
+
+- Business information and category.
+- Active services.
+- Service selection.
+- Working hours and breaks.
+- Loading, error and not-found states.
+- AZN price formatting.
+- Human-readable service duration.
+- Correct document title.
+
+Important decisions:
+
+- Use an appropriately secured Supabase query for the business and related records.
+- Inspect the actual schema, relationship names and RLS policies before implementation.
+- Do not display an "Open now" status until timezone handling is implemented in Phase 7.
+- Show business hours in the business's local timezone.
+- Booking button remains unavailable with the text: `Online booking opens in the next update.`
+- Do not add reviews yet; reviews belong to Phase 10.
+- Missing or inactive businesses must show a not-found state and a link back to Explore.
+
+**Step 7 – Design checkpoint and Phase 6 closure**
+
+- Review the discovery experience.
+- Check responsive behaviour and accessibility.
+- Verify navigation and browser history.
+- Review outstanding issues.
+- Run the required checks.
+- Update documentation with actual results.
+- Close Phase 6 only after the design checkpoint and required verification are complete.
+
+**Latest documented Step 5 commit:** `20630bf` – `docs: document the featured businesses source`.
+
+**Next step:** Step 6 – Business details page.
 
 ---
 
 ## Current Project Status
 
-- Current phase: Phase 5 – Database.
-- Current branch: `phase-5-database`.
-- Latest confirmed commit: `1cc74b3` – `docs: update project progress for database phase`.
-- Working tree: `docs/PROGRESS.md` has uncommitted changes.
-- Latest completed database milestone: Services and Scheduling migration, with SQL Tests 1–9 passed.
-- Latest project verification: `npm run check` passed, with 55 tests.
-- Next step: Review the existing schema and plan Migration 4 – Appointments.
+- **Current phase:** Phase 6 – Business Discovery.
+- **Current branch:** `phase-6-discovery`.
+- **Last documented commit:** `20630bf` – `docs: document the featured businesses source`.
+- **Completed Phase 6 steps:** Steps 1–5.
+- **Next implementation step:** Step 6 – Business details page at `/business/:slug`.
+- **Final Phase 6 step:** Step 7 – Design checkpoint and phase closure.
+- **Latest reported full verification:** `npm run check`, 151 tests passed, production build passed.
+- **Outstanding checks:** Listed under Phase 6 – Not yet verified.
 
-**Important:** This document is a progress snapshot, not a substitute for repository verification. Always inspect actual migration files, Git history and database state before assuming that a task is completed.
+**Important:** This document is a progress snapshot dated 2026-12-20, based on developer-reported results and previously inspected project information. Always inspect actual Git history, working-tree state, source code, migrations and database state before assuming that a task is completed.

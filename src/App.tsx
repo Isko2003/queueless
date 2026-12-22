@@ -2,7 +2,6 @@ import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import RootLayout from '@/app/RootLayout'
 import HomePage from '@/pages/Home/HomePage'
-import ExplorePage from '@/pages/Explore/ExplorePage'
 import NotFoundPage from './pages/NotFound/NotFoundPage'
 import { GuestOnlyRoute } from './features/auth/components/GuestOnlyRoute'
 import { ProtectedRoute } from './features/auth/components/ProtectedRoute'
@@ -14,6 +13,8 @@ const DashboardPage = lazy(() => import('@/pages/Dashboard/DashboardPage'))
 const BusinessDashboardPage = lazy(() => import('@/pages/BusinessDashboard/BusinessDashboardPage'))
 const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPassword/ForgotPasswordPage'))
 const UpdatePasswordPage = lazy(() => import('@/pages/UpdatePassword/UpdatePasswordPage'))
+const ExplorePage = lazy(() => import('@/pages/Explore/ExplorePage'))
+const BusinessDetailsPage = lazy(() => import('@/pages/BusinessDetails/BusinessDetailsPage'))
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
             <Route path="business-dashboard" element={<BusinessDashboardPage />} />
           </Route>
         </Route>
+        <Route path="business/:slug" element={<BusinessDetailsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
