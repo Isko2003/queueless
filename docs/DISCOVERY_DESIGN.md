@@ -127,6 +127,15 @@ The first and last pages remain visible when ellipses are used. The current page
 - The Demo note above the cards is shown only when a displayed business has `is_demo = true`.
 - The landing page must not import `explore-params` (it pulls in zod).
 
+## Business details page
+
+- Route: `/business/:slug`. One embedded PostgREST query loads the business, its category, active services, working hours and breaks. RLS applies to every table.
+- Public filters are explicit: `is_active` on the business and on services. Owners can read inactive rows through RLS, the public page must not show them.
+- `null` means not found (a successful query). Errors are network or server problems and offer a retry.
+- Services use a radio group. The booking button stays disabled with "Online booking opens in the next update." until Phase 7.
+- Working hours are shown Monday first, with breaks. Days without a row count as closed. There is no "open now" indicator until time zone handling exists (Phase 7).
+- Reviews are not shown until Phase 10.
+
 ## Steps
 
 1. Migration 6 (`search_businesses`) with SQL tests (done)
@@ -134,5 +143,5 @@ The first and last pages remain visible when ellipses are used. The current page
 3. `parseExploreSearch` and tightening `ExploreSearch.category` to `CategorySlug` (done)
 4. Explore page (done)
 5. Landing "Featured Businesses" reads from the database; remove `demo-businesses.ts` (done)
-6. Business details page
+6. Business details page (done)
 7. Design checkpoint and phase closure

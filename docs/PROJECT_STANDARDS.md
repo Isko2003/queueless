@@ -115,6 +115,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Form drafts live in component state; committed filters live in the URL. Reset a draft from props by adjusting state during render, not with an effect or a key.
 - Scrolling caused by a user click happens in the click handler, not in an effect, so Back and Forward keep the browser scroll restoration.
 - Loading UI must consider `isPaused`: a query can be pending and paused when the browser is offline.
+- Presentation formatting (price, duration, time) lives in pure functions in src/utils/format.ts with tests.
 
 ## 10. Change control
 
@@ -150,6 +151,9 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Pagination focus management remains a known accessibility gap: verify focus behaviour when navigating to the last page and when the Next link disappears.
 - Business cards ignore logo and cover images until Storage is wired up (Phase 9).
 - Seeded businesses share one `created_at` (a single transaction), so "newest" falls back to name order.
+- The SPA cannot return a real HTTP 404 for unknown businesses; the page shows a not-found state and sets the title.
+- The details page shows a generated category visual; cover and logo images wait for Storage (Phase 9).
+- Add an "open now" indicator with business time zone handling (Phase 7).
 
 ## 13. Decision log
 
@@ -169,3 +173,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-11: The `?role=business-owner` param is parsed by a plain function (`parseRoleParam`), not Zod. Unknown values fall back to `customer`. The database trigger accepts only `business_owner`, everything else becomes `customer`.
 - 2026-12-20: Featured Businesses shows the newest four active businesses. There is no curation flag yet.
 - 2026-12-20: Select filter changes replace the current browser history entry. Search submission, pagination and Clear filters push a new history entry.
+- 2026-12-20: The business details page loads everything in one embedded query; the booking button is disabled until Phase 7.
