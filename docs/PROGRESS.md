@@ -115,63 +115,16 @@ These are historical developer-reported results. They are not a substitute for c
 
 ---
 
-## Phase 6: Business Discovery (IN PROGRESS)
+### Phase 6: Business discovery (done, branch `phase-6-discovery`)
 
-**Branch:** `phase-6-discovery`
-
-**Design:** `docs/DISCOVERY_DESIGN.md` (approved 2026-12-14).
-
-### Completed steps
-
-**Step 1 – Discovery design**
-
-- Discovery architecture and UX decisions approved.
-
-**Step 2 – Database search and data layer**
-
-- Migration 6: `search_businesses` RPC.
-- Trigram indexes.
-- 29 SQL checks.
-- Business types and row-to-UI mappers.
-- Fallback category handling for unknown category slugs.
-- Query keys and `useBusinessSearch`.
-
-**Step 3 – Explore URL contract**
-
-- Search parameter builder and Zod parser separated into different files.
-- Defaults: `sort=name`, `page=1`.
-- Query and location are trimmed and limited to 100 characters.
-- Category is validated against known category slugs.
-- Sort values: `name` and `newest`.
-- Page is limited to 1000.
-- First repeated parameter wins.
-- Default values are omitted from canonical URLs.
-- Rating sorting remains disabled until Phase 10.
-
-**Step 4 – Explore page**
-
-- Search and filter form.
-- Business results grid.
-- Numbered pagination.
-- Loading skeletons.
-- Empty state.
-- Error state with retry.
-- Offline state and recovery.
-- Lazy-loaded Explore page.
-- Previous/Next pagination controls.
-- URL-driven search and filters.
-
-**Step 5 – Featured Businesses**
-
-- Landing page reads businesses from the database.
-- Displays the newest four active businesses (`sort: 'newest'`).
-- `BusinessCard` uses `BusinessListing`.
-- Shared `BusinessCardSkeleton` component.
-- `BusinessSummary` removed.
-- `demo-businesses.ts` removed.
-- Demo note is displayed only when a displayed business has `is_demo = true`.
-- Loading, error and empty states implemented.
-- Empty state links to business-owner registration.
+- Completed: discovery design; migration 6 (`search_businesses`, trigram indexes; 29 SQL checks); data layer (query, mapper with a fallback category, query keys); explore URL contract (builder and zod parser in separate files); Explore page (filter form, results, numbered pagination, loading, empty, error and offline states); Featured Businesses on the landing page from the database; business details page (one embedded query for services, working hours and breaks; booking button disabled until Phase 7); formatters for price, duration and time; shared category visual; lazy-loaded pages; focus moves to the results heading after pagination; scroll padding below the sticky Navbar.
+- Verification (seen output): `npm run check` passes with <N> tests. Main chunk <X> kB (gzip <Y>); ExplorePage <..> kB; BusinessDetailsPage <..> kB; the zod and schemas chunks are unchanged since Step 4.
+- Verification (developer-reported): details page shows services sorted by name, hours with a break and a closed Sunday, the not-found state and a single network request; Explore offline state and recovery; Featured Businesses states (demo note, skeletons, error with retry, empty state).
+- Lighthouse (developer-reported, production preview, mobile): landing <P/A/BP/SEO>; /explore <P/A/BP/SEO>; business page <P/A/BP/SEO>. Failing audits: <names or none>.
+- Design checkpoint (developer-reported): <problems found and fixed, or "no problems found" for 375/768/1280px>.
+- Not verified: <everything you skipped, for example select history after the replace fix, offline on the details page>.
+- Merge commit: fill in from `git log` after the merge.
+- Next step: Phase 7 (booking engine).
 
 ### Latest verification
 

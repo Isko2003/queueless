@@ -8,6 +8,20 @@ Less Waiting. More Living.
 
 QueueLess is a reservation platform that lets customers book appointments with service businesses and helps businesses manage those bookings.
 
+## Features
+
+### Implemented
+
+- Authentication
+- Landing page
+- Business discovery: search by name, service, location and category, sorting, numbered pagination and business detail pages (online booking is planned for Phase 7)
+
+### Planned
+
+- Online appointment booking
+- Customer dashboard
+- Business dashboard
+
 ## Tech Stack
 
 - React
@@ -46,4 +60,4 @@ QueueLess is a reservation platform that lets customers book appointments with s
 
 ## Status
 
-Authentication and the landing page are implemented, and the database schema is in progress. Business discovery, booking and the dashboards are planned and not available yet. See `docs/PROGRESS.md` for detailed status.
+Authentication, the landing page, business discovery and business detail pages are implemented. Online booking and dashboards are planned for upcoming phases. See `docs/PROGRESS.md` for detailed status.

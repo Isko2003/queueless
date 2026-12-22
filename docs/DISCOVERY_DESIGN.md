@@ -136,6 +136,12 @@ The first and last pages remain visible when ellipses are used. The current page
 - Working hours are shown Monday first, with breaks. Days without a row count as closed. There is no "open now" indicator until time zone handling exists (Phase 7).
 - Reviews are not shown until Phase 10.
 
+## Accessibility decisions
+
+- After a pagination click, focus moves to the visually hidden results heading (tabIndex -1), so focus is never left on a link that disappears (for example "Next" on the last page). Back and Forward keep the browser behaviour.
+- `scroll-padding-top: 5rem` on `html` keeps focused elements below the sticky Navbar.
+- The results region announces status changes through a live region ("Updating results…", counts, offline).
+
 ## Steps
 
 1. Migration 6 (`search_businesses`) with SQL tests (done)
@@ -144,4 +150,4 @@ The first and last pages remain visible when ellipses are used. The current page
 4. Explore page (done)
 5. Landing "Featured Businesses" reads from the database; remove `demo-businesses.ts` (done)
 6. Business details page (done)
-7. Design checkpoint and phase closure
+7. Design checkpoint and phase closure (done)

@@ -23,8 +23,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 3     | Landing page (10 sections)                                      | Done        |
 | 4     | Authentication                                                  | Done        |
 | 5     | Database                                                        | Done        |
-| 6     | Business discovery                                              | In Progress |
-| 7     | Booking engine                                                  | Planned     |
+| 6     | Business discovery                                              | Done        |
+| 7     | Booking engine                                                  | In progress |
 | 8     | Customer dashboard                                              | Planned     |
 | 9     | Business dashboard                                              | Planned     |
 | 10    | Advanced features (waiting list, realtime, rescheduling, email) | Planned     |
@@ -116,6 +116,8 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Scrolling caused by a user click happens in the click handler, not in an effect, so Back and Forward keep the browser scroll restoration.
 - Loading UI must consider `isPaused`: a query can be pending and paused when the browser is offline.
 - Presentation formatting (price, duration, time) lives in pure functions in src/utils/format.ts with tests.
+- After a user-triggered content change (for example pagination), move focus to a programmatically focusable heading at the start of the new content. Use tabIndex={-1} and focus({ preventScroll: true }) in the click handler, not in an effect.
+- A sticky header needs scroll-padding-top on html so focused elements and anchors are not hidden behind it.
 
 ## 10. Change control
 
@@ -148,12 +150,13 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Public reviews expose `customer_id`. Serve reviews through a view that shows only a display name (Phase 10).
 - Owners need to see names of waiting-list customers: extend the profiles policy (Phase 10).
 - Add automatic expiry for pending appointments and past waiting-list entries (status `expired`).
-- Pagination focus management remains a known accessibility gap: verify focus behaviour when navigating to the last page and when the Next link disappears.
 - Business cards ignore logo and cover images until Storage is wired up (Phase 9).
 - Seeded businesses share one `created_at` (a single transaction), so "newest" falls back to name order.
 - The SPA cannot return a real HTTP 404 for unknown businesses; the page shows a not-found state and sets the title.
-- The details page shows a generated category visual; cover and logo images wait for Storage (Phase 9).
 - Add an "open now" indicator with business time zone handling (Phase 7).
+- api.ts holds both search and details queries; the details mapper ships in the main chunk (about 2 kB). Split into per-route modules if the main chunk grows.
+- Phase 7 must handle time zones (businesses.timezone) and may add an "open now" indicator to the details page.
+- Page titles do not reflect Explore filters; revisit if needed.
 
 ## 13. Decision log
 
@@ -174,3 +177,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-20: Featured Businesses shows the newest four active businesses. There is no curation flag yet.
 - 2026-12-20: Select filter changes replace the current browser history entry. Search submission, pagination and Clear filters push a new history entry.
 - 2026-12-20: The business details page loads everything in one embedded query; the booking button is disabled until Phase 7.
+- 2026-12-22: Phase 6 closed. Discovery uses a database search function, URL-driven filters, numbered pagination and a single embedded query for business details.

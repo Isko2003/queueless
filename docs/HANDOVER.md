@@ -62,7 +62,7 @@ Never assume commit references, branch state or working-tree cleanliness are sti
 
 ### Current phase
 
-**Phase 6 – Business Discovery (In Progress)**
+Phase 6 (discovery) is complete and merged. Phase 7 (booking engine) is next: design first (time zones, slot generation, create_appointment with the overlap constraint), then migrations and the booking flow.
 
 Branch: `phase-6-discovery`
 
