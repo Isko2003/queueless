@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { ErrorState } from '@/components/common/ErrorState'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Pagination } from '@/components/ui/Pagination'
@@ -21,6 +21,13 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
   const { data, isPending, isPaused, isError, isPlaceholderData, refetch } = useBusinessSearch(
     toSearchParams(filters),
   )
+
+  const resultsHeadingRef = useRef<HTMLHeadingElement>(null)
+
+  function handlePageNavigation() {
+    window.scrollTo(0, 0)
+    resultsHeadingRef.current?.focus({ preventScroll: true })
+  }
 
   const statusText = getResultsStatus({
     isPending,
@@ -100,7 +107,7 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
             currentPage={filters.page}
             totalPages={totalPages}
             getPageHref={getPageHref}
-            onNavigate={() => window.scrollTo(0, 0)}
+            onNavigate={handlePageNavigation}
           />
         )}
       </>
@@ -109,7 +116,9 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
 
   return (
     <>
-      <h2 className="sr-only">Results</h2>
+      <h2 ref={resultsHeadingRef} tabIndex={-1} className="sr-only focus:outline-hidden">
+        Results
+      </h2>
       <p role="status" className="mt-3 text-sm text-foreground/70">
         {statusText}
       </p>
