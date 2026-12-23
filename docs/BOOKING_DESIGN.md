@@ -20,9 +20,16 @@
 1. get_available_slots (done after SQL tests) (done)
 2. create_appointment with concurrency handling (done)
 3. Booking page: date and slot picker (done)
-4. Review, confirm and confirmation screen
+4. Review, confirm and confirmation screen (done)
 5. Checkpoint and phase closure
 
 ## Booking page
 
 Route /business/:slug/book?service=&date= (authenticated). Dates use the business time zone via Intl (no date-fns). Only the selected start is stored; the slot is derived from the current list.
+
+## Confirmation
+
+- useMutation with no retry and networkMode 'always': an offline booking fails at once and is never queued.
+- On settle the slot queries are invalidated.
+- /booking/confirmation/:appointmentId reads the appointment through RLS.
+- Known limitation: if the response is lost after the database commits, a second attempt reports BK003.
