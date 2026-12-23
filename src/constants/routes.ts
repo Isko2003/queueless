@@ -14,4 +14,5 @@ export const ROUTES = {
   updatePassword: '/update-password',
   book: (slug: string, serviceId: string) =>
     `/business/${encodeURIComponent(slug)}/book?service=${encodeURIComponent(serviceId)}`,
+  confirmation: (id: string) => `/booking/confirmation/${encodeURIComponent(id)}`,
 } as const

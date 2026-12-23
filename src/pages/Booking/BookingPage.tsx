@@ -3,6 +3,7 @@ import { PageLoader } from '@/components/common/Spinner'
 import { Container } from '@/components/layout/Container'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ROUTES } from '@/constants/routes'
+import { ConfirmBooking } from '@/features/bookings/components/ConfirmBooking'
 import { DatePicker } from '@/features/bookings/components/DatePicker'
 import { SlotPicker } from '@/features/bookings/components/SlotPicker'
 import {
@@ -96,17 +97,18 @@ function BookingFlow({ business, service }: BookingFlowProps) {
         </section>
       </div>
 
-      <aside aria-live="polite" className="rounded-xl border border-border bg-surface p-5">
+      <aside className="rounded-xl border border-border bg-surface p-5">
         <h2 className="text-lg font-semibold">Your booking</h2>
         <p className="mt-3 font-medium">{service.name}</p>
         <p className="text-sm text-foreground/70">
           {formatDuration(service.durationMinutes)} · {formatPrice(service.price)}
         </p>
-        <p className="mt-3 text-sm">
+        <p aria-live="polite" className="mt-3 text-sm">
           {selected
             ? `${formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}, ${formatSlotTime(selected.startsAt, business.timezone)}`
             : 'Select a time.'}
         </p>
+        <ConfirmBooking serviceId={service.id} startsAt={selected?.startsAt ?? null} />
       </aside>
     </div>
   )
