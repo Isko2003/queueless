@@ -125,6 +125,7 @@ These are historical developer-reported results. They are not a substitute for c
 - Not verified: <everything you skipped, for example select history after the replace fix, offline on the details page>.
 - Merge commit: fill in from `git log` after the merge.
 - Next step: Phase 7 (booking engine).
+- Merge commit: 3d43ec8 (PR #4), Lighthouse and tests: developer-reported without problems, scores not recorded.
 
 ### Latest verification
 
