@@ -10,3 +10,15 @@ const MESSAGES = new Map([
 export function getBookingErrorMessage(code: string | undefined): string {
   return MESSAGES.get(code ?? '') ?? 'We could not complete your booking. Please try again.'
 }
+
+export function getErrorCode(error: unknown): string | undefined {
+  if (typeof error !== 'object' || error === null) {
+    return undefined
+  }
+
+  if (!('code' in error) || typeof error.code !== 'string') {
+    return undefined
+  }
+
+  return error.code
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getBookingErrorMessage } from './booking-errors'
+import { getBookingErrorMessage, getErrorCode } from './booking-errors'
 
 describe('getBookingErrorMessage', () => {
   it.each([
@@ -24,5 +24,17 @@ describe('getBookingErrorMessage', () => {
     expect(getBookingErrorMessage(undefined)).toBe(
       'We could not complete your booking. Please try again.',
     )
+  })
+})
+
+describe('getErrorCode', () => {
+  it.each([
+    [{ code: 'BK003' }, 'BK003'],
+    [null, undefined],
+    ['BK003', undefined],
+    [{}, undefined],
+    [{ code: 1 }, undefined],
+  ])('returns the correct code for %j', (error, expected) => {
+    expect(getErrorCode(error)).toBe(expected)
   })
 })
