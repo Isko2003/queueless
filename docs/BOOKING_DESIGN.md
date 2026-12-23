@@ -17,8 +17,12 @@
 
 ## Steps
 
-1. get_available_slots (done after SQL tests)
-2. create_appointment with concurrency handling
-3. Booking page: date and slot picker
+1. get_available_slots (done after SQL tests) (done)
+2. create_appointment with concurrency handling (done)
+3. Booking page: date and slot picker (done)
 4. Review, confirm and confirmation screen
 5. Checkpoint and phase closure
+
+## Booking page
+
+Route /business/:slug/book?service=&date= (authenticated). Dates use the business time zone via Intl (no date-fns). Only the selected start is stored; the slot is derived from the current list.
