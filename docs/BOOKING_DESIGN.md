@@ -7,6 +7,14 @@
 - Limitation: no DST edge-case handling (the default zone Asia/Baku has none).
 - Supabase may warn that a security definer function is callable by anon. This is intentional.
 
+## create_appointment
+
+- Security definer, authenticated only. The client sends service, start time and notes; customer, price, duration and status come from the database.
+- Validates through get_available_slots; the exclusion constraint resolves concurrent attempts (mapped to BK003).
+- Error codes BK001-BK006 are a contract with the UI.
+- At most 5 future pending requests per customer (soft limit).
+- Notifications and expiry of pending requests arrive in Phase 10.
+
 ## Steps
 
 1. get_available_slots (done after SQL tests)
