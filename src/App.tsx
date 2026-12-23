@@ -15,6 +15,7 @@ const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPassword/ForgotPassw
 const UpdatePasswordPage = lazy(() => import('@/pages/UpdatePassword/UpdatePasswordPage'))
 const ExplorePage = lazy(() => import('@/pages/Explore/ExplorePage'))
 const BusinessDetailsPage = lazy(() => import('@/pages/BusinessDetails/BusinessDetailsPage'))
+const BookingPage = lazy(() => import('@/pages/Booking/BookingPage'))
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
           <Route element={<RoleRoute allow="business_owner" />}>
             <Route path="business-dashboard" element={<BusinessDashboardPage />} />
           </Route>
+          <Route path="business/:slug/book" element={<BookingPage />} />
         </Route>
         <Route path="business/:slug" element={<BusinessDetailsPage />} />
         <Route path="*" element={<NotFoundPage />} />

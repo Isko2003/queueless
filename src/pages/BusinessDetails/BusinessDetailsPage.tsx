@@ -29,7 +29,11 @@ function BusinessDetailsContent({ business }: { business: BusinessDetails }) {
             Services
           </h2>
           <div className="mt-4">
-            <ServicePicker key={business.id} services={business.services} />
+            <ServicePicker
+              key={business.id}
+              services={business.services}
+              businessSlug={business.slug}
+            />
           </div>
         </section>
         <section
