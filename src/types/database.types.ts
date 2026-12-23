@@ -591,6 +591,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_appointment: {
+        Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
+        Returns: string
+      }
       get_available_slots: {
         Args: { p_date: string; p_service_id: string }
         Returns: {
