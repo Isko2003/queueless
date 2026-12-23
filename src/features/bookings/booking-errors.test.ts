@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest'
+
+import { getBookingErrorMessage } from './booking-errors'
+
+describe('getBookingErrorMessage', () => {
+  it.each([
+    ['BK001', 'Please log in to book an appointment.'],
+    ['BK002', 'This service is no longer available.'],
+    ['BK003', 'This time is no longer available. Please choose another one.'],
+    ['BK004', 'You cannot book your own business.'],
+    ['BK005', 'You have too many pending requests. Wait for a reply or cancel one.'],
+    ['BK006', 'Notes must be 500 characters or fewer.'],
+  ])('returns the correct message for %s', (code, expected) => {
+    expect(getBookingErrorMessage(code)).toBe(expected)
+  })
+
+  it('returns a fallback message for an unknown code', () => {
+    expect(getBookingErrorMessage('UNKNOWN')).toBe(
+      'We could not complete your booking. Please try again.',
+    )
+  })
+
+  it('returns a fallback message when code is undefined', () => {
+    expect(getBookingErrorMessage(undefined)).toBe(
+      'We could not complete your booking. Please try again.',
+    )
+  })
+})
