@@ -591,6 +591,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_appointment: {
+        Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
+        Returns: string
+      }
+      get_available_slots: {
+        Args: { p_date: string; p_service_id: string }
+        Returns: {
+          ends_at: string
+          starts_at: string
+        }[]
+      }
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
       search_businesses: {
         Args: {

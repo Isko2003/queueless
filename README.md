@@ -15,10 +15,10 @@ QueueLess is a reservation platform that lets customers book appointments with s
 - Authentication
 - Landing page
 - Business discovery: search by name, service, location and category, sorting, numbered pagination and business detail pages (online booking is planned for Phase 7)
+- Online booking with server-side availability and double-booking prevention
 
 ### Planned
 
-- Online appointment booking
 - Customer dashboard
 - Business dashboard
 

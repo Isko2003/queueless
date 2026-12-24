@@ -2,12 +2,15 @@ import { useId, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import type { BusinessService } from '@/features/businesses/types'
 import { formatDuration, formatPrice } from '@/utils/format'
+import { ButtonLink } from '@/components/ui/ButtonLink'
+import { ROUTES } from '@/constants/routes'
 
 interface ServicePickerProps {
   services: BusinessService[]
+  businessSlug: string
 }
 
-export function ServicePicker({ services }: ServicePickerProps) {
+export function ServicePicker({ services, businessSlug }: ServicePickerProps) {
   const groupName = useId()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const selected = services.find((service) => service.id === selectedId)
@@ -60,10 +63,15 @@ export function ServicePicker({ services }: ServicePickerProps) {
             ? `Selected: ${selected.name}, ${formatPrice(selected.price)}, ${formatDuration(selected.durationMinutes)}`
             : 'Select a service to continue.'}
         </p>
-        <Button disabled className="mt-3 w-full sm:w-auto">
-          Book appointment
-        </Button>
-        <p className="mt-2 text-sm text-foreground/70">Online booking opens in the next update.</p>
+        {selected ? (
+          <ButtonLink to={ROUTES.book(businessSlug, selected.id)} className="mt-3 w-full sm:w-auto">
+            Book appointment
+          </ButtonLink>
+        ) : (
+          <Button disabled className="mt-3 w-full sm:w-auto">
+            Book appointment
+          </Button>
+        )}
       </div>
     </div>
   )

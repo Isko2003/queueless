@@ -12,4 +12,7 @@ export const ROUTES = {
   businessDashboard: '/business-dashboard',
   forgotPassword: '/forgot-password',
   updatePassword: '/update-password',
+  book: (slug: string, serviceId: string) =>
+    `/business/${encodeURIComponent(slug)}/book?service=${encodeURIComponent(serviceId)}`,
+  confirmation: (id: string) => `/booking/confirmation/${encodeURIComponent(id)}`,
 } as const

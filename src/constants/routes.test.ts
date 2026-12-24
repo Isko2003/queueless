@@ -15,3 +15,9 @@ describe('ROUTES.registerAsBusinessOwner', () => {
     expect(ROUTES.registerAsBusinessOwner).toBe('/register?role=business-owner')
   })
 })
+
+describe('ROUTES.book', () => {
+  it('builds a booking path with an encoded slug and service query', () => {
+    expect(ROUTES.book('a b', 's1')).toBe('/business/a%20b/book?service=s1')
+  })
+})
