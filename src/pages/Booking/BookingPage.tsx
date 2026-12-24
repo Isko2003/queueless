@@ -42,6 +42,15 @@ function BookingFlow({ business, service }: BookingFlowProps) {
     today
 
   const slots = useAvailableSlots(service.id, date)
+
+  if (!business.hasWorkingHours) {
+    return (
+      <p role="status" className="mt-8 text-foreground/70">
+        This business has not set its working hours yet, so online booking is not available.
+      </p>
+    )
+  }
+
   const selected = slots.data?.find((slot) => slot.startsAt === selectedStart)
 
   let times: ReactNode

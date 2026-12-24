@@ -3,10 +3,23 @@ import { PageLoader } from '@/components/common/Spinner'
 import { Container } from '@/components/layout/Container'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ROUTES } from '@/constants/routes'
+import type { Appointment } from '@/features/bookings/api'
 import { formatDate, formatSlotTime, todayInTimeZone } from '@/features/bookings/dates'
 import { useAppointment } from '@/features/bookings/use-appointment'
 import { formatDuration, formatPrice } from '@/utils/format'
 import { useParams } from 'react-router'
+
+const STATUS_LABELS: Record<Appointment['status'], string> = {
+  pending: 'Waiting for confirmation',
+  confirmed: 'Confirmed',
+  cancelled: 'Cancelled',
+  completed: 'Completed',
+  rejected: 'Rejected',
+}
+
+function focusOnMount(node: HTMLHeadingElement | null) {
+  node?.focus()
+}
 
 export default function ConfirmationPage() {
   const { appointmentId } = useParams()
@@ -44,13 +57,15 @@ export default function ConfirmationPage() {
     ['Time', `${formatSlotTime(data.startsAt, business.timezone)} (${business.timezone})`],
     ['Duration', formatDuration(data.durationMinutes)],
     ['Price', formatPrice(data.totalPrice)],
-    ['Status', data.status],
+    ['Status', STATUS_LABELS[data.status]],
   ]
 
   return (
     <Container className="max-w-xl py-12">
       <title>{`${heading} - QueueLess`}</title>
-      <h1 className="text-3xl font-bold tracking-tight">{heading}</h1>
+      <h1 ref={focusOnMount} tabIndex={-1} className="text-3xl font-bold tracking-tight">
+        {heading}
+      </h1>
       {data.status === 'pending' && (
         <p className="mt-2 text-foreground/70">The business has not confirmed it yet.</p>
       )}
