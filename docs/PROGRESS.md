@@ -127,6 +127,14 @@ These are historical developer-reported results. They are not a substitute for c
 - Next step: Phase 7 (booking engine).
 - Merge commit: 3d43ec8 (PR #4), Lighthouse and tests: developer-reported without problems, scores not recorded.
 
+### Phase 7: Booking engine (done, branch `phase-7-booking`)
+
+- Completed: CI workflow and branch ruleset; get_available_slots and create_appointment (codes BK001-BK006, pending limit); booking page in the business time zone; confirmation page.
+- Verification (seen output): 12 slot checks, 19 booking checks, a two-request race (one booked, one BK003), npm run check with 211 tests.
+- Verification (developer-reported): booking flow, taken-slot message, offline error, another account cannot open a confirmation.
+- Known limits: no idempotency key; no notifications or pending expiry (Phase 10); customers cannot list or cancel bookings yet (Phase 8).
+- Merge commit: fill in after the merge.
+
 ### Latest verification
 
 **Full project check (developer-reported):**

@@ -21,7 +21,7 @@
 2. create_appointment with concurrency handling (done)
 3. Booking page: date and slot picker (done)
 4. Review, confirm and confirmation screen (done)
-5. Checkpoint and phase closure
+5. Checkpoint and phase closure (done)
 
 ## Booking page
 

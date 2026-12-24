@@ -24,8 +24,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 4     | Authentication                                                  | Done        |
 | 5     | Database                                                        | Done        |
 | 6     | Business discovery                                              | Done        |
-| 7     | Booking engine                                                  | In progress |
-| 8     | Customer dashboard                                              | Planned     |
+| 7     | Booking engine                                                  | Done        |
+| 8     | Customer dashboard                                              | In progress |
 | 9     | Business dashboard                                              | Planned     |
 | 10    | Advanced features (waiting list, realtime, rescheduling, email) | Planned     |
 | 11    | Quality assurance                                               | Planned     |
@@ -157,6 +157,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - api.ts holds both search and details queries; the details mapper ships in the main chunk (about 2 kB). Split into per-route modules if the main chunk grows.
 - Phase 7 must handle time zones (businesses.timezone) and may add an "open now" indicator to the details page.
 - Page titles do not reflect Explore filters; revisit if needed.
+- Booking creation has no idempotency key. və - Expire unanswered pending appointments (Phase 10).
 
 ## 13. Decision log
 
@@ -178,3 +179,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-20: Select filter changes replace the current browser history entry. Search submission, pagination and Clear filters push a new history entry.
 - 2026-12-20: The business details page loads everything in one embedded query; the booking button is disabled until Phase 7.
 - 2026-12-22: Phase 6 closed. Discovery uses a database search function, URL-driven filters, numbered pagination and a single embedded query for business details.
+- 2026-12-24: Availability and booking are validated and written only in the database.
