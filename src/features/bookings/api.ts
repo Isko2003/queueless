@@ -38,27 +38,68 @@ export interface Appointment {
   durationMinutes: number
   totalPrice: number
   serviceName: string | null
-  business: { name: string; slug: string; timezone: string } | null
+  business: { name: string; slug: string; timezone: string; cancellationNoticeHours: number } | null
+}
+
+const APPOINTMENT_SELECT =
+  'id, status, starts_at, ends_at, total_price, businesses ( name, slug, timezone, cancellation_notice_hours ), services ( name )'
+
+interface AppointmentRow {
+  id: string
+  status: Appointment['status']
+  starts_at: string
+  ends_at: string
+  total_price: number
+  businesses: {
+    name: string
+    slug: string
+    timezone: string
+    cancellation_notice_hours: number
+  } | null
+  services: { name: string } | null
+}
+
+function toAppointment(row: AppointmentRow): Appointment {
+  const business = row.businesses
+  return {
+    id: row.id,
+    status: row.status,
+    startsAt: row.starts_at,
+    durationMinutes: (Date.parse(row.ends_at) - Date.parse(row.starts_at)) / 60_000,
+    totalPrice: Number(row.total_price),
+    serviceName: row.services?.name ?? null,
+    business: business && {
+      name: business.name,
+      slug: business.slug,
+      timezone: business.timezone,
+      cancellationNoticeHours: business.cancellation_notice_hours,
+    },
+  }
 }
 
 export async function fetchAppointment(id: string): Promise<Appointment | null> {
   const { data, error } = await supabase
     .from('appointments')
-    .select(
-      'id, status, starts_at, ends_at, total_price, businesses ( name, slug, timezone ), services ( name )',
-    )
+    .select(APPOINTMENT_SELECT)
     .eq('id', id)
     .maybeSingle()
   if (error?.code === '22P02') return null
   if (error) throw error
-  if (!data) return null
-  return {
-    id: data.id,
-    status: data.status,
-    startsAt: data.starts_at,
-    durationMinutes: Date.parse(data.ends_at) - Date.parse(data.starts_at),
-    totalPrice: Number(data.total_price),
-    serviceName: data.services?.name ?? null,
-    business: data.businesses,
-  }
+  return data ? toAppointment(data) : null
+}
+
+export async function fetchMyAppointments(customerId: string): Promise<Appointment[]> {
+  const { data, error } = await supabase
+    .from('appointments')
+    .select(APPOINTMENT_SELECT)
+    .eq('customer_id', customerId)
+    .order('starts_at', { ascending: false })
+    .limit(200)
+  if (error) throw error
+  return data.map(toAppointment)
+}
+
+export async function cancelAppointment(id: string): Promise<void> {
+  const { error } = await supabase.rpc('cancel_appointment', { p_appointment_id: id })
+  if (error) throw error
 }
