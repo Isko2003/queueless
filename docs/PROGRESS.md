@@ -133,7 +133,7 @@ These are historical developer-reported results. They are not a substitute for c
 - Verification (seen output): 12 slot checks, 19 booking checks, a two-request race (one booked, one BK003), npm run check with 211 tests.
 - Verification (developer-reported): booking flow, taken-slot message, offline error, another account cannot open a confirmation.
 - Known limits: no idempotency key; no notifications or pending expiry (Phase 10); customers cannot list or cancel bookings yet (Phase 8).
-- Merge commit: fill in after the merge.
+- Merge commit: merge: 3705355 (PR #5).
 
 ### Latest verification
 
