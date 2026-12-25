@@ -11,6 +11,7 @@ import { formatDuration, formatPrice } from '@/utils/format'
 import { Button } from '@/components/ui/Button'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { getBookingErrorMessage, getErrorCode } from '../booking-errors'
+import { ButtonLink } from '@/components/ui/ButtonLink'
 
 interface AppointmentCardProps {
   appointment: Appointment
@@ -65,23 +66,28 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
       </p>
 
       {cancelState === 'allowed' && (
-        <Button
-          variant="outline"
-          size="sm"
-          className="mt-4"
-          onClick={() => {
-            cancel.reset()
-            setOpen(true)
-          }}
-        >
-          Cancel appointment
-        </Button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {business && (
+            <ButtonLink to={ROUTES.reschedule(appointment.id)} variant="outline" size="sm">
+              Change time
+            </ButtonLink>
+          )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              cancel.reset()
+              setOpen(true)
+            }}
+          >
+            Cancel appointment
+          </Button>
+        </div>
       )}
 
       {cancelState === 'too-late' && (
         <p className="mt-4 text-sm text-foreground/70">
-          Cancelling needs {business?.cancellationNoticeHours} h notice. Please contact the
-          business.
+          Changes need {business?.cancellationNoticeHours} h notice. Please contact the business.
         </p>
       )}
 

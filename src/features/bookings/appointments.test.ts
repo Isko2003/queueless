@@ -79,6 +79,7 @@ describe('groupAppointments', () => {
         durationMinutes: 30,
         totalPrice: 20,
         serviceName: 'Haircut',
+        serviceId: 'service-1',
         business: {
           name: 'Test Business',
           slug: 'test-business',
@@ -93,6 +94,7 @@ describe('groupAppointments', () => {
         durationMinutes: 30,
         totalPrice: 20,
         serviceName: 'Haircut',
+        serviceId: 'service-1',
         business: {
           name: 'Test Business',
           slug: 'test-business',
@@ -107,6 +109,7 @@ describe('groupAppointments', () => {
         durationMinutes: 30,
         totalPrice: 20,
         serviceName: 'Haircut',
+        serviceId: 'service-1',
         business: {
           name: 'Test Business',
           slug: 'test-business',
@@ -121,6 +124,7 @@ describe('groupAppointments', () => {
         durationMinutes: 30,
         totalPrice: 20,
         serviceName: 'Haircut',
+        serviceId: 'service-1',
         business: {
           name: 'Test Business',
           slug: 'test-business',
@@ -135,6 +139,7 @@ describe('groupAppointments', () => {
         durationMinutes: 30,
         totalPrice: 20,
         serviceName: 'Haircut',
+        serviceId: 'service-1',
         business: {
           name: 'Test Business',
           slug: 'test-business',

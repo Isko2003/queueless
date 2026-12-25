@@ -12,13 +12,26 @@ export interface NewAppointment {
   notes: string
 }
 
-export async function fetchAvailableSlots(serviceId: string, date: string): Promise<TimeSlot[]> {
+export async function fetchAvailableSlots(
+  serviceId: string,
+  date: string,
+  excludeAppointmentId?: string,
+): Promise<TimeSlot[]> {
   const { data, error } = await supabase.rpc('get_available_slots', {
     p_service_id: serviceId,
     p_date: date,
+    p_exclude_appointment_id: excludeAppointmentId,
   })
   if (error) throw error
   return data.map((row) => ({ startsAt: row.starts_at, endsAt: row.ends_at }))
+}
+
+export async function rescheduleAppointment({ id, startsAt }: { id: string; startsAt: string }) {
+  const { error } = await supabase.rpc('reschedule_appointment', {
+    p_appointment_id: id,
+    p_starts_at: startsAt,
+  })
+  if (error) throw error
 }
 
 export async function createAppointment({ serviceId, startsAt, notes }: NewAppointment) {
@@ -39,10 +52,11 @@ export interface Appointment {
   totalPrice: number
   serviceName: string | null
   business: { name: string; slug: string; timezone: string; cancellationNoticeHours: number } | null
+  serviceId: string
 }
 
 const APPOINTMENT_SELECT =
-  'id, status, starts_at, ends_at, total_price, businesses ( name, slug, timezone, cancellation_notice_hours ), services ( name )'
+  'id, status, starts_at, ends_at, total_price, businesses ( name, slug, timezone, cancellation_notice_hours ), services ( name ), service_id'
 
 interface AppointmentRow {
   id: string
@@ -57,6 +71,7 @@ interface AppointmentRow {
     cancellation_notice_hours: number
   } | null
   services: { name: string } | null
+  service_id: string
 }
 
 function toAppointment(row: AppointmentRow): Appointment {
@@ -74,6 +89,7 @@ function toAppointment(row: AppointmentRow): Appointment {
       timezone: business.timezone,
       cancellationNoticeHours: business.cancellation_notice_hours,
     },
+    serviceId: row.service_id,
   }
 }
 
