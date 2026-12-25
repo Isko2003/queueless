@@ -600,13 +600,21 @@ export type Database = {
         Returns: string
       }
       get_available_slots: {
-        Args: { p_date: string; p_service_id: string }
+        Args: {
+          p_date: string
+          p_exclude_appointment_id?: string
+          p_service_id: string
+        }
         Returns: {
           ends_at: string
           starts_at: string
         }[]
       }
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
+      reschedule_appointment: {
+        Args: { p_appointment_id: string; p_starts_at: string }
+        Returns: undefined
+      }
       search_businesses: {
         Args: {
           p_category_slug?: string
