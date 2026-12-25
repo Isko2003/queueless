@@ -591,6 +591,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cancel_appointment: {
+        Args: { p_appointment_id: string }
+        Returns: undefined
+      }
       create_appointment: {
         Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: string
