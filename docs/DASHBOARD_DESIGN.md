@@ -7,8 +7,14 @@
 
 ## Steps
 
-1. Appointment lists and cancellation
-2. Rescheduling
+1. Appointment lists and cancellation (done)
+2. Rescheduling (done)
 3. Profile settings and avatar (Storage)
 4. Overview statistics and recent activity
 5. Checkpoint and closure
+
+## Rescheduling
+
+- reschedule_appointment updates the same row, so a failure keeps the old time.
+- Same window rules as cancellation (BK007-BK010). Without auto confirm the status returns to pending. The price snapshot is kept, the duration is the current one.
+- get_available_slots ignores p_exclude_appointment_id only for the caller's own appointment.
