@@ -10,6 +10,10 @@ describe('getBookingErrorMessage', () => {
     ['BK004', 'You cannot book your own business.'],
     ['BK005', 'You have too many pending requests. Wait for a reply or cancel one.'],
     ['BK006', 'Notes must be 500 characters or fewer.'],
+    ['BK007', 'This appointment was not found.'],
+    ['BK008', 'This appointment can no longer be changed.'],
+    ['BK009', 'The window for changes has closed. Please contact the business.'],
+    ['BK010', 'Choose a different time.'],
   ])('returns the correct message for %s', (code, expected) => {
     expect(getBookingErrorMessage(code)).toBe(expected)
   })
