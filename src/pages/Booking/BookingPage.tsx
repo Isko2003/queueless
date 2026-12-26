@@ -4,23 +4,13 @@ import { Container } from '@/components/layout/Container'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ROUTES } from '@/constants/routes'
 import { ConfirmBooking } from '@/features/bookings/components/ConfirmBooking'
-import { DatePicker } from '@/features/bookings/components/DatePicker'
-import { SlotPicker } from '@/features/bookings/components/SlotPicker'
-import {
-  addDays,
-  BOOKING_HORIZON_DAYS,
-  formatDate,
-  formatSlotTime,
-  isoWeekday,
-  parseDateParam,
-  STRIP_DAYS,
-  todayInTimeZone,
-} from '@/features/bookings/dates'
-import { useAvailableSlots } from '@/features/bookings/use-available-slots'
+import { DateTimeSections } from '@/features/bookings/components/DateTimeSections'
+import { formatDate, formatSlotTime } from '@/features/bookings/dates'
+import { useSlotSelection } from '@/features/bookings/use-slot-selection'
 import type { BusinessDetails, BusinessService } from '@/features/businesses/types'
 import { useBusiness } from '@/features/businesses/use-business'
 import { formatDuration, formatPrice } from '@/utils/format'
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 
 interface BookingFlowProps {
@@ -29,19 +19,8 @@ interface BookingFlowProps {
 }
 
 function BookingFlow({ business, service }: BookingFlowProps) {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [selectedStart, setSelectedStart] = useState<string | null>(null)
-
-  const today = todayInTimeZone(business.timezone)
-  const max = addDays(today, BOOKING_HORIZON_DAYS)
-  const days = Array.from({ length: STRIP_DAYS }, (_, index) => addDays(today, index))
-  const openWeekdays = new Set(business.week.filter((d) => d.isOpen).map((d) => d.dayOfWeek))
-  const date =
-    parseDateParam(searchParams.get('date'), today, max) ??
-    days.find((day) => openWeekdays.has(isoWeekday(day))) ??
-    today
-
-  const slots = useAvailableSlots(service.id, date)
+  const selection = useSlotSelection(business, service.id)
+  const { date, selected } = selection
 
   if (!business.hasWorkingHours) {
     return (
@@ -51,61 +30,9 @@ function BookingFlow({ business, service }: BookingFlowProps) {
     )
   }
 
-  const selected = slots.data?.find((slot) => slot.startsAt === selectedStart)
-
-  let times: ReactNode
-  if (slots.isError) {
-    times = (
-      <ErrorState message="We could not load free times." onRetry={() => void slots.refetch()} />
-    )
-  } else if (slots.isPending) {
-    times = (
-      <p role="status" className="text-sm text-foreground/70">
-        {slots.isPaused ? 'You appear to offline.' : 'Loading free times...'}
-      </p>
-    )
-  } else if (slots.data.length === 0) {
-    times = (
-      <p role="status" className="text-sm">
-        No free times on this day. Try another date.
-      </p>
-    )
-  } else {
-    times = (
-      <SlotPicker
-        slots={slots.data}
-        timezone={business.timezone}
-        selectedStart={selectedStart}
-        onSelect={setSelectedStart}
-      />
-    )
-  }
-
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-start">
-      <div className="min-w-0 space-y-8">
-        <section>
-          <h2 className="mb-3 text-xl font-semibold">Date</h2>
-          <DatePicker
-            days={days}
-            value={date}
-            min={today}
-            max={max}
-            openWeekDays={openWeekdays}
-            onChange={(next) =>
-              setSearchParams({ service: service.id, date: next }, { replace: true })
-            }
-          />
-        </section>
-        <section>
-          <h2 className="mb-1 text-xl font-semibold">Time</h2>
-          <p className="mb-3 text-sm text-foreground/70">
-            Business local time ({business.timezone}).
-          </p>
-          {times}
-        </section>
-      </div>
-
+      <DateTimeSections selection={selection} timezone={business.timezone} />
       <aside className="rounded-xl border border-border bg-surface p-5">
         <h2 className="text-lg font-semibold">Your booking</h2>
         <p className="mt-3 font-medium">{service.name}</p>

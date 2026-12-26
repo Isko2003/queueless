@@ -7,7 +7,7 @@ export function useCreateAppointment() {
     mutationFn: createAppointment,
     networkMode: 'always',
     onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: ['bookings', 'slots'] })
+      void queryClient.invalidateQueries({ queryKey: ['bookings'] })
     },
   })
 }

@@ -133,6 +133,13 @@ These are historical developer-reported results. They are not a substitute for c
 - Verification (seen output): 12 slot checks, 19 booking checks, a two-request race (one booked, one BK003), npm run check with 211 tests.
 - Verification (developer-reported): booking flow, taken-slot message, offline error, another account cannot open a confirmation.
 - Known limits: no idempotency key; no notifications or pending expiry (Phase 10); customers cannot list or cancel bookings yet (Phase 8).
+- Merge commit: merge: 3705355 (PR #5).
+
+### Phase 8: Customer dashboard (done, branch `phase-8-customer-dashboard`)
+
+- Completed: appointment lists (upcoming, history, cancelled); cancellation and rescheduling enforced in the database; profile editing with avatar upload; overview stats and recent activity; bookings available to every signed-in user.
+- Verification (developer-reported): SQL checks (10 cancel, 17 reschedule, 13 profile and storage), 257 tests, browser checks, CI.
+- Deferred: notifications (Phase 10); "Completed" stays 0 until Phase 9; lists are limited to 200 rows; avatar files stay after account deletion.
 - Merge commit: fill in after the merge.
 
 ### Latest verification

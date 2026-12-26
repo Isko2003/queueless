@@ -17,6 +17,8 @@ const ExplorePage = lazy(() => import('@/pages/Explore/ExplorePage'))
 const BusinessDetailsPage = lazy(() => import('@/pages/BusinessDetails/BusinessDetailsPage'))
 const BookingPage = lazy(() => import('@/pages/Booking/BookingPage'))
 const ConfirmationPage = lazy(() => import('@/pages/Confirmation/ConfirmationPage'))
+const ReschedulePage = lazy(() => import('@/pages/Reschedule/ReschedulePage'))
+const ProfilePage = lazy(() => import('@/pages/Profile/ProfilePage'))
 
 function App() {
   return (
@@ -31,14 +33,14 @@ function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="update-password" element={<UpdatePasswordPage />} />
-          <Route element={<RoleRoute allow="customer" />}>
-            <Route path="dashboard" element={<DashboardPage />} />
-          </Route>
+          <Route path="dashboard" element={<DashboardPage />} />
           <Route element={<RoleRoute allow="business_owner" />}>
             <Route path="business-dashboard" element={<BusinessDashboardPage />} />
           </Route>
           <Route path="business/:slug/book" element={<BookingPage />} />
           <Route path="booking/confirmation/:appointmentId" element={<ConfirmationPage />} />
+          <Route path="appointments/:appointmentId/reschedule" element={<ReschedulePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route path="business/:slug" element={<BusinessDetailsPage />} />
         <Route path="*" element={<NotFoundPage />} />

@@ -58,3 +58,14 @@ export function parseDateParam(value: string | null, min: string, max: string): 
 
   return value
 }
+
+export function formatDateTime(instant: string, timeZone: string): string {
+  const date = todayInTimeZone(timeZone, new Date(instant))
+  const day = formatDate(date, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+  return `${day}, ${formatSlotTime(instant, timeZone)}`
+}

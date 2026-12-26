@@ -3,19 +3,11 @@ import { PageLoader } from '@/components/common/Spinner'
 import { Container } from '@/components/layout/Container'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ROUTES } from '@/constants/routes'
-import type { Appointment } from '@/features/bookings/api'
+import { STATUS_LABELS } from '@/features/bookings/appointments'
 import { formatDate, formatSlotTime, todayInTimeZone } from '@/features/bookings/dates'
 import { useAppointment } from '@/features/bookings/use-appointment'
 import { formatDuration, formatPrice } from '@/utils/format'
 import { useParams } from 'react-router'
-
-const STATUS_LABELS: Record<Appointment['status'], string> = {
-  pending: 'Waiting for confirmation',
-  confirmed: 'Confirmed',
-  cancelled: 'Cancelled',
-  completed: 'Completed',
-  rejected: 'Rejected',
-}
 
 function focusOnMount(node: HTMLHeadingElement | null) {
   node?.focus()
@@ -77,9 +69,12 @@ export default function ConfirmationPage() {
           </div>
         ))}
       </dl>
-      <ButtonLink to={ROUTES.business(business.slug)} variant="outline" className="mt-6">
-        Back to the business
-      </ButtonLink>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <ButtonLink to={ROUTES.dashboard}>Your appointments</ButtonLink>
+        <ButtonLink to={ROUTES.business(business.slug)} variant="outline">
+          Back to the business
+        </ButtonLink>
+      </div>
     </Container>
   )
 }
