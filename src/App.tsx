@@ -18,6 +18,7 @@ const BusinessDetailsPage = lazy(() => import('@/pages/BusinessDetails/BusinessD
 const BookingPage = lazy(() => import('@/pages/Booking/BookingPage'))
 const ConfirmationPage = lazy(() => import('@/pages/Confirmation/ConfirmationPage'))
 const ReschedulePage = lazy(() => import('@/pages/Reschedule/ReschedulePage'))
+const ProfilePage = lazy(() => import('@/pages/Profile/ProfilePage'))
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
           <Route path="business/:slug/book" element={<BookingPage />} />
           <Route path="booking/confirmation/:appointmentId" element={<ConfirmationPage />} />
           <Route path="appointments/:appointmentId/reschedule" element={<ReschedulePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route path="business/:slug" element={<BusinessDetailsPage />} />
         <Route path="*" element={<NotFoundPage />} />

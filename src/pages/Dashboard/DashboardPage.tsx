@@ -72,13 +72,19 @@ export default function DashboardPage() {
   return (
     <Container className="py-10">
       <title>Your appointments – QueueLess</title>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="text-3xl font-bold tracking-tight focus:outline-hidden"
-      >
-        Your appointments
-      </h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-3xl font-bold tracking-tight focus:outline-hidden"
+        >
+          Your appointments
+        </h1>
+
+        <ButtonLink to={ROUTES.profile} variant="outline">
+          Profile
+        </ButtonLink>
+      </div>
 
       <p role="status" className="sr-only">
         {cancelledCount > 0 ? 'Appointment cancelled.' : ''}
