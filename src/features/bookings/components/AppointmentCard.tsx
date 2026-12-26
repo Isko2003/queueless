@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Appointment } from '../api'
 import { useCancelAppointment } from '../use-cancel-appointments'
-import { formatDate, formatSlotTime, todayInTimeZone } from '../dates'
+import { formatDateTime } from '../dates'
 import { getCancelState, STATUS_LABELS } from '../appointments'
 import { Card } from '@/components/ui/Card'
 import { Link } from 'react-router'
@@ -32,8 +32,7 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
   const cancel = useCancelAppointment()
   const { business, status, startsAt } = appointment
   const timezone = business?.timezone ?? 'UTC'
-  const date = todayInTimeZone(timezone, new Date(startsAt))
-  const when = `${formatDate(date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}, ${formatSlotTime(startsAt, timezone)}`
+  const when = formatDateTime(startsAt, timezone)
   const cancelState = getCancelState(appointment, business?.cancellationNoticeHours ?? 0, now)
   const isUnanswered = status === 'pending' && Date.parse(startsAt) <= now.getTime()
 
@@ -41,7 +40,7 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
     <Card className="p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-semibold">{appointment.serviceName ?? 'Service no longer listed'}</h2>
+          <h3 className="font-semibold">{appointment.serviceName ?? 'Service no longer listed'}</h3>
           {business ? (
             <Link
               to={ROUTES.business(business.slug)}

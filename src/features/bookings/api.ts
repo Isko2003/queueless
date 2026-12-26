@@ -53,10 +53,11 @@ export interface Appointment {
   serviceName: string | null
   business: { name: string; slug: string; timezone: string; cancellationNoticeHours: number } | null
   serviceId: string
+  updatedAt: string
 }
 
 const APPOINTMENT_SELECT =
-  'id, status, starts_at, ends_at, total_price, businesses ( name, slug, timezone, cancellation_notice_hours ), services ( name ), service_id'
+  'id, status, starts_at, ends_at, total_price, businesses ( name, slug, timezone, cancellation_notice_hours ), services ( name ), service_id, updated_at'
 
 interface AppointmentRow {
   id: string
@@ -72,6 +73,7 @@ interface AppointmentRow {
   } | null
   services: { name: string } | null
   service_id: string
+  updated_at: string
 }
 
 function toAppointment(row: AppointmentRow): Appointment {
@@ -90,6 +92,7 @@ function toAppointment(row: AppointmentRow): Appointment {
       cancellationNoticeHours: business.cancellation_notice_hours,
     },
     serviceId: row.service_id,
+    updatedAt: row.updated_at,
   }
 }
 

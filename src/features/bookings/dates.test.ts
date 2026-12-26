@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { addDays, formatSlotTime, isoWeekday, parseDateParam, todayInTimeZone } from './dates'
+import {
+  addDays,
+  formatSlotTime,
+  isoWeekday,
+  parseDateParam,
+  todayInTimeZone,
+  formatDateTime,
+} from './dates'
 
 describe('todayInTimeZone', () => {
   it.each([
@@ -55,5 +62,11 @@ describe('parseDateParam', () => {
     ['2027-03-29', null],
   ])('parses %s correctly', (value, expected) => {
     expect(parseDateParam(value, min, max)).toBe(expected)
+  })
+})
+
+describe('formatDateTime', () => {
+  it('formats an instant in the business time zone', () => {
+    expect(formatDateTime('2026-12-28T05:00:00Z', 'Asia/Baku')).toMatch(/Mon.*28 Dec 2026, 09:00/)
   })
 })
