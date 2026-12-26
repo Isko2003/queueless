@@ -22,3 +22,10 @@
 ## Profile
 
 - Public avatars bucket (2 MB, JPG/PNG/WebP), one folder per user. profiles.avatar_url stores the storage path and a check constraint limits it to the user's folder.
+
+## Overview
+
+- Stats, the next appointment and recent activity are derived from the appointments query (at most 200 rows).
+- "Completed" stays 0 until the business can complete appointments (Phase 9).
+- Recent activity shows the last change of each appointment, not an event log.
+- Appointment times use the business time zone, activity times use the viewer's.
