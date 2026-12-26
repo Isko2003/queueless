@@ -25,8 +25,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 5     | Database                                                        | Done        |
 | 6     | Business discovery                                              | Done        |
 | 7     | Booking engine                                                  | Done        |
-| 8     | Customer dashboard                                              | In progress |
-| 9     | Business dashboard                                              | Planned     |
+| 8     | Customer dashboard                                              | Done        |
+| 9     | Business dashboard                                              | In Progress |
 | 10    | Advanced features (waiting list, realtime, rescheduling, email) | Planned     |
 | 11    | Quality assurance                                               | Planned     |
 | 12    | Deployment                                                      | Planned     |
@@ -181,3 +181,4 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - 2026-12-20: The business details page loads everything in one embedded query; the booking button is disabled until Phase 7.
 - 2026-12-22: Phase 6 closed. Discovery uses a database search function, URL-driven filters, numbered pagination and a single embedded query for business details.
 - 2026-12-24: Availability and booking are validated and written only in the database.
+- 2026-12-27: Any signed-in user can book and manage their own bookings; the business dashboard stays owner-only.

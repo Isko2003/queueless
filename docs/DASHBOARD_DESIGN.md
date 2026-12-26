@@ -11,7 +11,7 @@
 2. Rescheduling (done)
 3. Profile settings and avatar (Storage) (done)
 4. Overview statistics and recent activity
-5. Checkpoint and closure
+5. Checkpoint and closure (done)
 
 ## Rescheduling
 
