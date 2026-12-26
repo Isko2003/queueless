@@ -9,6 +9,8 @@ import {
   parseTabParam,
 } from '@/features/bookings/appointments'
 import { AppointmentCard } from '@/features/bookings/components/AppointmentCard'
+import { DashboardOverview } from '@/features/bookings/components/DashboardOverview'
+import { RecentActivity } from '@/features/bookings/components/RecentActivity'
 import { useMyAppointments } from '@/features/bookings/use-my-appointments'
 import { cn } from '@/lib/cn'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -90,7 +92,11 @@ export default function DashboardPage() {
         {cancelledCount > 0 ? 'Appointment cancelled.' : ''}
       </p>
 
-      <nav aria-label="Appointment lists" className="mt-6 flex gap-1 border-b border-border">
+      <DashboardOverview appointments={data} now={now} />
+
+      <h2 className="mt-10 text-xl font-semibold">Appointments</h2>
+
+      <nav aria-label="Appointment lists" className="mt-3 flex gap-1 border-b border-border">
         {APPOINTMENT_TABS.map((item) => (
           <Link
             key={item}
@@ -109,6 +115,8 @@ export default function DashboardPage() {
         ))}
       </nav>
       {content}
+
+      {data && <RecentActivity appointments={data} />}
     </Container>
   )
 }
