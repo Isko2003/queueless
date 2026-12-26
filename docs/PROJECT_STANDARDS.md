@@ -158,6 +158,7 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Phase 7 must handle time zones (businesses.timezone) and may add an "open now" indicator to the details page.
 - Page titles do not reflect Explore filters; revisit if needed.
 - Booking creation has no idempotency key. və - Expire unanswered pending appointments (Phase 10).
+- Avatar files are not removed when a user account is deleted.
 
 ## 13. Decision log
 
