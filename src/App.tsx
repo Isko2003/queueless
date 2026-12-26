@@ -33,9 +33,7 @@ function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="update-password" element={<UpdatePasswordPage />} />
-          <Route element={<RoleRoute allow="customer" />}>
-            <Route path="dashboard" element={<DashboardPage />} />
-          </Route>
+          <Route path="dashboard" element={<DashboardPage />} />
           <Route element={<RoleRoute allow="business_owner" />}>
             <Route path="business-dashboard" element={<BusinessDashboardPage />} />
           </Route>

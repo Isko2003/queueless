@@ -10,7 +10,11 @@ export default function BusinessDashboardPage() {
         <h1 className="text-3xl font-bold tracking-tight">Business dashboard</h1>
 
         <ButtonLink to={ROUTES.profile} variant="outline">
-          Profilz
+          Profile
+        </ButtonLink>
+
+        <ButtonLink to={ROUTES.dashboard} variant="ghost" size="sm">
+          My bookings
         </ButtonLink>
       </div>
       <p className="mt-2 text-foreground/70">planned and not available yet</p>

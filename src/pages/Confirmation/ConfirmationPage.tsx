@@ -69,9 +69,12 @@ export default function ConfirmationPage() {
           </div>
         ))}
       </dl>
-      <ButtonLink to={ROUTES.business(business.slug)} variant="outline" className="mt-6">
-        Back to the business
-      </ButtonLink>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <ButtonLink to={ROUTES.dashboard}>Your appointments</ButtonLink>
+        <ButtonLink to={ROUTES.business(business.slug)} variant="outline">
+          Back to the business
+        </ButtonLink>
+      </div>
     </Container>
   )
 }

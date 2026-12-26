@@ -26,8 +26,8 @@ const EMPTY = {
 export default function DashboardPage() {
   const [searchParams] = useSearchParams()
   const tab = parseTabParam(searchParams.get('tab'))
-  const { data, isPending, isError, isPaused, refetch } = useMyAppointments()
-  const [now] = useState(() => new Date())
+  const { data, isPending, isError, isPaused, refetch, dataUpdatedAt } = useMyAppointments()
+  const now = new Date(dataUpdatedAt)
   const [cancelledCount, setCancelledCount] = useState(0)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
