@@ -619,6 +619,8 @@ export type Database = {
           starts_at: string
         }[]
       }
+      has_booked_business: { Args: { p_business_id: string }; Returns: boolean }
+      has_booked_service: { Args: { p_service_id: string }; Returns: boolean }
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
       reschedule_appointment: {
         Args: { p_appointment_id: string; p_starts_at: string }
@@ -655,6 +657,14 @@ export type Database = {
           slug: string
           total_count: number
         }[]
+      }
+      set_appointment_status: {
+        Args: {
+          p_appointment_id: string
+          p_reason?: string
+          p_status: Database["public"]["Enums"]["appointment_status"]
+        }
+        Returns: undefined
       }
     }
     Enums: {
