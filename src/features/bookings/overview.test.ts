@@ -19,6 +19,7 @@ function make(id: string, overrides: Partial<Appointment> = {}): Appointment {
     durationMinutes: 30,
     totalPrice: 15,
     business: null,
+    statusReason: null,
     ...overrides,
   }
 }

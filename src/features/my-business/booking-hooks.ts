@@ -14,7 +14,7 @@ export function useSetAppointmentStatus() {
     mutationFn: setAppointmentStatus,
     networkMode: 'always',
     onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: ['my-business', 'bookings'] })
+      void queryClient.invalidateQueries({ queryKey: ['my-business'] })
       void queryClient.invalidateQueries({ queryKey: ['bookings'] })
     },
   })

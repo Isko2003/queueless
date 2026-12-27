@@ -64,6 +64,10 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
         {formatDuration(appointment.durationMinutes)} · {formatPrice(appointment.totalPrice)}
       </p>
 
+      {appointment.statusReason && (status === 'rejected' || status === 'cancelled') && (
+        <p className="mt-2 text-sm">Reason from the business: {appointment.statusReason}</p>
+      )}
+
       {cancelState === 'allowed' && (
         <div className="mt-4 flex flex-wrap gap-2">
           {business && (

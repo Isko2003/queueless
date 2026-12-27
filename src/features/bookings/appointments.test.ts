@@ -87,6 +87,7 @@ describe('groupAppointments', () => {
           timezone: 'Asia/Baku',
           cancellationNoticeHours: 24,
         },
+        statusReason: null,
       },
       {
         id: '2',
@@ -103,6 +104,7 @@ describe('groupAppointments', () => {
           timezone: 'Asia/Baku',
           cancellationNoticeHours: 24,
         },
+        statusReason: null,
       },
       {
         id: '3',
@@ -119,6 +121,7 @@ describe('groupAppointments', () => {
           timezone: 'Asia/Baku',
           cancellationNoticeHours: 24,
         },
+        statusReason: null,
       },
       {
         id: '4',
@@ -135,6 +138,7 @@ describe('groupAppointments', () => {
           timezone: 'Asia/Baku',
           cancellationNoticeHours: 24,
         },
+        statusReason: null,
       },
       {
         id: '5',
@@ -151,6 +155,7 @@ describe('groupAppointments', () => {
           timezone: 'Asia/Baku',
           cancellationNoticeHours: 24,
         },
+        statusReason: null,
       },
     ]
 
