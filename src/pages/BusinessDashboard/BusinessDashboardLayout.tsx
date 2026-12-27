@@ -11,7 +11,8 @@ import { cn } from '@/lib/cn'
 import type { DashboardContext } from '@/pages/BusinessDashboard/use-dashboard-context'
 
 const TABS = [
-  { to: ROUTES.businessDashboard, label: 'Profile' },
+  { to: ROUTES.businessDashboard, label: 'Overview' },
+  { to: ROUTES.businessProfile, label: 'Profile' },
   { to: ROUTES.businessServices, label: 'Services' },
   { to: ROUTES.businessSchedule, label: 'Schedule' },
   { to: ROUTES.businessBookings, label: 'Bookings' },
