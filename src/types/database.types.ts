@@ -305,6 +305,9 @@ export type Database = {
         Row: {
           appointment_id: string | null
           created_at: string
+          email_attempts: number
+          email_claimed_at: string | null
+          emailed_at: string | null
           id: string
           is_read: boolean
           message: string
@@ -318,6 +321,9 @@ export type Database = {
         Insert: {
           appointment_id?: string | null
           created_at?: string
+          email_attempts?: number
+          email_claimed_at?: string | null
+          emailed_at?: string | null
           id?: string
           is_read?: boolean
           message: string
@@ -330,6 +336,9 @@ export type Database = {
         Update: {
           appointment_id?: string | null
           created_at?: string
+          email_attempts?: number
+          email_claimed_at?: string | null
+          emailed_at?: string | null
           id?: string
           is_read?: boolean
           message?: string
@@ -617,6 +626,15 @@ export type Database = {
         Args: { p_appointment_id: string }
         Returns: undefined
       }
+      claim_pending_emails: {
+        Args: { p_limit?: number }
+        Returns: {
+          email: string
+          id: string
+          message: string
+          title: string
+        }[]
+      }
       create_appointment: {
         Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: string
@@ -646,6 +664,7 @@ export type Database = {
       }
       has_booked_business: { Args: { p_business_id: string }; Returns: boolean }
       has_booked_service: { Args: { p_service_id: string }; Returns: boolean }
+      mark_email_sent: { Args: { p_id: string }; Returns: undefined }
       notify_waiting_list: {
         Args: {
           p_business_id: string
