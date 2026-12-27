@@ -9,7 +9,7 @@
 1. Business profile (done after verification)
 2. Services (done)
 3. Working hours, breaks and blocked periods (done)
-4. Appointment management (confirm, reject, complete)
+4. Appointment management (confirm, reject, complete) (done)
 5. Overview and analytics
 6. Checkpoint and closure
 
@@ -22,3 +22,8 @@
 - The week is saved atomically by save_working_hours (security invoker).
 - Blocked periods are entered in business local time and converted by the database.
 - Changes never cancel existing bookings.
+
+## Bookings
+
+- Owners change status through set_appointment_status (BK007, BK011).
+- Customers keep read access to services and businesses they booked, even when deactivated.
