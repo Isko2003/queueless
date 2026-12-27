@@ -147,7 +147,7 @@ These are historical developer-reported results. They are not a substitute for c
 - Completed: business profile; services; working hours, breaks and blocked time; booking management; overview and analytics with charts; rejection reason shown to the customer; booked history stays readable after deactivation.
 - Verification (developer-reported): SQL checks (5 profile, 11 schedule, 18 booking status, 8 analytics), 318 tests, browser checks.
 - Deferred: logo and cover image upload; notifications (Phase 10); owner booking list limited to 200 rows.
-- Merge commit: fill in after the merge.
+- Merge commit: 3c59ec2 (PR #7).
 
 ### Latest verification
 
