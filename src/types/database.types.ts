@@ -308,6 +308,7 @@ export type Database = {
           id: string
           is_read: boolean
           message: string
+          remind_for: string | null
           title: string
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
@@ -320,6 +321,7 @@ export type Database = {
           id?: string
           is_read?: boolean
           message: string
+          remind_for?: string | null
           title: string
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
@@ -331,6 +333,7 @@ export type Database = {
           id?: string
           is_read?: boolean
           message?: string
+          remind_for?: string | null
           title?: string
           type?: Database["public"]["Enums"]["notification_type"]
           user_id?: string
@@ -618,6 +621,14 @@ export type Database = {
         Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: string
       }
+      expire_pending_appointments: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      expire_waiting_entries: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_available_slots: {
         Args: {
           p_date: string
@@ -649,6 +660,7 @@ export type Database = {
         Args: { p_appointment_id: string; p_starts_at: string }
         Returns: undefined
       }
+      run_maintenance: { Args: Record<PropertyKey, never>; Returns: undefined }
       save_working_hours: {
         Args: { p_business_id: string; p_days: Json }
         Returns: undefined
@@ -680,6 +692,10 @@ export type Database = {
           slug: string
           total_count: number
         }[]
+      }
+      send_appointment_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       set_appointment_status: {
         Args: {
