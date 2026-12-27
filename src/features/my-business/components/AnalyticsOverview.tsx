@@ -5,7 +5,13 @@ import { formatMoney, formatPercent } from '@/utils/format'
 import { Link } from 'react-router'
 import { ROUTES } from '@/constants/routes'
 import { hasActivity } from '../analytics'
-import { AnalyticsCharts } from './AnalyticsCharts'
+import { lazy, Suspense } from 'react'
+
+const AnalyticsCharts = lazy(() =>
+  import('@/features/my-business/components/AnalyticsCharts').then((module) => ({
+    default: module.AnalyticsCharts,
+  })),
+)
 
 export function AnalyticsOverview({
   businessId,
@@ -52,7 +58,9 @@ export function AnalyticsOverview({
         ))}
       </dl>
       {hasActivity(data.daily) ? (
-        <AnalyticsCharts daily={data.daily} services={data.services} />
+        <Suspense fallback={<PageLoader />}>
+          <AnalyticsCharts daily={data.daily} services={data.services} />
+        </Suspense>
       ) : (
         <p className="py-6 text-foreground/70">No bookings in the last 30 days yet.</p>
       )}
