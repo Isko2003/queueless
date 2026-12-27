@@ -9,6 +9,7 @@ import { formatDate, formatSlotTime } from '@/features/bookings/dates'
 import { useSlotSelection } from '@/features/bookings/use-slot-selection'
 import type { BusinessDetails, BusinessService } from '@/features/businesses/types'
 import { useBusiness } from '@/features/businesses/use-business'
+import { WaitingListForm } from '@/features/waiting-list/components/WaitingListForm'
 import { formatDuration, formatPrice } from '@/utils/format'
 import { type ReactNode } from 'react'
 import { useParams, useSearchParams } from 'react-router'
@@ -32,7 +33,10 @@ function BookingFlow({ business, service }: BookingFlowProps) {
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-start">
-      <DateTimeSections selection={selection} timezone={business.timezone} />
+      <div className="min-w-0 space-y-6">
+        <DateTimeSections selection={selection} timezone={business.timezone} />
+        <WaitingListForm key={date} businessId={business.id} serviceId={service.id} date={date} />
+      </div>{' '}
       <aside className="rounded-xl border border-border bg-surface p-5">
         <h2 className="text-lg font-semibold">Your booking</h2>
         <p className="mt-3 font-medium">{service.name}</p>

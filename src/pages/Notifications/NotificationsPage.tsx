@@ -30,7 +30,7 @@ export default function NotificationsPage() {
     content = (
       <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface">
         {data.items.map((item) => {
-          const path = getNotificationPath(item, userId)
+          const path = item.bookingPath ?? getNotificationPath(item, userId)
           return (
             <li key={item.id} className={cn('p-4', !item.isRead && 'bg-primary/5')}>
               <h2 className={cn('text-sm', !item.isRead && 'font-semibold')}>

@@ -22,4 +22,6 @@ export const ROUTES = {
   businessBookings: '/business-dashboard/bookings',
   businessProfile: '/business-dashboard/profile',
   notifications: '/notifications',
+  bookOnDate: (slug: string, serviceId: string, date: string) =>
+    `/business/${encodeURIComponent(slug)}/book?service=${encodeURIComponent(serviceId)}&date=${date}`,
 } as const
