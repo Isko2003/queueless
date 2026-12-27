@@ -591,6 +591,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_blocked_period: {
+        Args: {
+          p_business_id: string
+          p_ends_local: string
+          p_reason?: string
+          p_starts_local: string
+        }
+        Returns: undefined
+      }
       cancel_appointment: {
         Args: { p_appointment_id: string }
         Returns: undefined
@@ -613,6 +622,10 @@ export type Database = {
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
       reschedule_appointment: {
         Args: { p_appointment_id: string; p_starts_at: string }
+        Returns: undefined
+      }
+      save_working_hours: {
+        Args: { p_business_id: string; p_days: Json }
         Returns: undefined
       }
       search_businesses: {
