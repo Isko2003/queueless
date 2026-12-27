@@ -11,7 +11,7 @@
 3. Working hours, breaks and blocked periods (done)
 4. Appointment management (confirm, reject, complete) (done)
 5. Overview and analytics (done)
-6. Checkpoint and closure
+6. Checkpoint and closure (done)
 
 ## Services
 
