@@ -24,6 +24,7 @@ const BusinessDashboardLayout = lazy(
 const BusinessProfilePage = lazy(() => import('@/pages/BusinessDashboard/BusinessProfilePage'))
 const BusinessServicesPage = lazy(() => import('@/pages/BusinessDashboard/BusinessServicesPage'))
 const BusinessSchedulePage = lazy(() => import('@/pages/BusinessDashboard/BusinessSchedulePage'))
+const BusinessBookingsPage = lazy(() => import('@/pages/BusinessDashboard/BusinessBookingsPage'))
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
               <Route index element={<BusinessProfilePage />} />
               <Route path="services" element={<BusinessServicesPage />} />
               <Route path="schedule" element={<BusinessSchedulePage />} />
+              <Route path="bookings" element={<BusinessBookingsPage />} />
             </Route>
           </Route>
           <Route path="business/:slug/book" element={<BookingPage />} />

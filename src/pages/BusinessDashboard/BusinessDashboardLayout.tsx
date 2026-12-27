@@ -14,6 +14,7 @@ const TABS = [
   { to: ROUTES.businessDashboard, label: 'Profile' },
   { to: ROUTES.businessServices, label: 'Services' },
   { to: ROUTES.businessSchedule, label: 'Schedule' },
+  { to: ROUTES.businessBookings, label: 'Bookings' },
 ]
 
 export default function BusinessDashboardLayout() {
@@ -48,7 +49,10 @@ export default function BusinessDashboardLayout() {
         </div>
       </div>
       {business && (
-        <nav aria-label="Business sections" className="mt-6 flex gap-1 border-b border-border">
+        <nav
+          aria-label="Business sections"
+          className="mt-6 flex gap-1 overflow-x-auto border-b border-border"
+        >
           {TABS.map((tab) => (
             <NavLink
               key={tab.to}

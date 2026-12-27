@@ -19,4 +19,5 @@ export const ROUTES = {
   profile: '/profile',
   businessServices: '/business-dashboard/services',
   businessSchedule: '/business-dashboard/schedule',
+  businessBookings: '/business-dashboard/bookings',
 } as const
