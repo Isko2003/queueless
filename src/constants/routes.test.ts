@@ -23,6 +23,14 @@ describe('ROUTES.book', () => {
   })
 })
 
+describe('ROUTES.bookOnDate', () => {
+  it('builds a booking link for a date', () => {
+    expect(ROUTES.bookOnDate('a b', 's1', '2026-12-28')).toBe(
+      '/business/a%20b/book?service=s1&date=2026-12-28',
+    )
+  })
+})
+
 describe('ROUTES.reschedule', () => {
   it('builds a reschedule path with an encoded appointment ID', () => {
     expect(ROUTES.reschedule('a b')).toBe('/appointments/a%20b/reschedule')
