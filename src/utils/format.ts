@@ -7,6 +7,10 @@ export function formatPrice(amount: number): string {
   return amount === 0 ? 'Free' : `${priceFormatter.format(amount)} AZN`
 }
 
+export function formatMoney(amount: number): string {
+  return `${priceFormatter.format(amount)} AZN`
+}
+
 export function formatTime(value: string): string {
   return value.slice(0, 5)
 }
@@ -24,4 +28,8 @@ export function formatDuration(minutes: number): string {
   }
 
   return `${hours} h ${remainingMinutes} min`
+}
+
+export function formatPercent(value: number): string {
+  return `${Number(value.toFixed(1))}%`
 }

@@ -140,6 +140,13 @@ These are historical developer-reported results. They are not a substitute for c
 - Completed: appointment lists (upcoming, history, cancelled); cancellation and rescheduling enforced in the database; profile editing with avatar upload; overview stats and recent activity; bookings available to every signed-in user.
 - Verification (developer-reported): SQL checks (10 cancel, 17 reschedule, 13 profile and storage), 257 tests, browser checks, CI.
 - Deferred: notifications (Phase 10); "Completed" stays 0 until Phase 9; lists are limited to 200 rows; avatar files stay after account deletion.
+- Merge commit: merge 558a851 (PR #6).
+
+### Phase 9: Business dashboard (done, branch `phase-9-business-dashboard`)
+
+- Completed: business profile; services; working hours, breaks and blocked time; booking management; overview and analytics with charts; rejection reason shown to the customer; booked history stays readable after deactivation.
+- Verification (developer-reported): SQL checks (5 profile, 11 schedule, 18 booking status, 8 analytics), 318 tests, browser checks.
+- Deferred: logo and cover image upload; notifications (Phase 10); owner booking list limited to 200 rows.
 - Merge commit: fill in after the merge.
 
 ### Latest verification

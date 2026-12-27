@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { Button } from './Button'
 
 interface ConfirmDialogProps {
@@ -11,6 +11,7 @@ interface ConfirmDialogProps {
   errorMessage?: string
   onConfirm: () => void
   onClose: () => void
+  children?: ReactNode
 }
 
 export function ConfirmDialog(props: ConfirmDialogProps) {
@@ -42,6 +43,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
       <p id={textId} className="mt-2 text-sm text-foreground/70">
         {description}
       </p>
+      {props.children}
       {props.errorMessage && (
         <p role="alert" className="mt-3 text-sm text-error-strong">
           {props.errorMessage}

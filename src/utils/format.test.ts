@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDuration, formatPrice, formatTime } from './format'
+import { formatDuration, formatMoney, formatPercent, formatPrice, formatTime } from './format'
 
 describe('formatPrice', () => {
   it.each([
@@ -35,5 +35,19 @@ describe('formatTime', () => {
     ['23:59:59', '23:59'],
   ])('formats %s as %s', (value, expected) => {
     expect(formatTime(value)).toBe(expected)
+  })
+})
+
+it('formats zero money as 0.00 AZN instead of Free', () => {
+  expect(formatMoney(0)).toBe('0.00 AZN')
+})
+
+describe('formatPercent', () => {
+  it.each([
+    [0, '0%'],
+    [12.5, '12.5%'],
+    [33.333, '33.3%'],
+  ])('formats %s as %s', (value, expected) => {
+    expect(formatPercent(value)).toBe(expected)
   })
 })

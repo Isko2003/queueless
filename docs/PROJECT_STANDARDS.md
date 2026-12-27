@@ -26,8 +26,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 6     | Business discovery                                              | Done        |
 | 7     | Booking engine                                                  | Done        |
 | 8     | Customer dashboard                                              | Done        |
-| 9     | Business dashboard                                              | In Progress |
-| 10    | Advanced features (waiting list, realtime, rescheduling, email) | Planned     |
+| 9     | Business dashboard                                              | Done        |
+| 10    | Advanced features (waiting list, realtime, rescheduling, email) | In progress |
 | 11    | Quality assurance                                               | Planned     |
 | 12    | Deployment                                                      | Planned     |
 
@@ -159,6 +159,9 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Page titles do not reflect Explore filters; revisit if needed.
 - Booking creation has no idempotency key. və - Expire unanswered pending appointments (Phase 10).
 - Avatar files are not removed when a user account is deleted.
+- logo_url and cover_image_url are still free text; restrict them when image upload is built.
+- Business logo and cover upload is not built yet; do it before the QA phase.
+- The "booked business" read policy is evaluated per row; check query plans if data grows.
 
 ## 13. Decision log
 

@@ -9,6 +9,7 @@ const MESSAGES = new Map([
   ['BK008', 'This appointment can no longer be changed.'],
   ['BK009', 'The window for changes has closed. Please contact the business.'],
   ['BK010', 'Choose a different time.'],
+  ['BK011', 'This booking can no longer be changed that way.'],
 ])
 
 export function getBookingErrorMessage(

@@ -591,6 +591,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_blocked_period: {
+        Args: {
+          p_business_id: string
+          p_ends_local: string
+          p_reason?: string
+          p_starts_local: string
+        }
+        Returns: undefined
+      }
       cancel_appointment: {
         Args: { p_appointment_id: string }
         Returns: undefined
@@ -610,9 +619,19 @@ export type Database = {
           starts_at: string
         }[]
       }
+      get_business_analytics: {
+        Args: { p_business_id: string; p_days?: number }
+        Returns: Json
+      }
+      has_booked_business: { Args: { p_business_id: string }; Returns: boolean }
+      has_booked_service: { Args: { p_service_id: string }; Returns: boolean }
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
       reschedule_appointment: {
         Args: { p_appointment_id: string; p_starts_at: string }
+        Returns: undefined
+      }
+      save_working_hours: {
+        Args: { p_business_id: string; p_days: Json }
         Returns: undefined
       }
       search_businesses: {
@@ -642,6 +661,14 @@ export type Database = {
           slug: string
           total_count: number
         }[]
+      }
+      set_appointment_status: {
+        Args: {
+          p_appointment_id: string
+          p_reason?: string
+          p_status: Database["public"]["Enums"]["appointment_status"]
+        }
+        Returns: undefined
       }
     }
     Enums: {
