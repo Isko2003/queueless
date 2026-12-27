@@ -13,6 +13,7 @@ import type { DashboardContext } from '@/pages/BusinessDashboard/use-dashboard-c
 const TABS = [
   { to: ROUTES.businessDashboard, label: 'Profile' },
   { to: ROUTES.businessServices, label: 'Services' },
+  { to: ROUTES.businessSchedule, label: 'Schedule' },
 ]
 
 export default function BusinessDashboardLayout() {

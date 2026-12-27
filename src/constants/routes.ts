@@ -18,4 +18,5 @@ export const ROUTES = {
   reschedule: (id: string) => `/appointments/${encodeURIComponent(id)}/reschedule`,
   profile: '/profile',
   businessServices: '/business-dashboard/services',
+  businessSchedule: '/business-dashboard/schedule',
 } as const
