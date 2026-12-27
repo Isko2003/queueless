@@ -619,6 +619,10 @@ export type Database = {
           starts_at: string
         }[]
       }
+      get_business_analytics: {
+        Args: { p_business_id: string; p_days?: number }
+        Returns: Json
+      }
       has_booked_business: { Args: { p_business_id: string }; Returns: boolean }
       has_booked_service: { Args: { p_service_id: string }; Returns: boolean }
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
