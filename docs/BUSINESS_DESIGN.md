@@ -8,7 +8,7 @@
 
 1. Business profile (done after verification)
 2. Services (done)
-3. Working hours, breaks and blocked periods
+3. Working hours, breaks and blocked periods (done)
 4. Appointment management (confirm, reject, complete)
 5. Overview and analytics
 6. Checkpoint and closure
@@ -16,3 +16,9 @@
 ## Services
 
 - Owners create, edit, deactivate and delete services through RLS. A service with appointments cannot be deleted, only deactivated.
+
+## Schedule
+
+- The week is saved atomically by save_working_hours (security invoker).
+- Blocked periods are entered in business local time and converted by the database.
+- Changes never cancel existing bookings.
