@@ -10,7 +10,6 @@ import { RoleRoute } from './features/auth/components/RoleRoute'
 const LoginPage = lazy(() => import('@/pages/Login/LoginPage'))
 const RegisterPage = lazy(() => import('@/pages/Register/RegisterPage'))
 const DashboardPage = lazy(() => import('@/pages/Dashboard/DashboardPage'))
-const BusinessDashboardPage = lazy(() => import('@/pages/BusinessDashboard/BusinessDashboardPage'))
 const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPassword/ForgotPasswordPage'))
 const UpdatePasswordPage = lazy(() => import('@/pages/UpdatePassword/UpdatePasswordPage'))
 const ExplorePage = lazy(() => import('@/pages/Explore/ExplorePage'))
@@ -19,6 +18,11 @@ const BookingPage = lazy(() => import('@/pages/Booking/BookingPage'))
 const ConfirmationPage = lazy(() => import('@/pages/Confirmation/ConfirmationPage'))
 const ReschedulePage = lazy(() => import('@/pages/Reschedule/ReschedulePage'))
 const ProfilePage = lazy(() => import('@/pages/Profile/ProfilePage'))
+const BusinessDashboardLayout = lazy(
+  () => import('@/pages/BusinessDashboard/BusinessDashboardLayout'),
+)
+const BusinessProfilePage = lazy(() => import('@/pages/BusinessDashboard/BusinessProfilePage'))
+const BusinessServicesPage = lazy(() => import('@/pages/BusinessDashboard/BusinessServicesPage'))
 
 function App() {
   return (
@@ -35,7 +39,10 @@ function App() {
           <Route path="update-password" element={<UpdatePasswordPage />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route element={<RoleRoute allow="business_owner" />}>
-            <Route path="business-dashboard" element={<BusinessDashboardPage />} />
+            <Route path="business-dashboard" element={<BusinessDashboardLayout />}>
+              <Route index element={<BusinessProfilePage />} />
+              <Route path="services" element={<BusinessServicesPage />} />
+            </Route>
           </Route>
           <Route path="business/:slug/book" element={<BookingPage />} />
           <Route path="booking/confirmation/:appointmentId" element={<ConfirmationPage />} />
