@@ -9,7 +9,7 @@
 1. Booking notifications and Realtime (done)
 2. Waiting list (done)
 3. Reminders and expiry of pending requests (done)
-4. Email
+4. Email (done)
 5. Checkpoint and closure
 
 ## Waiting list
@@ -25,3 +25,10 @@
 - Unanswered pending requests are rejected at their start time.
 - Waiting entries expire after their date, or 12 hours after notification. The next person is not notified automatically.
 - A paused Supabase project does not run cron.
+
+## Email
+
+- notifications is the outbox; send-emails (Edge Function) runs every 5 minutes, at most 3 attempts.
+- Protected by x-cron-secret; the secret lives in function secrets and Vault, never in the repository.
+- Without a verified domain Resend only delivers to the account owner.
+- No email preferences or unsubscribe yet.
