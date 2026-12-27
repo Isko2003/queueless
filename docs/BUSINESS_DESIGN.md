@@ -10,7 +10,7 @@
 2. Services (done)
 3. Working hours, breaks and blocked periods (done)
 4. Appointment management (confirm, reject, complete) (done)
-5. Overview and analytics
+5. Overview and analytics (done)
 6. Checkpoint and closure
 
 ## Services
@@ -27,3 +27,8 @@
 
 - Owners change status through set_appointment_status (BK007, BK011).
 - Customers keep read access to services and businesses they booked, even when deactivated.
+
+## Analytics
+
+- get_business_analytics aggregates in the database (security invoker, owner only).
+- Revenue counts completed bookings. Days follow the business time zone.

@@ -160,7 +160,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Booking creation has no idempotency key. və - Expire unanswered pending appointments (Phase 10).
 - Avatar files are not removed when a user account is deleted.
 - logo_url and cover_image_url are still free text; restrict them when image upload is built.
-- Show status_reason to the customer.
 
 ## 13. Decision log
 
