@@ -26,6 +26,7 @@ const BusinessServicesPage = lazy(() => import('@/pages/BusinessDashboard/Busine
 const BusinessSchedulePage = lazy(() => import('@/pages/BusinessDashboard/BusinessSchedulePage'))
 const BusinessBookingsPage = lazy(() => import('@/pages/BusinessDashboard/BusinessBookingsPage'))
 const BusinessHomePage = lazy(() => import('@/pages/BusinessDashboard/BusinessHomePage'))
+const NotificationsPage = lazy(() => import('@/pages/Notifications/NotificationsPage'))
 
 function App() {
   return (
@@ -54,6 +55,7 @@ function App() {
           <Route path="booking/confirmation/:appointmentId" element={<ConfirmationPage />} />
           <Route path="appointments/:appointmentId/reschedule" element={<ReschedulePage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
         </Route>
         <Route path="business/:slug" element={<BusinessDetailsPage />} />
         <Route path="*" element={<NotFoundPage />} />

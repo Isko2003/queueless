@@ -21,4 +21,5 @@ export const ROUTES = {
   businessSchedule: '/business-dashboard/schedule',
   businessBookings: '/business-dashboard/bookings',
   businessProfile: '/business-dashboard/profile',
+  notifications: '/notifications',
 } as const

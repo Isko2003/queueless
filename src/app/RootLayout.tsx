@@ -3,6 +3,8 @@ import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { AuthActions } from '@/features/auth/components/AuthActions'
+import { NotificationsLink } from '@/features/notifications/components/NotificationsLink'
+import { NotificationsListener } from '@/features/notifications/components/NotificationsListener'
 import { Suspense } from 'react'
 import { Outlet } from 'react-router'
 
@@ -16,7 +18,16 @@ export function RootLayout() {
       >
         Skip to main content
       </a>
-      <Navbar actions={<AuthActions />} />
+      <NotificationsListener />
+
+      <Navbar
+        actions={
+          <>
+            <NotificationsLink />
+            <AuthActions />
+          </>
+        }
+      />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-hidden">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
