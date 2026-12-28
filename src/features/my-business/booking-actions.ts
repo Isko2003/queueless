@@ -25,7 +25,7 @@ export function getOwnerActions({ status, startsAt }: Timed, now: Date): OwnerAc
   const isFuture = Date.parse(startsAt) > now.getTime()
 
   if (status === 'pending') {
-    return isFuture ? ['confirmed', 'rejected'] : []
+    return isFuture ? ['confirmed', 'rejected'] : ['rejected']
   }
 
   if (status === 'confirmed') {

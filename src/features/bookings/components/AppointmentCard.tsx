@@ -65,7 +65,7 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
       </p>
 
       {appointment.statusReason && (status === 'rejected' || status === 'cancelled') && (
-        <p className="mt-2 text-sm">Reason from the business: {appointment.statusReason}</p>
+        <p className="mt-2 text-sm">Reason: {appointment.statusReason}</p>
       )}
 
       {cancelState === 'allowed' && (

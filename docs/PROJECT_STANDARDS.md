@@ -27,8 +27,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 7     | Booking engine                                                  | Done        |
 | 8     | Customer dashboard                                              | Done        |
 | 9     | Business dashboard                                              | Done        |
-| 10    | Advanced features (waiting list, realtime, rescheduling, email) | In progress |
-| 11    | Quality assurance                                               | Planned     |
+| 10    | Advanced features (waiting list, realtime, rescheduling, email) | Done        |
+| 11    | Quality assurance                                               | In progress |
 | 12    | Deployment                                                      | Planned     |
 
 Phase 3 completed: all 10 landing page sections implemented, followed by the Landing Visual Upgrade, responsive refinement and accessibility improvements. See `docs/PROGRESS.md` for implementation details and verification status.
@@ -149,7 +149,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Booking function must reject owners booking their own business and enforce valid status transitions.
 - Public reviews expose `customer_id`. Serve reviews through a view that shows only a display name (Phase 10).
 - Owners need to see names of waiting-list customers: extend the profiles policy (Phase 10).
-- Add automatic expiry for pending appointments and past waiting-list entries (status `expired`).
 - Business cards ignore logo and cover images until Storage is wired up (Phase 9).
 - Seeded businesses share one `created_at` (a single transaction), so "newest" falls back to name order.
 - The SPA cannot return a real HTTP 404 for unknown businesses; the page shows a not-found state and sets the title.
@@ -157,11 +156,13 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - api.ts holds both search and details queries; the details mapper ships in the main chunk (about 2 kB). Split into per-route modules if the main chunk grows.
 - Phase 7 must handle time zones (businesses.timezone) and may add an "open now" indicator to the details page.
 - Page titles do not reflect Explore filters; revisit if needed.
-- Booking creation has no idempotency key. və - Expire unanswered pending appointments (Phase 10).
 - Avatar files are not removed when a user account is deleted.
 - logo_url and cover_image_url are still free text; restrict them when image upload is built.
 - Business logo and cover upload is not built yet; do it before the QA phase.
 - The "booked business" read policy is evaluated per row; check query plans if data grows.
+- Verify a sending domain before real users rely on email.
+- Add email preferences and an unsubscribe option.
+- Waiting list: offer the time to the next person when a notified entry expires.
 
 ## 13. Decision log
 

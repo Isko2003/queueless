@@ -12,6 +12,7 @@ import { AppointmentCard } from '@/features/bookings/components/AppointmentCard'
 import { DashboardOverview } from '@/features/bookings/components/DashboardOverview'
 import { RecentActivity } from '@/features/bookings/components/RecentActivity'
 import { useMyAppointments } from '@/features/bookings/use-my-appointments'
+import { WaitingListSection } from '@/features/waiting-list/components/WaitingListSection'
 import { cn } from '@/lib/cn'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
@@ -115,6 +116,8 @@ export default function DashboardPage() {
         ))}
       </nav>
       {content}
+
+      <WaitingListSection />
 
       {data && <RecentActivity appointments={data} />}
     </Container>

@@ -19,8 +19,10 @@ describe('getOwnerActions', () => {
     ])
   })
 
-  it('returns no actions for a past pending booking', () => {
-    expect(getOwnerActions(createBooking('pending', '2026-12-27T09:00:00.000Z'), NOW)).toEqual([])
+  it('allows rejecting a past pending booking', () => {
+    expect(getOwnerActions(createBooking('pending', '2026-12-27T09:00:00.000Z'), NOW)).toEqual([
+      'rejected',
+    ])
   })
 
   it('allows cancelling a future confirmed booking', () => {

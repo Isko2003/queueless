@@ -305,33 +305,48 @@ export type Database = {
         Row: {
           appointment_id: string | null
           created_at: string
+          email_attempts: number
+          email_claimed_at: string | null
+          emailed_at: string | null
           id: string
           is_read: boolean
           message: string
+          remind_for: string | null
           title: string
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
+          waiting_list_id: string | null
         }
         ComputedFields: never
         Insert: {
           appointment_id?: string | null
           created_at?: string
+          email_attempts?: number
+          email_claimed_at?: string | null
+          emailed_at?: string | null
           id?: string
           is_read?: boolean
           message: string
+          remind_for?: string | null
           title: string
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
+          waiting_list_id?: string | null
         }
         Update: {
           appointment_id?: string | null
           created_at?: string
+          email_attempts?: number
+          email_claimed_at?: string | null
+          emailed_at?: string | null
           id?: string
           is_read?: boolean
           message?: string
+          remind_for?: string | null
           title?: string
           type?: Database["public"]["Enums"]["notification_type"]
           user_id?: string
+          waiting_list_id?: string | null
         }
         Relationships: [
           {
@@ -346,6 +361,13 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_waiting_list_id_fkey"
+            columns: ["waiting_list_id"]
+            isOneToOne: false
+            referencedRelation: "waiting_list"
             referencedColumns: ["id"]
           },
         ]
@@ -604,9 +626,26 @@ export type Database = {
         Args: { p_appointment_id: string }
         Returns: undefined
       }
+      claim_pending_emails: {
+        Args: { p_limit?: number }
+        Returns: {
+          email: string
+          id: string
+          message: string
+          title: string
+        }[]
+      }
       create_appointment: {
         Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: string
+      }
+      expire_pending_appointments: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      expire_waiting_entries: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       get_available_slots: {
         Args: {
@@ -625,11 +664,22 @@ export type Database = {
       }
       has_booked_business: { Args: { p_business_id: string }; Returns: boolean }
       has_booked_service: { Args: { p_service_id: string }; Returns: boolean }
+      mark_email_sent: { Args: { p_id: string }; Returns: undefined }
+      notify_waiting_list: {
+        Args: {
+          p_business_id: string
+          p_from: string
+          p_skip_customer: string
+          p_to: string
+        }
+        Returns: undefined
+      }
       owns_business: { Args: { target_business_id: string }; Returns: boolean }
       reschedule_appointment: {
         Args: { p_appointment_id: string; p_starts_at: string }
         Returns: undefined
       }
+      run_maintenance: { Args: Record<PropertyKey, never>; Returns: undefined }
       save_working_hours: {
         Args: { p_business_id: string; p_days: Json }
         Returns: undefined
@@ -661,6 +711,10 @@ export type Database = {
           slug: string
           total_count: number
         }[]
+      }
+      send_appointment_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       set_appointment_status: {
         Args: {
