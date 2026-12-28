@@ -14,4 +14,21 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'supabase/functions/**/*.test.ts'],
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+              priority: 30,
+            },
+            { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/, priority: 20 },
+            { name: 'query', test: /node_modules[\\/]@tanstack[\\/]/, priority: 10 },
+          ],
+        },
+      },
+    },
+  },
 })
