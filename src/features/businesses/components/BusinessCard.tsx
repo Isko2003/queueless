@@ -14,7 +14,13 @@ interface BusinessCardProps {
 export function BusinessCard({ business }: BusinessCardProps) {
   return (
     <Card className="group relative flex h-full flex-col overflow-hidden p-0 transition duration-200 ease-out hover:shadow-md has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary motion-safe:hover:-translate-y-0.5">
-      <CategoryVisual categorySlug={business.categorySlug} className="h-36" />
+      <CategoryVisual
+        categorySlug={business.categorySlug}
+        coverPath={business.coverImageUrl}
+        logoPath={business.logoUrl}
+        eager
+        className="h-36"
+      />
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center gap-2 self-start">

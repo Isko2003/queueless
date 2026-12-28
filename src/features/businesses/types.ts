@@ -62,4 +62,6 @@ export interface BusinessDetails {
   services: BusinessService[]
   week: WorkingDay[]
   hasWorkingHours: boolean
+  logoUrl: string | null
+  coverImageUrl: string | null
 }

@@ -90,6 +90,8 @@ export interface BusinessDetailsRow {
   services: ServiceRow[]
   working_hours: WorkingHoursRow[]
   business_breaks: BreakRow[]
+  logo_url: string | null
+  cover_image_url: string | null
 }
 
 function toBusinessService(row: ServiceRow): BusinessService {
@@ -118,6 +120,8 @@ export function toBusinessDetails(row: BusinessDetailsRow): BusinessDetails {
     services: row.services.map(toBusinessService),
     week: toWorkingWeek(row.working_hours, row.business_breaks),
     hasWorkingHours: row.working_hours.length > 0,
+    logoUrl: row.logo_url,
+    coverImageUrl: row.cover_image_url,
   }
 }
 

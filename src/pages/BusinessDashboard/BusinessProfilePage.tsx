@@ -1,6 +1,7 @@
 import { ErrorState } from '@/components/common/ErrorState'
 import { PageLoader } from '@/components/common/Spinner'
 import { BusinessForm } from '@/features/my-business/components/BusinessForm'
+import { BusinessImages } from '@/features/my-business/components/BusinessImages'
 import { useCategoryOptions } from '@/features/my-business/hooks'
 import { useDashboardContext } from '@/pages/BusinessDashboard/use-dashboard-context'
 
@@ -13,11 +14,14 @@ export default function BusinessProfilePage() {
   if (isPending) return <PageLoader />
 
   return (
-    <BusinessForm
-      key={business?.id ?? 'new'}
-      ownerId={ownerId}
-      business={business}
-      categories={data}
-    />
+    <>
+      {business && <BusinessImages ownerId={ownerId} business={business} />}
+      <BusinessForm
+        key={business?.id ?? 'new'}
+        ownerId={ownerId}
+        business={business}
+        categories={data}
+      />
+    </>
   )
 }

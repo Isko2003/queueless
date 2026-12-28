@@ -4,6 +4,7 @@ import { toBusinessDetails, toSearchResult } from './mappers'
 
 const DETAILS_SELECT = `
   id, slug, name, description, address, city, phone, email, timezone, is_demo,
+  logo_url, cover_image_url,
   categories ( slug ),
   services ( id, name, description, price, duration_minutes ),
   working_hours ( day_of_week, opening_time, closing_time, is_closed ),
@@ -36,4 +37,8 @@ export async function fetchBusinessBySlug(slug: string): Promise<BusinessDetails
     .maybeSingle()
   if (error) throw error
   return data ? toBusinessDetails(data) : null
+}
+
+export function getBusinessImageUrl(path: string | null) {
+  return path ? supabase.storage.from('business-images').getPublicUrl(path).data.publicUrl : null
 }
