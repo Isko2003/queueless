@@ -4,9 +4,17 @@ import { gzipSync } from 'node:zlib'
 
 const BUDGET_KB = 190
 
-// Your task: return every "/assets/....js" path in the built HTML
-// (the module script and the modulepreload links).
-function getInitialAssets(html) {}
+function getInitialAssets(html) {
+  const assets = new Set()
+  const pattern =
+    /<(?:script|link)\b(?=[^>]*\b(?:type="module"|rel="modulepreload"))[^>]*?\b(?:src|href)="(\/assets\/[^"]+\.js)"/g
+
+  for (const match of html.matchAll(pattern)) {
+    assets.add(match[1])
+  }
+
+  return [...assets]
+}
 
 const assets = getInitialAssets(readFileSync('dist/index.html', 'utf8'))
 if (!assets?.length) throw new Error('No initial scripts found in dist/index.html')
