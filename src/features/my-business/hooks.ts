@@ -1,5 +1,5 @@
 import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { fetchCategoryOptions, fetchMyBusiness, saveBusiness } from './api'
+import { fetchCategoryOptions, fetchMyBusiness, saveBusiness, setBusinessImage } from './api'
 import { businessKeys } from '../businesses/query-keys'
 
 export function useMyBusiness(ownerId: string | undefined) {
@@ -27,6 +27,18 @@ export function useSaveBusiness() {
         queryClient.invalidateQueries({ queryKey: ['my-business'] }),
         queryClient.invalidateQueries({ queryKey: businessKeys.all }),
       ])
+    },
+  })
+}
+
+export function useSetBusinessImage() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: setBusinessImage,
+    networkMode: 'always',
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ['my-business'] })
+      void queryClient.invalidateQueries({ queryKey: businessKeys.all })
     },
   })
 }

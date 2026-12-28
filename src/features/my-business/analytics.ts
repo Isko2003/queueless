@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 
 export const analyticsSchema = z.object({
   today: z.number(),

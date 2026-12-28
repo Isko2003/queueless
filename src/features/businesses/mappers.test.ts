@@ -61,6 +61,8 @@ function detailsRow(overrides: Partial<BusinessDetailsRow> = {}): BusinessDetail
     services: [{ id: 's1', name: 'Service', description: null, price: 25, duration_minutes: 30 }],
     working_hours: [hoursRow(1)],
     business_breaks: [],
+    logo_url: null,
+    cover_image_url: null,
     ...overrides,
   }
 }
@@ -251,6 +253,8 @@ describe('toBusinessDetails', () => {
         ...closedWeek.slice(1),
       ],
       hasWorkingHours: true,
+      logoUrl: null,
+      coverImageUrl: null,
     })
   })
 
@@ -274,5 +278,17 @@ describe('toBusinessDetails', () => {
     expect(result.services).toEqual([])
     expect(result.hasWorkingHours).toBe(false)
     expect(result.week).toEqual(closedWeek)
+  })
+
+  it('maps logo and cover image paths', () => {
+    const result = toBusinessDetails(
+      detailsRow({
+        logo_url: 'business-1/logo.png',
+        cover_image_url: 'business-1/cover.webp',
+      }),
+    )
+
+    expect(result.logoUrl).toBe('business-1/logo.png')
+    expect(result.coverImageUrl).toBe('business-1/cover.webp')
   })
 })

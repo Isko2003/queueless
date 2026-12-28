@@ -154,6 +154,13 @@ These are historical developer-reported results. They are not a substitute for c
 - Completed: notification triggers, Realtime badge and notification page; waiting list with single-person notification; reminders and expiry with pg_cron; email outbox with an Edge Function.
 - Verification (developer-reported): SQL checks (13 notifications, 7 waiting list, 9 maintenance, 8 email), 334 tests, browser checks, one real email delivered.
 - Limits: without a verified domain email reaches only the Resend account owner; no email preferences; the next waiting person is not notified after an expiry.
+- Merge commit: 68ce365 (PR #8).
+
+### Phase 11: Quality (done, branch `phase-11-quality`)
+
+- Completed: business logo and cover upload; component and end-to-end tests; accessibility checks and focus management; vendor chunks and bundle budget; layout shift fix; security headers and audit; error boundary.
+- Verification (developer-reported): npm run check, Playwright, npm audit with 0 vulnerabilities.
+- Limits: E2E runs against the live demo database; no screen-reader audit; performance numbers are single runs.
 - Merge commit: fill in after the merge.
 
 ### Latest verification

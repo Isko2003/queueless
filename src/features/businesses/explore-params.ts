@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 import { isCategorySlug, type CategorySlug } from '@/features/businesses/categories'
 import type { ExploreFilters } from '@/features/businesses/explore-search'
 import type { BusinessSearchParams } from '@/features/businesses/types'

@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 
 const passwordField = z.string().min(8, 'Password must be at least 8 characters')
 const passwordsMatch = { message: 'Passwords do not match', path: ['confirmPassword'] }

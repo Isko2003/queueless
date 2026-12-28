@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest'
+import { MAX_IMAGE_BYTES, validateImageFile } from './image-file'
+
+describe('validateImageFile', () => {
+  it('accepts a JPEG image', () => {
+    expect(validateImageFile({ type: 'image/jpeg', size: 1024 })).toBe(null)
+  })
+
+  it('accepts a PNG image at exactly 2 MB', () => {
+    expect(validateImageFile({ type: 'image/png', size: MAX_IMAGE_BYTES })).toBe(null)
+  })
+
+  it('accepts a WebP image', () => {
+    expect(validateImageFile({ type: 'image/webp', size: 1024 })).toBe(null)
+  })
+
+  it('rejects a GIF image', () => {
+    expect(validateImageFile({ type: 'image/gif', size: 1024 })).toBe(
+      'Use a JPG, PNG or WebP image.',
+    )
+  })
+
+  it('rejects an image larger than 2 MB by one byte', () => {
+    expect(validateImageFile({ type: 'image/png', size: MAX_IMAGE_BYTES + 1 })).toBe(
+      'The image must be 2 MB or smaller.',
+    )
+  })
+
+  it('rejects an empty file', () => {
+    expect(validateImageFile({ type: 'image/jpeg', size: 0 })).toBe('The file is empty.')
+  })
+})

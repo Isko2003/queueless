@@ -29,3 +29,7 @@ dist-ssr
 !.env.example
 # Vitest artifacts
 .vitest/
+
+# Playwright artifacts
+test-results/
+playwright-report/

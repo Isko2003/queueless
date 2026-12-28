@@ -1,4 +1,4 @@
-import z from 'zod'
+import { z } from '@/lib/zod'
 
 export const serviceSchema = z.object({
   name: z.string().trim().min(2, 'Enter the service name').max(100),

@@ -1,11 +1,14 @@
 import { supabase } from '@/lib/supabase'
 import type { BusinessValues } from './schema'
 import { slugify } from './slug'
+import { IMAGE_EXTENSIONS } from '@/utils/image-file'
 
 export interface MyBusiness {
   id: string
   slug: string
   values: BusinessValues
+  logoPath: string | null
+  coverPath: string | null
 }
 
 function toRow(v: BusinessValues) {
@@ -54,6 +57,8 @@ export async function fetchMyBusiness(ownerId: string): Promise<MyBusiness | nul
       autoConfirm: data.auto_confirm,
       isActive: data.is_active,
     },
+    logoPath: data.logo_url,
+    coverPath: data.cover_image_url,
   }
 }
 
@@ -88,4 +93,37 @@ export function getSaveErrorMessage(error: unknown) {
   if (text.includes('businesses_slug_key')) return 'This web address is already taken.'
   if (text.includes('businesses_owner_id_key')) return 'You already have a business.'
   return 'We could not save your business. Please try again.'
+}
+
+export async function setBusinessImage(input: {
+  ownerId: string
+  businessId: string
+  kind: 'logo' | 'cover'
+  file: File | null
+  previousPath: string | null
+}) {
+  const bucket = supabase.storage.from('business-images')
+  let path: string | null = null
+  if (input.file) {
+    const extension = IMAGE_EXTENSIONS.get(input.file.type)
+    if (!extension) throw new Error('Unsupported image type')
+    path = `${input.ownerId}/${crypto.randomUUID()}.${extension}`
+    const { error } = await bucket.upload(path, input.file, {
+      contentType: input.file.type,
+      cacheControl: '31536000',
+    })
+    if (error) throw error
+  }
+  const change = input.kind === 'logo' ? { logo_url: path } : { cover_image_url: path }
+  const { error } = await supabase
+    .from('businesses')
+    .update(change)
+    .eq('id', input.businessId)
+    .select('id')
+    .single()
+  if (error) {
+    if (path) await bucket.remove([path])
+    throw error
+  }
+  if (input.previousPath) await bucket.remove([input.previousPath])
 }
