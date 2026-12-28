@@ -30,7 +30,12 @@ export function RootLayout() {
           </>
         }
       />
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-hidden">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="min-h-[calc(100svh-4rem)] flex-1 focus:outline-hidden"
+      >
+        {' '}
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
