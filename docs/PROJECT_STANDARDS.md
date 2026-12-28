@@ -28,8 +28,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 8     | Customer dashboard                                              | Done        |
 | 9     | Business dashboard                                              | Done        |
 | 10    | Advanced features (waiting list, realtime, rescheduling, email) | Done        |
-| 11    | Quality assurance                                               | In progress |
-| 12    | Deployment                                                      | Planned     |
+| 11    | Quality assurance                                               | Done        |
+| 12    | Deployment                                                      | In progress |
 
 Phase 3 completed: all 10 landing page sections implemented, followed by the Landing Visual Upgrade, responsive refinement and accessibility improvements. See `docs/PROGRESS.md` for implementation details and verification status.
 

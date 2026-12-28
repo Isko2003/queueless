@@ -57,6 +57,11 @@ QueueLess is a reservation platform that lets customers book appointments with s
    npm run dev
    ```
 
+4. Run the e2e test:
+   ```bash
+   npm run test:e2e
+   ```
+
 ## Status
 
 Authentication, the landing page, business discovery and business detail pages are implemented. Online booking and dashboards are planned for upcoming phases. See `docs/PROGRESS.md` for detailed status.
