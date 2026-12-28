@@ -27,8 +27,8 @@ The original 12 phases are unchanged. Every phase ends with a design checkpoint 
 | 7     | Booking engine                                                  | Done        |
 | 8     | Customer dashboard                                              | Done        |
 | 9     | Business dashboard                                              | Done        |
-| 10    | Advanced features (waiting list, realtime, rescheduling, email) | In progress |
-| 11    | Quality assurance                                               | Planned     |
+| 10    | Advanced features (waiting list, realtime, rescheduling, email) | Done        |
+| 11    | Quality assurance                                               | In progress |
 | 12    | Deployment                                                      | Planned     |
 
 Phase 3 completed: all 10 landing page sections implemented, followed by the Landing Visual Upgrade, responsive refinement and accessibility improvements. See `docs/PROGRESS.md` for implementation details and verification status.
@@ -160,6 +160,9 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - logo_url and cover_image_url are still free text; restrict them when image upload is built.
 - Business logo and cover upload is not built yet; do it before the QA phase.
 - The "booked business" read policy is evaluated per row; check query plans if data grows.
+- Verify a sending domain before real users rely on email.
+- Add email preferences and an unsubscribe option.
+- Waiting list: offer the time to the next person when a notified entry expires.
 
 ## 13. Decision log
 

@@ -149,6 +149,13 @@ These are historical developer-reported results. They are not a substitute for c
 - Deferred: logo and cover image upload; notifications (Phase 10); owner booking list limited to 200 rows.
 - Merge commit: 3c59ec2 (PR #7).
 
+### Phase 10: Notifications and waiting list (done, branch `phase-10-notifications`)
+
+- Completed: notification triggers, Realtime badge and notification page; waiting list with single-person notification; reminders and expiry with pg_cron; email outbox with an Edge Function.
+- Verification (developer-reported): SQL checks (13 notifications, 7 waiting list, 9 maintenance, 8 email), 334 tests, browser checks, one real email delivered.
+- Limits: without a verified domain email reaches only the Resend account owner; no email preferences; the next waiting person is not notified after an expiry.
+- Merge commit: fill in after the merge.
+
 ### Latest verification
 
 **Full project check (developer-reported):**
