@@ -4,7 +4,7 @@
 2. Automated component and end-to-end tests (done)
 3. Accessibility audit
 4. Performance (main bundle size, Lighthouse) (done)
-5. Security review
+5. Security review (done)
 6. Closure
 
 - E2E tests are read-only against demo data. Authenticated flows need a separate test project.
