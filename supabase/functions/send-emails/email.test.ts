@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildEmail } from './email'
+import { buildEmail } from './email.ts'
 
 describe('buildEmail', () => {
   const item = {
