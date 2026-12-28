@@ -149,7 +149,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Booking function must reject owners booking their own business and enforce valid status transitions.
 - Public reviews expose `customer_id`. Serve reviews through a view that shows only a display name (Phase 10).
 - Owners need to see names of waiting-list customers: extend the profiles policy (Phase 10).
-- Business cards ignore logo and cover images until Storage is wired up (Phase 9).
 - Seeded businesses share one `created_at` (a single transaction), so "newest" falls back to name order.
 - The SPA cannot return a real HTTP 404 for unknown businesses; the page shows a not-found state and sets the title.
 - Add an "open now" indicator with business time zone handling (Phase 7).
@@ -157,8 +156,6 @@ Linear, Cal.com and Calendly are references for visual quality, typography, spac
 - Phase 7 must handle time zones (businesses.timezone) and may add an "open now" indicator to the details page.
 - Page titles do not reflect Explore filters; revisit if needed.
 - Avatar files are not removed when a user account is deleted.
-- logo_url and cover_image_url are still free text; restrict them when image upload is built.
-- Business logo and cover upload is not built yet; do it before the QA phase.
 - The "booked business" read policy is evaluated per row; check query plans if data grows.
 - Verify a sending domain before real users rely on email.
 - Add email preferences and an unsubscribe option.
