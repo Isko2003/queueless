@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ZodType } from 'zod'
+import type { ZodType } from '@/lib/zod'
 import {
   loginSchema,
   registerSchema,
