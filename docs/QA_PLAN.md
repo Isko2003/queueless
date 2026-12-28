@@ -3,7 +3,7 @@
 1. Business logo and cover upload (done after verification) (done)
 2. Automated component and end-to-end tests (done)
 3. Accessibility audit
-4. Performance (main bundle size, Lighthouse)
+4. Performance (main bundle size, Lighthouse) (done)
 5. Security review
 6. Closure
 
