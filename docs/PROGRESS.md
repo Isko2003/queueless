@@ -163,6 +163,68 @@ These are historical developer-reported results. They are not a substitute for c
 - Limits: E2E runs against the live demo database; no screen-reader audit; performance numbers are single runs.
 - Merge commit: fill in after the merge.
 
+### Phase 12: Deployment (done)
+
+**Branch:** `phase-12-deployment`
+
+**Production URL:** https://queueless-dev.vercel.app
+
+**Completed:**
+
+- Node.js version standardized with `engines: { "node": "24.x" }`.
+- Playwright configured to support external `E2E_BASE_URL`.
+- Production URL checked using an HTTP HEAD request.
+- Production security headers inspected.
+- Production E2E tests executed against the deployed Vercel application.
+
+**Verification (developer-reported, with command output):**
+
+- `curl.exe -I https://queueless-dev.vercel.app`: HTTP 200 OK.
+- Vercel response included `X-Vercel-Cache: HIT`.
+- Security headers observed:
+  - Content-Security-Policy
+  - Strict-Transport-Security
+  - X-Content-Type-Options
+  - Referrer-Policy
+  - Permissions-Policy
+- Production Playwright E2E results:
+  - 39 passed
+  - 7 skipped
+  - 0 failed
+  - Total: 46 tests
+- E2E execution completed in approximately 32 seconds.
+
+**Not verified:**
+
+- Signed-in accessibility tests for Dashboard, Profile and Notifications (6 skipped tests across desktop and mobile).
+- Mobile navigation focus test (1 skipped test).
+- Manual authenticated user flows against the production deployment.
+- Email delivery to arbitrary recipients through Resend.
+- Final production verification after merging the Phase 12 pull request.
+- README screenshots captured from the actual production application.
+- README `What I Learned` section.
+- Final documentation review and formatting checks.
+
+**Known limitations:**
+
+- Resend domain `queueless.app` is not yet verified. Email delivery to arbitrary recipients is therefore not confirmed.
+- Supabase Auth email configuration is separate from the notification Edge Function's Resend configuration.
+- Automated registration protection and email confirmation are not enabled.
+- Supabase Free Plan availability may be affected by project inactivity.
+
+**Pending:**
+
+- Capture four screenshots using demo data only: Homepage, Explore, Reservation and Business Analytics.
+- Add screenshots to `docs/screenshots/`.
+- Add the `What I Learned` section to README.
+- Add the Screenshots section to README before Features.
+- Run final formatting and project checks.
+- Commit documentation and deployment changes.
+- Open and merge the Phase 12 pull request.
+- Re-run production verification after the merge.
+
+**Important:** The 7 skipped E2E tests are not failures, but their functionality remains unverified. Do not describe the deployment as fully verified until the outstanding checks have been addressed or explicitly documented as limitations.
+
 ### Latest verification
 
 **Full project check (developer-reported):**
