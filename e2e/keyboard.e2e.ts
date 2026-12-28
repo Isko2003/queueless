@@ -26,3 +26,12 @@ test('search keeps keyboard focus after submitting', async ({ page }) => {
 
   await expect(searchInput).toBeFocused()
 })
+
+test('navigation moves focus to the new page', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Navbar links are inside the menu on small screens')
+
+  await page.goto('/')
+  await page.locator('header a[href="/explore"]').first().click()
+
+  await expect(page.locator('#main-content')).toBeFocused()
+})
