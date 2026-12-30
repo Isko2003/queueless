@@ -62,9 +62,7 @@ export default function BusinessDashboardLayout() {
               className={({ isActive }) =>
                 cn(
                   'border-b-2 px-3 py-2 text-sm font-medium',
-                  isActive
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-foreground/70',
+                  isActive ? 'border-primary text-primary' : 'border-transparent text-muted',
                 )
               }
             >

@@ -58,7 +58,7 @@ export function HowItWorksSection() {
                 <div>
                   <p className="text-sm font-semibold text-primary">Step {index + 1}</p>
                   <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
-                  <p className="mt-2 text-foreground/70">{step.description}</p>
+                  <p className="mt-2 text-muted">{step.description}</p>
                 </div>
               </li>
             )

@@ -21,7 +21,7 @@ export function RecentActivity({ appointments }: { appointments: Appointment[] }
             >
               {ACTIVITY_LABELS[item.status]}: {item.serviceName ?? 'Service'}
             </Link>
-            <time dateTime={item.updatedAt} className="text-foreground/70">
+            <time dateTime={item.updatedAt} className="text-muted">
               {activityTime.format(new Date(item.updatedAt))}
             </time>
           </li>

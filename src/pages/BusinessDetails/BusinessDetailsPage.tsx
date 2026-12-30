@@ -68,9 +68,7 @@ export default function BusinessDetailsPage() {
     content = (
       <div className="py-16 text-center">
         <h1 className="text-2xl font-bold">Business not found</h1>
-        <p className="mt-2 text-foreground/70">
-          This business does not exist or is no longer available.
-        </p>
+        <p className="mt-2 text-muted">This business does not exist or is no longer available.</p>
         <ButtonLink to={ROUTES.explore} className="mt-6">
           Browse businesses
         </ButtonLink>
@@ -84,7 +82,7 @@ export default function BusinessDetailsPage() {
     content = (
       <div role="status" className="py-16 text-center">
         <h1 className="text-xl font-semibold">You are offline</h1>
-        <p className="mt-2 text-sm text-foreground/70">
+        <p className="mt-2 text-sm text-muted">
           This business will load automatically when your connection is back.
         </p>
       </div>

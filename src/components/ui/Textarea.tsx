@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react'
+import { useId, type ComponentPropsWithRef } from 'react'
 import { cn } from '@/lib/cn'
 
 interface TextareaProps extends ComponentPropsWithRef<'textarea'> {
@@ -15,8 +15,9 @@ export function Textarea({
   'aria-invalid': ariaInvalid,
   ...props
 }: TextareaProps) {
-  const textareaId = id ?? props.name
-  const errorId = error && textareaId ? `${textareaId}-error` : undefined
+  const generatedId = useId()
+  const textareaId = id ?? generatedId
+  const errorId = error ? `${textareaId}-error` : undefined
 
   const describedBy = [ariaDescribedBy, errorId].filter(Boolean).join(' ') || undefined
 
@@ -32,7 +33,7 @@ export function Textarea({
         aria-invalid={error ? true : ariaInvalid}
         aria-describedby={describedBy}
         className={cn(
-          'w-full rounded-lg border border-border bg-surface px-3 py-2 text-foreground',
+          'w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground',
           'placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
           'disabled:cursor-not-allowed disabled:opacity-50',
           error && 'border-error',
@@ -41,7 +42,7 @@ export function Textarea({
       />
 
       {error && (
-        <p id={errorId} className="text-sm text-error">
+        <p id={errorId} className="text-sm text-error-strong">
           {error}
         </p>
       )}

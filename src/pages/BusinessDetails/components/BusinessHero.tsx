@@ -31,11 +31,9 @@ export function BusinessHero({ business }: BusinessHeroProps) {
         {business.name}
       </h1>
 
-      {business.description && (
-        <p className="mt-4 max-w-3xl text-foreground/70">{business.description}</p>
-      )}
+      {business.description && <p className="mt-4 max-w-3xl text-muted">{business.description}</p>}
 
-      <ul className="mt-5 flex flex-col gap-2 text-sm text-foreground/70 sm:flex-row sm:flex-wrap sm:gap-x-6">
+      <ul className="mt-5 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:flex-wrap sm:gap-x-6">
         {location && (
           <li className="flex items-center gap-2">
             <MapPin size={16} aria-hidden="true" />
@@ -67,7 +65,7 @@ export function BusinessHero({ business }: BusinessHeroProps) {
       </ul>
 
       {business.isDemo && (
-        <p className="mt-4 text-sm text-foreground/70">
+        <p className="mt-4 text-sm text-muted">
           This is a fictional business used for demonstration.
         </p>
       )}

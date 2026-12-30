@@ -16,9 +16,7 @@ export function ServicePicker({ services, businessSlug }: ServicePickerProps) {
   const selected = services.find((service) => service.id === selectedId)
 
   if (services.length === 0) {
-    return (
-      <p className="text-sm text-foreground/70">This business has not added any services yet.</p>
-    )
+    return <p className="text-sm text-muted">This business has not added any services yet.</p>
   }
 
   return (
@@ -40,14 +38,12 @@ export function ServicePicker({ services, businessSlug }: ServicePickerProps) {
                 <span className="flex-1">
                   <span className="block font-medium">{service.name}</span>
                   {service.description && (
-                    <span className="mt-0.5 block text-sm text-foreground/70">
-                      {service.description}
-                    </span>
+                    <span className="mt-0.5 block text-sm text-muted">{service.description}</span>
                   )}
                 </span>
                 <span className="text-right text-sm">
                   <span className="block font-semibold">{formatPrice(service.price)}</span>
-                  <span className="block text-foreground/70">
+                  <span className="block text-muted">
                     {formatDuration(service.durationMinutes)}
                   </span>
                 </span>

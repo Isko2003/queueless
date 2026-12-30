@@ -25,7 +25,7 @@ export default function NotificationsPage() {
   } else if (isPending) {
     content = isPaused ? <p className="mt-6">You appear to be offline.</p> : <PageLoader />
   } else if (data.items.length === 0) {
-    content = <p className="py-12 text-center text-foreground/70">You have no notifications yet.</p>
+    content = <p className="py-12 text-center text-muted">You have no notifications yet.</p>
   } else {
     content = (
       <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface">
@@ -48,7 +48,7 @@ export default function NotificationsPage() {
                 )}
               </h2>
               <p className="mt-1 text-sm wrap-break-word">{item.message}</p>
-              <time dateTime={item.createdAt} className="text-xs text-foreground/70">
+              <time dateTime={item.createdAt} className="text-xs text-muted">
                 {time.format(new Date(item.createdAt))}
               </time>
             </li>

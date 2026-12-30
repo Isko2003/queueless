@@ -49,7 +49,7 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
               {business.name}
             </Link>
           ) : (
-            <p className="text-sm text-foreground/70">Business unavailable</p>
+            <p className="text-sm text-muted">Business unavailable</p>
           )}
         </div>
         <Badge variant={BADGES[status]}>
@@ -60,7 +60,7 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
       <p className="mt-3 text-sm">
         {when} ({timezone})
       </p>
-      <p className="text-sm text-foreground/70">
+      <p className="text-sm text-muted">
         {formatDuration(appointment.durationMinutes)} · {formatPrice(appointment.totalPrice)}
       </p>
 
@@ -89,7 +89,7 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
       )}
 
       {cancelState === 'too-late' && (
-        <p className="mt-4 text-sm text-foreground/70">
+        <p className="mt-4 text-sm text-muted">
           Changes need {business?.cancellationNoticeHours} h notice. Please contact the business.
         </p>
       )}

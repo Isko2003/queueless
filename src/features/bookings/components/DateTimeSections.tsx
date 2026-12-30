@@ -20,7 +20,7 @@ export function DateTimeSections({
     )
   } else if (slots.isPending) {
     times = (
-      <p role="status" className="text-sm text-foreground/70">
+      <p role="status" className="text-sm text-muted">
         {slots.isPaused ? 'You appear to be offline.' : 'Loading free times…'}
       </p>
     )
@@ -56,7 +56,7 @@ export function DateTimeSections({
       </section>
       <section>
         <h2 className="mb-1 text-xl font-semibold">Time</h2>
-        <p className="mb-3 text-sm text-foreground/70">Business local time ({timezone}).</p>
+        <p className="mb-3 text-sm text-muted">Business local time ({timezone}).</p>
         {times}
       </section>
     </div>

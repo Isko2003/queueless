@@ -38,14 +38,14 @@ export function BusinessCard({ business }: BusinessCardProps) {
         </h3>
 
         {business.city && (
-          <p className="flex items-center gap-1.5 text-sm text-foreground/70">
+          <p className="flex items-center gap-1.5 text-sm text-muted">
             <MapPin size={16} />
             {business.city}
           </p>
         )}
 
         {business.description && (
-          <p className="line-clamp-2 text-sm text-foreground/70">{business.description}</p>
+          <p className="line-clamp-2 text-sm text-muted">{business.description}</p>
         )}
 
         <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary">

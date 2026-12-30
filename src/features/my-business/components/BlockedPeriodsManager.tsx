@@ -21,7 +21,7 @@ export function BlockedPeriodsManager({ businessId, timezone, blocked }: Props) 
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-foreground/70">
+      <p className="text-sm text-muted">
         Times are local ({timezone}). Existing bookings are not cancelled.
       </p>
       <ul className="space-y-2">

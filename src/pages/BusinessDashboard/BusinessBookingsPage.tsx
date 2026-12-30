@@ -68,7 +68,7 @@ function Bookings({ businessId, timezone }: { businessId: string; timezone: stri
       <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold focus:outline-hidden">
         Bookings ({timezone})
       </h2>
-      <p role="status" className="mt-1 text-sm text-foreground/70">
+      <p role="status" className="mt-1 text-sm text-muted">
         {done.message}
       </p>
 

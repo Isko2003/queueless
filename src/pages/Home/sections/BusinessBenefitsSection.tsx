@@ -36,7 +36,7 @@ export function BusinessBenefitsSection() {
           <h2 id={headingId} className="text-3xl font-bold tracking-tight text-balance">
             Grow your business with QueueLess
           </h2>
-          <p className="mt-4 text-foreground/70">
+          <p className="mt-4 text-muted">
             Replace phone calls, messages and paper notebooks with one organised booking system.
           </p>
           <ButtonLink to={ROUTES.registerAsBusinessOwner} size="lg" className="mt-8">
@@ -49,7 +49,7 @@ export function BusinessBenefitsSection() {
               <CircleCheck size={24} className="mt-0.5 shrink-0 text-primary" />
               <div>
                 <h3 className="font-semibold">{benefit.title}</h3>
-                <p className="mt-1 text-sm text-foreground/70">{benefit.description}</p>
+                <p className="mt-1 text-sm text-muted">{benefit.description}</p>
               </div>
             </li>
           ))}

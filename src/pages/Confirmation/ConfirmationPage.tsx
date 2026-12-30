@@ -59,12 +59,12 @@ export default function ConfirmationPage() {
         {heading}
       </h1>
       {data.status === 'pending' && (
-        <p className="mt-2 text-foreground/70">The business has not confirmed it yet.</p>
+        <p className="mt-2 text-muted">The business has not confirmed it yet.</p>
       )}
       <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface px-5">
         {rows.map(([term, value]) => (
           <div key={term} className="flex justify-between gap-4 py-3 text-sm">
-            <dt className="text-foreground/70">{term}</dt>
+            <dt className="text-muted">{term}</dt>
             <dd className="text-right font-medium">{value}</dd>
           </div>
         ))}

@@ -58,7 +58,7 @@ export function AnalyticsOverview({
           <AnalyticsCharts daily={data.daily} services={data.services} />
         </Suspense>
       ) : (
-        <p className="py-6 text-foreground/70">No bookings in the last 30 days yet.</p>
+        <p className="py-6 text-muted">No bookings in the last 30 days yet.</p>
       )}
     </section>
   )

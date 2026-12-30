@@ -49,7 +49,7 @@ export function OwnerBookingCard({ booking, timezone, now, onDone }: Props) {
   return (
     <Card className="p-4">
       <h3 className="font-semibold">{booking.customerName}</h3>
-      <p className="text-sm text-foreground/70">{booking.contact}</p>
+      <p className="text-sm text-muted">{booking.contact}</p>
       <p className="mt-2 text-sm">
         {booking.serviceName} · {formatPrice(booking.totalPrice)}
       </p>

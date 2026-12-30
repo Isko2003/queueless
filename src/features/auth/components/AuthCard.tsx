@@ -14,9 +14,9 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
     <Container className="py-12 sm:py-16">
       <Card className="mx-auto max-w-md">
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        <p className="mt-2 text-sm text-foreground/70">{description}</p>
+        <p className="mt-2 text-sm text-muted">{description}</p>
         <div className="mt-6">{children}</div>
-        {footer && <div className="mt-6 space-y-2 text-sm text-foreground/70">{footer}</div>}
+        {footer && <div className="mt-6 space-y-2 text-sm text-muted">{footer}</div>}
       </Card>
     </Container>
   )

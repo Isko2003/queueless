@@ -44,7 +44,7 @@ export function RegisterForm({ role }: RegisterFormProps) {
     return (
       <div role="status">
         <h2 className="text-lg font-semibold">Check your email</h2>
-        <p className="mt-2 text-sm text-foreground/70">
+        <p className="mt-2 text-sm text-muted">
           If this address can be registered, we have sent a confirmation link to it.
         </p>
       </div>

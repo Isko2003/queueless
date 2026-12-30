@@ -32,9 +32,7 @@ export function UpdatePasswordForm() {
     return (
       <div role="status">
         <h2 className="text-xl font-semibold">Password updated</h2>
-        <p className="mt-2 text-sm text-foreground/70">
-          You can now sign in with your new password.
-        </p>
+        <p className="mt-2 text-sm text-muted">You can now sign in with your new password.</p>
         <ButtonLink to={ROUTES.home} className="mt-4">
           Go to home page
         </ButtonLink>

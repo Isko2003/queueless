@@ -41,7 +41,7 @@ export function DashboardOverview({ appointments, now }: DashboardOverviewProps)
               {next.serviceName ?? 'Service'}
               {next.business ? ` at ${next.business.name}` : ''}
             </p>
-            <p className="text-sm text-foreground/70">
+            <p className="text-sm text-muted">
               {formatDateTime(next.startsAt, next.business?.timezone ?? 'UTC')} (
               {next.business?.timezone ?? 'UTC'})
             </p>

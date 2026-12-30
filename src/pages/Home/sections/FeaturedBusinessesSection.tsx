@@ -22,7 +22,7 @@ export function FeaturedBusinessesSection() {
     content = <ErrorState message="We could not load businesses." onRetry={() => void refetch()} />
   } else if (isPending && isPaused) {
     content = (
-      <p role="status" className="py-10 text-center text-sm text-foreground/70">
+      <p role="status" className="py-10 text-center text-sm text-muted">
         You appear to be offline. Businesses will load when you reconnect.
       </p>
     )
@@ -39,7 +39,7 @@ export function FeaturedBusinessesSection() {
   } else if (data.items.length === 0) {
     content = (
       <div className="py-10 text-center">
-        <p className="text-foreground/70">No businesses have joined yet. Be the first.</p>
+        <p className="text-muted">No businesses have joined yet. Be the first.</p>
         <ButtonLink to={ROUTES.registerAsBusinessOwner} className="mt-5">
           List Your Business
         </ButtonLink>
@@ -49,7 +49,7 @@ export function FeaturedBusinessesSection() {
     content = (
       <>
         {data.items.some((business) => business.isDemo) && (
-          <div className="mb-8 flex items-center justify-center gap-2 text-sm text-foreground/70">
+          <div className="mb-8 flex items-center gap-2 text-sm text-muted">
             <Badge variant="warning">Demo</Badge>
             <p>Some businesses shown here are sample data. All of their names are fictional.</p>
           </div>
@@ -63,7 +63,7 @@ export function FeaturedBusinessesSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex">
           <ButtonLink to={ROUTES.explore} variant="outline">
             View all businesses
           </ButtonLink>

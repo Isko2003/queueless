@@ -50,7 +50,7 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
     body = (
       <div className="py-16 text-center">
         <h2 className="text-xl font-semibold">You are offline</h2>
-        <p className="mt-2 text-sm text-foreground/70">
+        <p className="mt-2 text-sm text-muted">
           Businesses will load automatically when your connection is back.
         </p>
       </div>
@@ -70,9 +70,7 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
       filters.page > 1 ? (
         <div className="py-16 text-center">
           <h2 className="text-xl font-semibold">This page does not exist</h2>
-          <p className="mt-2 text-sm text-foreground/70">
-            There are no more businesses on this page.
-          </p>
+          <p className="mt-2 text-sm text-muted">There are no more businesses on this page.</p>
           <ButtonLink className="mt-5" to={getPageHref(1)}>
             Go to first page
           </ButtonLink>
@@ -80,7 +78,7 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
       ) : (
         <div className="py-16 text-center">
           <h2 className="text-xl font-semibold">No businesses match your search</h2>
-          <p className="mt-2 text-sm text-foreground/70">
+          <p className="mt-2 text-sm text-muted">
             Try changing your search or clearing your filters.
           </p>
           <ButtonLink className="mt-5" to={ROUTES.explore}>
@@ -119,7 +117,7 @@ export function ExploreResults({ filters }: ExploreResultsProps) {
       <h2 ref={resultsHeadingRef} tabIndex={-1} className="sr-only focus:outline-hidden">
         Results
       </h2>
-      <p role="status" className="mt-3 text-sm text-foreground/70">
+      <p role="status" className="mt-3 text-sm text-muted">
         {statusText}
       </p>
       {body}

@@ -25,7 +25,7 @@ function BookingFlow({ business, service }: BookingFlowProps) {
 
   if (!business.hasWorkingHours) {
     return (
-      <p role="status" className="mt-8 text-foreground/70">
+      <p role="status" className="mt-8 text-muted">
         This business has not set its working hours yet, so online booking is not available.
       </p>
     )
@@ -40,7 +40,7 @@ function BookingFlow({ business, service }: BookingFlowProps) {
       <aside className="rounded-xl border border-border bg-surface p-5">
         <h2 className="text-lg font-semibold">Your booking</h2>
         <p className="mt-3 font-medium">{service.name}</p>
-        <p className="text-sm text-foreground/70">
+        <p className="text-sm text-muted">
           {formatDuration(service.durationMinutes)} · {formatPrice(service.price)}
         </p>
         <p aria-live="polite" className="mt-3 text-sm">
@@ -87,7 +87,7 @@ export default function BookingPage() {
     <Container className="py-10">
       <title>Book an appointment - QueueLess</title>
       <h1 className="text-3xl font-bold tracking-tight">Book an appointment</h1>
-      {business.data && <p className="mt-2 text-foreground/70">{business.data.name}</p>}
+      {business.data && <p className="mt-2 text-muted">{business.data.name}</p>}
       {content}
     </Container>
   )

@@ -18,7 +18,7 @@ interface WorkingHoursListProps {
 
 export function WorkingHoursList({ week, hasWorkingHours, timezone }: WorkingHoursListProps) {
   if (!hasWorkingHours) {
-    return <p className="text-sm text-foreground/70">Working hours have not been set yet.</p>
+    return <p className="text-sm text-muted">Working hours have not been set yet.</p>
   }
 
   return (
@@ -39,21 +39,21 @@ export function WorkingHoursList({ week, hasWorkingHours, timezone }: WorkingHou
                   {day.breaks.map((item) => (
                     <span
                       key={`${item.startsAt}-${item.endsAt}`}
-                      className="block text-xs text-foreground/70"
+                      className="block text-xs text-muted"
                     >
                       Break {item.startsAt} – {item.endsAt}
                     </span>
                   ))}
                 </>
               ) : (
-                <span className="text-foreground/70">Closed</span>
+                <span className="text-muted">Closed</span>
               )}
             </dd>
           </div>
         ))}
       </dl>
 
-      <p className="mt-3 text-xs text-foreground/70">
+      <p className="mt-3 text-xs text-muted">
         Times are in the business's local time ({timezone}).
       </p>
     </div>
