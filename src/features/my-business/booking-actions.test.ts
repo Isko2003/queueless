@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Appointment } from '@/features/bookings/api'
-import { getOwnerActions, getOwnerTab, parseOwnerTab, selectBookings } from './booking-actions'
+import {
+  getDayAgenda,
+  getOwnerActions,
+  getOwnerTab,
+  parseOwnerTab,
+  selectBookings,
+} from './booking-actions'
 
 const NOW = new Date('2026-12-27T10:00:00.000Z')
 
@@ -110,5 +116,44 @@ describe('selectBookings', () => {
     selectBookings(bookings, 'requests')
 
     expect(bookings).toEqual(original)
+  })
+})
+
+describe('getDayAgenda', () => {
+  it('uses the business local date around midnight', () => {
+    const bookings = [
+      createBooking('confirmed', '2026-12-28T19:59:00.000Z'),
+      createBooking('pending', '2026-12-28T20:30:00.000Z'),
+      createBooking('completed', '2026-12-28T21:00:00.000Z'),
+    ]
+
+    const result = getDayAgenda(bookings, new Date('2026-12-28T20:00:00.000Z'), 'Asia/Baku')
+
+    expect(result).toEqual([bookings[1], bookings[2]])
+  })
+
+  it('excludes cancelled and rejected bookings', () => {
+    const bookings = [
+      createBooking('pending', '2026-12-28T08:00:00.000Z'),
+      createBooking('cancelled', '2026-12-28T09:00:00.000Z'),
+      createBooking('rejected', '2026-12-28T10:00:00.000Z'),
+      createBooking('confirmed', '2026-12-28T11:00:00.000Z'),
+    ]
+
+    const result = getDayAgenda(bookings, new Date('2026-12-28T06:00:00.000Z'), 'Asia/Baku')
+
+    expect(result).toEqual([bookings[0], bookings[3]])
+  })
+
+  it('sorts bookings from earliest to latest', () => {
+    const bookings = [
+      createBooking('confirmed', '2026-12-28T12:00:00.000Z'),
+      createBooking('pending', '2026-12-28T08:00:00.000Z'),
+      createBooking('completed', '2026-12-28T10:00:00.000Z'),
+    ]
+
+    const result = getDayAgenda(bookings, new Date('2026-12-28T06:00:00.000Z'), 'Asia/Baku')
+
+    expect(result).toEqual([bookings[1], bookings[2], bookings[0]])
   })
 })

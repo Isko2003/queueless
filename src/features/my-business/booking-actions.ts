@@ -1,4 +1,5 @@
 import type { Appointment } from '../bookings/api'
+import { todayInTimeZone } from '../bookings/dates'
 
 export type OwnerAction = 'confirmed' | 'rejected' | 'cancelled' | 'completed'
 export const OWNER_TABS = ['requests', 'confirmed', 'history'] as const
@@ -33,4 +34,17 @@ export function getOwnerActions({ status, startsAt }: Timed, now: Date): OwnerAc
   }
 
   return []
+}
+
+export function getDayAgenda<T extends Timed>(list: T[], now: Date, timeZone: string): T[] {
+  const today = todayInTimeZone(timeZone, now)
+
+  return list
+    .filter((item) => {
+      const isRelevantStatus =
+        item.status === 'pending' || item.status === 'confirmed' || item.status === 'completed'
+
+      return isRelevantStatus && todayInTimeZone(timeZone, new Date(item.startsAt)) === today
+    })
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
 }

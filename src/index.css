@@ -45,3 +45,12 @@
     letter-spacing: -0.02em;
   }
 }
+
+@media (width < 48rem) {
+  html:has([data-bottom-nav]) {
+    scroll-padding-bottom: 5rem;
+  }
+  body:has([data-bottom-nav]) footer {
+    padding-bottom: 5rem;
+  }
+}
