@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { formatDuration, formatMoney, formatPercent, formatPrice, formatTime } from './format'
+import {
+  formatDuration,
+  formatMoney,
+  formatPercent,
+  formatPrice,
+  formatRating,
+  formatReviewCount,
+  formatTime,
+} from './format'
 
 describe('formatPrice', () => {
   it.each([
@@ -49,5 +57,25 @@ describe('formatPercent', () => {
     [33.333, '33.3%'],
   ])('formats %s as %s', (value, expected) => {
     expect(formatPercent(value)).toBe(expected)
+  })
+})
+
+describe('formatRating', () => {
+  it.each([
+    [4, '4.0'],
+    [4.5, '4.5'],
+    [3.75, '3.8'],
+  ])('formats %s as %s', (value, expected) => {
+    expect(formatRating(value)).toBe(expected)
+  })
+})
+
+describe('formatReviewCount', () => {
+  it.each([
+    [1, '1 review'],
+    [3, '3 reviews'],
+    [0, '0 reviews'],
+  ])('formats %s as %s', (count, expected) => {
+    expect(formatReviewCount(count)).toBe(expected)
   })
 })

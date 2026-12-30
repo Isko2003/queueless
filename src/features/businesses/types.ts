@@ -1,6 +1,6 @@
 import type { CategorySlug } from './categories'
 
-export type BusinessSort = 'name' | 'newest'
+export type BusinessSort = 'name' | 'newest' | 'rating'
 
 export interface BusinessSearchParams {
   query?: string
@@ -9,6 +9,7 @@ export interface BusinessSearchParams {
   sort?: BusinessSort
   page: number
   pageSize: number
+  minRating?: number
 }
 
 export interface BusinessListing {

@@ -33,3 +33,11 @@ export function formatDuration(minutes: number): string {
 export function formatPercent(value: number): string {
   return `${Number(value.toFixed(1))}%`
 }
+
+export function formatRating(value: number): string {
+  return value.toFixed(1)
+}
+
+export function formatReviewCount(count: number): string {
+  return `${count} ${count === 1 ? 'review' : 'reviews'}`
+}

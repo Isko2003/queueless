@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/Badge'
 import { getCategoryName } from '@/features/businesses/categories'
 import { Link } from 'react-router'
 import { ROUTES } from '@/constants/routes'
+import { formatRating, formatReviewCount } from '@/utils/format'
 
 interface BusinessCardProps {
   business: BusinessListing
@@ -35,6 +36,11 @@ export function BusinessCard({ business }: BusinessCardProps) {
         </p>
         {business.description && (
           <p className="line-clamp-2 text-sm text-muted">{business.description}</p>
+        )}
+        {business.ratingAvg !== null && (
+          <p className="text-sm font-semibold">
+            {formatRating(business.ratingAvg)} out of 5, {formatReviewCount(business.ratingCount)}
+          </p>
         )}
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <span className="text-sm font-semibold text-primary">View details</span>

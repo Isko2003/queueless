@@ -56,7 +56,11 @@ describe('parseExploreSearch', () => {
     },
     {
       search: '?sort=rating',
-      expected: { sort: 'name', page: 1 },
+      expected: { sort: 'rating', page: 1 },
+    },
+    {
+      search: '?rating=4',
+      expected: { sort: 'name', page: 1, minRating: 4 },
     },
     {
       search: '?sort=weird',
@@ -117,6 +121,11 @@ describe('Explore URL round-trip', () => {
       sort: 'name',
       page: 1,
     },
+    {
+      query: 'barber',
+      sort: 'rating',
+      minRating: 4,
+    },
   ] satisfies ExploreSearch[])('preserves filters: %o', (filters) => {
     const search = buildExploreSearch(filters)
 
@@ -131,24 +140,27 @@ describe('Explore URL round-trip', () => {
 })
 
 describe('toSearchParams', () => {
-  it('maps category to categorySlug and uses pageSize 12', () => {
+  it('maps category and rating to search params and uses pageSize 12', () => {
     const result = toSearchParams({
       query: 'barber',
       location: 'Baku',
       category: 'barber-shops',
-      sort: 'newest',
+      sort: 'rating',
       page: 2,
+      minRating: 4,
     })
 
     expect(result).toEqual({
       query: 'barber',
       location: 'Baku',
       categorySlug: 'barber-shops',
-      sort: 'newest',
+      sort: 'rating',
       page: 2,
+      minRating: 4,
       pageSize: 12,
     })
   })
+
   it('uses the page size approved in DISCOVERY_DESIGN.md', () => {
     expect(EXPLORE_PAGE_SIZE).toBe(12)
   })

@@ -639,6 +639,10 @@ export type Database = {
         Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: string
       }
+      create_review: {
+        Args: { p_appointment_id: string; p_comment?: string; p_rating: number }
+        Returns: undefined
+      }
       expire_pending_appointments: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -661,6 +665,18 @@ export type Database = {
       get_business_analytics: {
         Args: { p_business_id: string; p_days?: number }
         Returns: Json
+      }
+      get_business_reviews: {
+        Args: { p_business_id: string; p_limit?: number }
+        Returns: {
+          average: number
+          comment: string
+          created_at: string
+          id: string
+          rating: number
+          reviewer: string
+          total: number
+        }[]
       }
       has_booked_business: { Args: { p_business_id: string }; Returns: boolean }
       has_booked_service: { Args: { p_service_id: string }; Returns: boolean }
