@@ -25,31 +25,47 @@ function BookingFlow({ business, service }: BookingFlowProps) {
 
   if (!business.hasWorkingHours) {
     return (
-      <p role="status" className="mt-8 text-foreground/70">
+      <p role="status" className="mt-8 text-muted">
         This business has not set its working hours yet, so online booking is not available.
       </p>
     )
   }
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-start">
+    <div className="mt-8 grid gap-8 pb-24 lg:grid-cols-[1fr_22rem] lg:items-start lg:pb-0">
       <div className="min-w-0 space-y-6">
         <DateTimeSections selection={selection} timezone={business.timezone} />
         <WaitingListForm key={date} businessId={business.id} serviceId={service.id} date={date} />
-      </div>{' '}
-      <aside className="rounded-xl border border-border bg-surface p-5">
-        <h2 className="text-lg font-semibold">Your booking</h2>
-        <p className="mt-3 font-medium">{service.name}</p>
-        <p className="text-sm text-foreground/70">
-          {formatDuration(service.durationMinutes)} · {formatPrice(service.price)}
+      </div>
+      <aside
+        id="booking-summary"
+        tabIndex={-1}
+        className="scroll-mt-24 rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24"
+      >
+        <h2 className="text-lg font-bold">Your booking</h2>
+        <p className="mt-3 font-semibold">{service.name}</p>
+        <p className="text-sm text-muted">
+          {formatDuration(service.durationMinutes)}, {formatPrice(service.price)}
         </p>
-        <p aria-live="polite" className="mt-3 text-sm">
+        <p
+          aria-live="polite"
+          className="mt-4 border-t border-border pt-4 font-display text-xl font-bold"
+        >
           {selected
-            ? `${formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}, ${formatSlotTime(selected.startsAt, business.timezone)}`
+            ? `${formatDate(date, { weekday: 'short', day: 'numeric', month: 'short' })}, ${formatSlotTime(selected.startsAt, business.timezone)}`
             : 'Select a time.'}
         </p>
         <ConfirmBooking serviceId={service.id} startsAt={selected?.startsAt ?? null} />
       </aside>
+      {selected && (
+        <a
+          href="#booking-summary"
+          className="fixed inset-x-3 bottom-3 z-20 flex items-center justify-between rounded-xl bg-ink px-5 py-4 text-sm font-semibold text-white shadow-lg lg:hidden"
+        >
+          <span>{formatSlotTime(selected.startsAt, business.timezone)}</span>
+          <span>Review and confirm</span>
+        </a>
+      )}
     </div>
   )
 }
@@ -86,8 +102,8 @@ export default function BookingPage() {
   return (
     <Container className="py-10">
       <title>Book an appointment - QueueLess</title>
-      <h1 className="text-3xl font-bold tracking-tight">Book an appointment</h1>
-      {business.data && <p className="mt-2 text-foreground/70">{business.data.name}</p>}
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Book an appointment</h1>
+      {business.data && <p className="mt-2 text-muted">{business.data.name}</p>}
       {content}
     </Container>
   )

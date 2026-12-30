@@ -23,7 +23,7 @@ export function WaitingListSection() {
             >
               <div>
                 <p className="font-medium">{label}</p>
-                <p className="text-foreground/70">
+                <p className="text-muted">
                   {entry.businesses?.name} · {formatTime(entry.preferred_start_time)} –{' '}
                   {formatTime(entry.preferred_end_time)}
                   {entry.status === 'notified' ? ' · A time has opened' : ''}

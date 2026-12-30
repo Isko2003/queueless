@@ -45,7 +45,7 @@ function RescheduleFlow({
       <aside className="rounded-xl border border-border bg-surface p-5">
         <h2 className="text-lg font-semibold">Change time</h2>
         <p className="mt-3 font-medium">{appointment.serviceName}</p>
-        <p className="mt-2 text-sm text-foreground/70">
+        <p className="mt-2 text-sm text-muted">
           Now: {formatWhen(appointment.startsAt, business.timezone)}
         </p>
         <p aria-live="polite" className="mt-1 text-sm">
@@ -53,7 +53,7 @@ function RescheduleFlow({
             ? `New: ${formatWhen(selected.startsAt, business.timezone)}`
             : 'Select a new time.'}
         </p>
-        <p className="mt-3 text-sm text-foreground/70">
+        <p className="mt-3 text-sm text-muted">
           Unless the business confirms automatically, the new time waits for its confirmation.
         </p>
         {showError && (
@@ -85,7 +85,7 @@ function RescheduleFlow({
 function Notice({ text }: { text: string }) {
   return (
     <div className="py-12 text-center">
-      <p className="text-foreground/70">{text}</p>
+      <p className="text-muted">{text}</p>
       <ButtonLink to={ROUTES.dashboard} className="mt-5">
         Back to your appointments
       </ButtonLink>
@@ -136,7 +136,7 @@ export default function ReschedulePage() {
   return (
     <Container className="py-10">
       <title>Change appointment time – QueueLess</title>
-      <h1 className="text-3xl font-bold tracking-tight">Change appointment time</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Change appointment time</h1>
       {content}
     </Container>
   )

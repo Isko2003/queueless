@@ -67,7 +67,7 @@ export function WhyQueueLessSection() {
                 </span>
                 <div>
                   <h3 className="font-semibold">{feature.title}</h3>
-                  <p className="mt-1 text-sm text-foreground/70">{feature.description}</p>
+                  <p className="mt-1 text-sm text-muted">{feature.description}</p>
                 </div>
               </Reveal>
             </li>

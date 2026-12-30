@@ -40,7 +40,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
       <h2 id={titleId} className="text-lg font-semibold">
         {title}
       </h2>
-      <p id={textId} className="mt-2 text-sm text-foreground/70">
+      <p id={textId} className="mt-2 text-sm text-muted">
         {description}
       </p>
       {props.children}

@@ -2,11 +2,11 @@ import { getOwnerActions, type OwnerAction } from '@/features/my-business/bookin
 import type { OwnerBooking } from '@/features/my-business/booking-api'
 import { useSetAppointmentStatus } from '@/features/my-business/booking-hooks'
 import { useId, useState } from 'react'
-import { formatDateTime } from '../dates'
-import { getBookingErrorMessage, getErrorCode } from '../booking-errors'
+import { formatDateTime } from '@/features/bookings/dates'
+import { getBookingErrorMessage, getErrorCode } from '@/features/bookings/booking-errors'
 import { Card } from '@/components/ui/Card'
 import { formatPrice } from '@/utils/format'
-import { STATUS_LABELS } from '../appointments'
+import { STATUS_LABELS } from '@/features/bookings/appointments'
 import { Button } from '@/components/ui/Button'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 
@@ -49,7 +49,7 @@ export function OwnerBookingCard({ booking, timezone, now, onDone }: Props) {
   return (
     <Card className="p-4">
       <h3 className="font-semibold">{booking.customerName}</h3>
-      <p className="text-sm text-foreground/70">{booking.contact}</p>
+      <p className="text-sm text-muted">{booking.contact}</p>
       <p className="mt-2 text-sm">
         {booking.serviceName} · {formatPrice(booking.totalPrice)}
       </p>

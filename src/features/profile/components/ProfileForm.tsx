@@ -46,7 +46,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           We could not save your profile. Please try again.
         </p>
       )}
-      <p role="status" className="text-sm text-foreground/70">
+      <p role="status" className="text-sm text-muted">
         {update.isSuccess && !isDirty ? 'Profile saved.' : ''}
       </p>
       <Button type="submit" className="self-start" disabled={!isDirty || update.isPending}>

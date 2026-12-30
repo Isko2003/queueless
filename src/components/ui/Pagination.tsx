@@ -38,17 +38,13 @@ export function Pagination({ currentPage, totalPages, getPageHref, onNavigate }:
           )}
         </li>
 
-        <li className="px-3 text-sm text-foreground/70 sm:hidden">
+        <li className="px-3 text-sm text-muted sm:hidden">
           Page {currentPage} of {totalPages}
         </li>
 
         {getPageItems(currentPage, totalPages).map((item, index) =>
           item === 'ellipsis' ? (
-            <li
-              key={`gap-${index}`}
-              aria-hidden="true"
-              className="hidden px-1 text-foreground/50 sm:block"
-            >
+            <li key={`gap-${index}`} aria-hidden="true" className="hidden px-1 text-muted sm:block">
               …
             </li>
           ) : (

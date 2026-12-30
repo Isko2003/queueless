@@ -33,9 +33,7 @@ function ServicesManager({ businessId }: { businessId: string }) {
   } else if (isPending) {
     content = <PageLoader />
   } else if (data.length === 0) {
-    content = (
-      <p className="py-8 text-foreground/70">Add your first service so customers can book you.</p>
-    )
+    content = <p className="py-8 text-muted">Add your first service so customers can book you.</p>
   } else {
     content = (
       <ul className="mt-4 space-y-3">
@@ -76,7 +74,7 @@ function ServicesManager({ businessId }: { businessId: string }) {
           </Button>
         )}
       </div>
-      <p role="status" className="mt-2 text-sm text-foreground/70">
+      <p role="status" className="mt-2 text-sm text-muted">
         {message}
       </p>
       {editing === 'new' && (

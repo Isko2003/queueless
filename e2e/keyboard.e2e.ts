@@ -20,7 +20,7 @@ test('search keeps keyboard focus after submitting', async ({ page }) => {
   await searchInput.fill('cedar')
   await searchInput.press('Enter')
 
-  await expect(resultsStatus).toContainText(/businesses? found\./, {
+  await expect(resultsStatus).toContainText(/business(?:es)? found\./, {
     timeout: 15000,
   })
 

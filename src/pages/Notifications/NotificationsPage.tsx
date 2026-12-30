@@ -8,6 +8,7 @@ import { getNotificationPath } from '@/features/notifications/notification-utils
 import { cn } from '@/lib/cn'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { EmptyState } from '@/components/common/EmptyState'
 
 const time = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -25,7 +26,7 @@ export default function NotificationsPage() {
   } else if (isPending) {
     content = isPaused ? <p className="mt-6">You appear to be offline.</p> : <PageLoader />
   } else if (data.items.length === 0) {
-    content = <p className="py-12 text-center text-foreground/70">You have no notifications yet.</p>
+    content = <EmptyState message="You have no notifications yet." />
   } else {
     content = (
       <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface">
@@ -48,7 +49,7 @@ export default function NotificationsPage() {
                 )}
               </h2>
               <p className="mt-1 text-sm wrap-break-word">{item.message}</p>
-              <time dateTime={item.createdAt} className="text-xs text-foreground/70">
+              <time dateTime={item.createdAt} className="text-xs text-muted">
                 {time.format(new Date(item.createdAt))}
               </time>
             </li>
@@ -61,7 +62,7 @@ export default function NotificationsPage() {
     <Container className="max-w-2xl py-10">
       <title>Notifications – QueueLess</title>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold tracking-tight">Notifications</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Notifications</h1>
         <Button
           variant="outline"
           size="sm"

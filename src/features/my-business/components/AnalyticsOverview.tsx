@@ -1,10 +1,11 @@
 import { ErrorState } from '@/components/common/ErrorState'
-import { useAnalytics } from '../analytics-hooks'
 import { PageLoader } from '@/components/common/Spinner'
-import { formatMoney, formatPercent } from '@/utils/format'
-import { Link } from 'react-router'
+import { StatTile } from '@/components/ui/StatTile'
 import { ROUTES } from '@/constants/routes'
 import { hasActivity } from '../analytics'
+import { useAnalytics } from '../analytics-hooks'
+import { formatMoney, formatPercent } from '@/utils/format'
+import { Link } from 'react-router'
 import { lazy, Suspense } from 'react'
 
 const AnalyticsCharts = lazy(() =>
@@ -21,8 +22,9 @@ export function AnalyticsOverview({
   isActive: boolean
 }) {
   const { data, isPending, isError, refetch } = useAnalytics(businessId)
-  if (isError)
+  if (isError) {
     return <ErrorState message="We could not load your overview." onRetry={() => void refetch()} />
+  }
   if (isPending) return <PageLoader />
 
   const stats = [
@@ -48,13 +50,7 @@ export function AnalyticsOverview({
       )}
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map(([label, value]) => (
-          <div
-            key={label}
-            className="flex flex-col-reverse justify-end rounded-xl border border-border bg-surface p-4"
-          >
-            <dt className="text-sm text-foreground/70">{label}</dt>
-            <dd className="text-2xl font-bold">{value}</dd>
-          </div>
+          <StatTile key={label} label={label} value={value} />
         ))}
       </dl>
       {hasActivity(data.daily) ? (
@@ -62,7 +58,7 @@ export function AnalyticsOverview({
           <AnalyticsCharts daily={data.daily} services={data.services} />
         </Suspense>
       ) : (
-        <p className="py-6 text-foreground/70">No bookings in the last 30 days yet.</p>
+        <p className="py-6 text-muted">No bookings in the last 30 days yet.</p>
       )}
     </section>
   )

@@ -31,7 +31,7 @@ export default function BusinessDashboardPage() {
       <title>Business dashboard – QueueLess</title>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">
           {business.data ? 'Your business' : 'Create your business'}
         </h1>
         <div className="flex flex-wrap gap-2">

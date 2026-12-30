@@ -62,9 +62,7 @@ export function BusinessForm({ ownerId, business, categories }: BusinessFormProp
             error={errors.slug?.message}
             {...register('slug')}
           />
-          <p className="mt-1 text-sm text-foreground/70">
-            Your page: /business/{slug || slugify(name)}
-          </p>
+          <p className="mt-1 text-sm text-muted">Your page: /business/{slug || slugify(name)}</p>
         </div>
       )}
       <div className="sm:col-span-2">
@@ -131,7 +129,7 @@ export function BusinessForm({ ownerId, business, categories }: BusinessFormProp
           {getSaveErrorMessage(save.error)}
         </p>
       )}
-      <p role="status" className="text-sm text-foreground/70 sm:col-span-2">
+      <p role="status" className="text-sm text-muted sm:col-span-2">
         {save.isSuccess && !isDirty ? 'Business saved.' : ''}
       </p>
       <Button

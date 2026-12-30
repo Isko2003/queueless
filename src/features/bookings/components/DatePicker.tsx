@@ -30,7 +30,7 @@ export function DatePicker({ days, value, min, max, openWeekDays, onChange }: Da
             return (
               <label
                 key={day}
-                className="relative flex min-w-16 shrink-0 cursor-pointer flex-col items-center rounded-xl border border-border bg-surface px-3 py-2 text-sm has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-primary has-disabled:cursor-not-allowed has-disabled:opacity-40"
+                className="relative flex min-w-16 shrink-0 cursor-pointer flex-col items-center rounded-md border-[1.5px] border-border-strong bg-surface px-3 py-2 text-sm has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-primary has-disabled:cursor-not-allowed has-disabled:bg-[repeating-linear-gradient(135deg,var(--color-border)_0_2px,transparent_2px_8px)] has-disabled:text-muted"
               >
                 <input
                   type="radio"

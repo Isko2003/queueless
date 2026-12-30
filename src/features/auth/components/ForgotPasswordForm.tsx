@@ -33,7 +33,7 @@ export function ForgotPasswordForm() {
     return (
       <div role="status">
         <h2 className="text-lg font-semibold">Check your email</h2>
-        <p className="mt-2 text-sm text-foreground/70">
+        <p className="mt-2 text-sm text-muted">
           If an account exists for this address, we have sent a link to reset your password.
         </p>
       </div>

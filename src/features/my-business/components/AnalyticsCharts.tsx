@@ -66,17 +66,19 @@ export function AnalyticsCharts({ daily, services }: Pick<Analytics, 'daily' | '
       >
         <BarChart data={days} accessibilityLayer={false}>
           <CartesianGrid vertical={false} stroke="var(--color-border)" />
-          <XAxis dataKey="label" fontSize={12} />
-          <YAxis allowDecimals={false} width={32} fontSize={12} />
+          <XAxis dataKey="label" fontSize={12} axisLine={false} tickLine={false} />
+          <YAxis allowDecimals={false} width={32} fontSize={12} axisLine={false} tickLine={false} />
           <Tooltip />
           <Bar
             dataKey="bookings"
             name="Bookings"
             fill="var(--color-primary)"
+            radius={[4, 4, 0, 0]}
             isAnimationActive={false}
           />
         </BarChart>
       </ChartFigure>
+
       <ChartFigure
         title="Revenue from completed bookings (AZN)"
         headers={['Day', 'Revenue']}
@@ -84,8 +86,8 @@ export function AnalyticsCharts({ daily, services }: Pick<Analytics, 'daily' | '
       >
         <LineChart data={days} accessibilityLayer={false}>
           <CartesianGrid vertical={false} stroke="var(--color-border)" />
-          <XAxis dataKey="label" fontSize={12} />
-          <YAxis width={40} fontSize={12} />
+          <XAxis dataKey="label" fontSize={12} axisLine={false} tickLine={false} />
+          <YAxis width={40} fontSize={12} axisLine={false} tickLine={false} />
           <Tooltip />
           <Line
             dataKey="revenue"
@@ -96,6 +98,7 @@ export function AnalyticsCharts({ daily, services }: Pick<Analytics, 'daily' | '
           />
         </LineChart>
       </ChartFigure>
+
       {services.length > 0 && (
         <ChartFigure
           title="Most popular services"
@@ -103,13 +106,27 @@ export function AnalyticsCharts({ daily, services }: Pick<Analytics, 'daily' | '
           rows={services.map((s) => [s.name, s.bookings])}
         >
           <BarChart data={services} layout="vertical" accessibilityLayer={false}>
-            <XAxis type="number" allowDecimals={false} fontSize={12} />
-            <YAxis type="category" dataKey="name" width={110} fontSize={12} />
+            <XAxis
+              type="number"
+              allowDecimals={false}
+              fontSize={12}
+              axisLine={false}
+              tickLine={false}
+            />
+            <YAxis
+              type="category"
+              dataKey="name"
+              width={110}
+              fontSize={12}
+              axisLine={false}
+              tickLine={false}
+            />
             <Tooltip />
             <Bar
               dataKey="bookings"
               name="Bookings"
               fill="var(--color-primary)"
+              radius={[0, 4, 4, 0]}
               isAnimationActive={false}
             />
           </BarChart>

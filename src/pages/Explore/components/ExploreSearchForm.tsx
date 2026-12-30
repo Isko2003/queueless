@@ -3,7 +3,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
 import { ROUTES } from '@/constants/routes'
-import { CATEGORIES } from '@/features/businesses/categories'
+import { CATEGORIES, type CategorySlug } from '@/features/businesses/categories'
 import { parseExploreSearch } from '@/features/businesses/explore-params'
 import {
   buildExploreSearch,
@@ -11,8 +11,9 @@ import {
   type ExploreFilters,
 } from '@/features/businesses/explore-search'
 import type { BusinessSort } from '@/features/businesses/types'
+import { cn } from '@/lib/cn'
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 
 const SORT_OPTIONS: { value: BusinessSort; label: string }[] = [
   { value: 'name', label: 'Name (A–Z)' },
@@ -37,6 +38,8 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
 
   const committedText = `${filters.query ?? ''}\n${filters.location ?? ''}`
   const [syncedText, setSyncedText] = useState(committedText)
+
+  const CHIPS: { slug?: CategorySlug; name: string }[] = [{ name: 'All' }, ...CATEGORIES]
 
   if (syncedText !== committedText) {
     setSyncedText(committedText)
@@ -64,12 +67,12 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
   }
 
   return (
-    <div className="mt-6">
+    <div className="mt-6 space-y-3">
       <form
         role="search"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end"
-        onSubmit={(e) => {
-          e.preventDefault()
+        className="grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end"
+        onSubmit={(event) => {
+          event.preventDefault()
           apply(current)
         }}
       >
@@ -80,7 +83,7 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
           maxLength={100}
           placeholder="Search services or businesses..."
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(event) => setQuery(event.target.value)}
         />
         <Input
           label="Location"
@@ -88,26 +91,13 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
           maxLength={100}
           placeholder="City or address..."
           value={location}
-          onChange={(e) => setLocation(e.target.value)}
+          onChange={(event) => setLocation(event.target.value)}
         />
-        <Select
-          label="Category"
-          name="category"
-          value={current.category}
-          onChange={(e) => apply({ ...current, category: e.target.value }, { replace: true })}
-        >
-          <option value="">All categories</option>
-          {CATEGORIES.map((category) => (
-            <option key={category.slug} value={category.slug}>
-              {category.name}
-            </option>
-          ))}
-        </Select>
         <Select
           label="Sort by"
           name="sort"
           value={current.sort}
-          onChange={(e) => apply({ ...current, sort: e.target.value }, { replace: true })}
+          onChange={(event) => apply({ ...current, sort: event.target.value }, { replace: true })}
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -117,10 +107,39 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
         </Select>
         <Button type="submit">Search</Button>
       </form>
-      <div className="mt-3 min-h-9">
+
+      <nav
+        aria-label="Categories"
+        className="flex scrollbar-none gap-2 overflow-x-auto p-1 lg:flex-wrap"
+      >
+        {CHIPS.map((chip) => {
+          const active = filters.category === chip.slug
+          return (
+            <Link
+              key={chip.name}
+              to={{
+                pathname: ROUTES.explore,
+                search: buildExploreSearch({ ...filters, category: chip.slug, page: 1 }),
+              }}
+              replace
+              aria-current={active ? 'page' : undefined}
+              className={cn(
+                'rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap',
+                active
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-border bg-surface hover:border-primary',
+              )}
+            >
+              {chip.name}
+            </Link>
+          )
+        })}
+      </nav>
+
+      <div className="min-h-9">
         {hasActiveFilters(filters) && (
           <ButtonLink to={ROUTES.explore} variant="ghost" size="sm">
-            Clear Filters
+            Clear filters
           </ButtonLink>
         )}
       </div>

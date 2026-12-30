@@ -26,7 +26,7 @@ export default function ProfilePage() {
       >
         Back to dashboard
       </ButtonLink>
-      <h1 className="text-3xl font-bold tracking-tight">Profile settings</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Profile settings</h1>
       <Card className="mt-6 space-y-6 p-5">
         <AvatarField profile={profile} />
         <ProfileForm profile={profile} />

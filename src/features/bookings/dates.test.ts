@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { getTicketParts } from './dates'
 
 import {
   addDays,
@@ -68,5 +69,25 @@ describe('parseDateParam', () => {
 describe('formatDateTime', () => {
   it('formats an instant in the business time zone', () => {
     expect(formatDateTime('2026-12-28T05:00:00Z', 'Asia/Baku')).toMatch(/Mon.*28 Dec 2026, 09:00/)
+  })
+})
+
+describe('getTicketParts', () => {
+  it('formats the ticket date and time in the given time zone', () => {
+    expect(getTicketParts('2026-12-28T05:00:00Z', 'Asia/Baku')).toEqual({
+      weekday: 'Mon',
+      day: '28',
+      month: 'Dec',
+      time: '09:00',
+    })
+  })
+
+  it('moves to the next local day when the time zone requires it', () => {
+    expect(getTicketParts('2026-12-28T21:00:00Z', 'Asia/Baku')).toEqual({
+      weekday: 'Tue',
+      day: '29',
+      month: 'Dec',
+      time: '01:00',
+    })
   })
 })

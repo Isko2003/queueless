@@ -11,7 +11,7 @@ export default function ExplorePage() {
   return (
     <Container className="py-12">
       <title>Explore businesses – QueueLess</title>
-      <h1 className="text-3xl font-bold">Explore businesses</h1>
+      <h1 className="text-4xl font-extrabold sm:text-5xl">Explore businesses</h1>
       <ExploreSearchForm filters={filters} />
       <ExploreResults filters={filters} />
     </Container>

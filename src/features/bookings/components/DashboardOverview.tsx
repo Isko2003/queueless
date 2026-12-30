@@ -1,9 +1,11 @@
 import { useId } from 'react'
 import type { Appointment } from '../api'
 import { getAppointmentStats, getNextAppointment } from '../overview'
-import { formatDateTime } from '../dates'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { StatTile } from '@/components/ui/StatTile'
 import { ROUTES } from '@/constants/routes'
+import { Ticket } from '@/components/ui/Ticket'
+import { DateStub } from './DateStub'
 
 const STATS = [
   ['upcoming', 'Upcoming'],
@@ -27,35 +29,30 @@ export function DashboardOverview({ appointments, now }: DashboardOverviewProps)
       <h2 id={headingId} className="sr-only">
         Overview
       </h2>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {STATS.map(([key, label]) => (
-          <div
-            key={key}
-            className="flex flex-col-reverse justify-end rounded-xl border border-border bg-surface p-4"
-          >
-            <dt className="text-sm text-foreground/70">{label}</dt>
-            <dd className="text-2xl font-bold">{stats ? stats[key] : '–'}</dd>
-          </div>
-        ))}
-      </dl>
       {next && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4">
-          <div>
-            <h3 className="font-semibold">Next appointment</h3>
-            <p className="text-sm">
-              {next.serviceName ?? 'Service'}
-              {next.business ? ` at ${next.business.name}` : ''}
-            </p>
-            <p className="text-sm text-foreground/70">
-              {formatDateTime(next.startsAt, next.business?.timezone ?? 'UTC')} (
-              {next.business?.timezone ?? 'UTC'})
-            </p>
-          </div>
-          <ButtonLink to={ROUTES.confirmation(next.id)} variant="outline" size="sm">
-            View details
-          </ButtonLink>
+        <div className="mb-3">
+          <Ticket
+            stub={<DateStub instant={next.startsAt} timeZone={next.business?.timezone ?? 'UTC'} />}
+          >
+            <h3 className="text-sm text-muted">Next appointment</h3>
+            <p className="font-display text-xl font-bold">{next.serviceName ?? 'Service'}</p>
+            {next.business && <p className="text-muted">{next.business.name}</p>}
+            <ButtonLink
+              to={ROUTES.confirmation(next.id)}
+              variant="outline"
+              size="sm"
+              className="mt-3"
+            >
+              View details
+            </ButtonLink>
+          </Ticket>
         </div>
       )}
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {STATS.map(([key, label]) => (
+          <StatTile key={key} label={label} value={stats ? stats[key] : '–'} />
+        ))}
+      </dl>
     </section>
   )
 }

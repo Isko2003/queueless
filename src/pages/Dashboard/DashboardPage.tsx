@@ -2,6 +2,8 @@ import { ErrorState } from '@/components/common/ErrorState'
 import { PageLoader } from '@/components/common/Spinner'
 import { Container } from '@/components/layout/Container'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { EmptyState } from '@/components/common/EmptyState'
+import { LinkTabs } from '@/components/ui/LinkTabs'
 import { ROUTES } from '@/constants/routes'
 import {
   APPOINTMENT_TABS,
@@ -13,11 +15,15 @@ import { DashboardOverview } from '@/features/bookings/components/DashboardOverv
 import { RecentActivity } from '@/features/bookings/components/RecentActivity'
 import { useMyAppointments } from '@/features/bookings/use-my-appointments'
 import { WaitingListSection } from '@/features/waiting-list/components/WaitingListSection'
-import { cn } from '@/lib/cn'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 
-const LABELS = { upcoming: 'Upcoming', history: 'History', cancelled: 'Cancelled' }
+const LABELS = {
+  upcoming: 'Upcoming',
+  history: 'History',
+  cancelled: 'Cancelled',
+}
+
 const EMPTY = {
   upcoming: 'You have no upcoming appointments.',
   history: 'No past appointments yet.',
@@ -28,6 +34,7 @@ export default function DashboardPage() {
   const [searchParams] = useSearchParams()
   const tab = parseTabParam(searchParams.get('tab'))
   const { data, isPending, isError, isPaused, refetch, dataUpdatedAt } = useMyAppointments()
+
   const now = new Date(dataUpdatedAt)
   const [cancelledCount, setCancelledCount] = useState(0)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -39,6 +46,7 @@ export default function DashboardPage() {
   const groups = data && groupAppointments(data, now)
 
   let content: ReactNode
+
   if (isError) {
     content = (
       <ErrorState message="We could not load your appointments." onRetry={() => void refetch()} />
@@ -47,14 +55,9 @@ export default function DashboardPage() {
     content = isPaused ? <p className="mt-6">You appear to be offline.</p> : <PageLoader />
   } else if (groups[tab].length === 0) {
     content = (
-      <div className="py-12 text-center">
-        <p className="text-foreground/70">{EMPTY[tab]}</p>
-        {tab === 'upcoming' && (
-          <ButtonLink to={ROUTES.explore} className="mt-5">
-            Browse businesses
-          </ButtonLink>
-        )}
-      </div>
+      <EmptyState message={EMPTY[tab]}>
+        {tab === 'upcoming' && <ButtonLink to={ROUTES.explore}>Browse businesses</ButtonLink>}
+      </EmptyState>
     )
   } else {
     content = (
@@ -72,6 +75,15 @@ export default function DashboardPage() {
     )
   }
 
+  const tabs = APPOINTMENT_TABS.map((item) => ({
+    label: `${LABELS[item]}${groups ? ` (${groups[item].length})` : ''}`,
+    to: {
+      pathname: ROUTES.dashboard,
+      search: item === 'upcoming' ? '' : `?tab=${item}`,
+    },
+    active: item === tab,
+  }))
+
   return (
     <Container className="py-10">
       <title>Your appointments – QueueLess</title>
@@ -79,7 +91,7 @@ export default function DashboardPage() {
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-3xl font-bold tracking-tight focus:outline-hidden"
+          className="text-3xl font-extrabold focus:outline-hidden sm:text-4xl"
         >
           Your appointments
         </h1>
@@ -97,24 +109,10 @@ export default function DashboardPage() {
 
       <h2 className="mt-10 text-xl font-semibold">Appointments</h2>
 
-      <nav aria-label="Appointment lists" className="mt-3 flex gap-1 border-b border-border">
-        {APPOINTMENT_TABS.map((item) => (
-          <Link
-            key={item}
-            to={{ pathname: ROUTES.dashboard, search: item === 'upcoming' ? '' : `?tab=${item}` }}
-            aria-current={item === tab ? 'page' : undefined}
-            className={cn(
-              'border-b-2 px-3 py-2 text-sm font-medium',
-              item === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-foreground/70',
-            )}
-          >
-            {LABELS[item]}
-            {groups ? ` (${groups[item].length})` : ''}
-          </Link>
-        ))}
-      </nav>
+      <div className="mt-3">
+        <LinkTabs label="Appointment lists" tabs={tabs} />
+      </div>
+
       {content}
 
       <WaitingListSection />

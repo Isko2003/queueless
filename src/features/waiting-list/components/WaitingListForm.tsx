@@ -32,7 +32,7 @@ export function WaitingListForm(props: { businessId: string; serviceId: string; 
             if (userId && !problem) join.mutate({ ...props, customerId: userId, start, end })
           }}
         >
-          <p className="text-sm text-foreground/70">
+          <p className="text-sm text-muted">
             {' '}
             For {day}. A notification does not reserve the time.
           </p>

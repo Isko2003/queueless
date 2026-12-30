@@ -63,7 +63,7 @@ export function WorkingHoursForm({
                   />
                 </div>
               ) : (
-                <span className="text-sm text-foreground/70">Closed</span>
+                <span className="text-sm text-muted">Closed</span>
               )}
               {error && (
                 <p role="alert" className="w-full text-sm text-error-strong">
@@ -79,7 +79,7 @@ export function WorkingHoursForm({
           We could not save the hours.
         </p>
       )}
-      <p role="status" className="text-sm text-foreground/70">
+      <p role="status" className="text-sm text-muted">
         {save.isSuccess ? 'Working hours saved.' : ''}
       </p>
       <Button type="submit" className="mt-2" disabled={hasError || save.isPending}>

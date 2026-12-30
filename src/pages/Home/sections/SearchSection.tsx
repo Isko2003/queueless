@@ -20,7 +20,7 @@ export function SearchSection() {
       heading="Find the Right Service for You"
       description="Search for local businesses, browse their services, and find an appointment time that fits your schedule."
     >
-      <Card className="mx-auto max-w-4xl">
+      <Card className="max-w-4xl">
         <form
           role="search"
           className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end"

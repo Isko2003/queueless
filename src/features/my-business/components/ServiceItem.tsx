@@ -30,7 +30,7 @@ export function ServiceItem({ businessId, service, onEdit, onDeleted }: ServiceI
           <p className="text-sm">
             {formatPrice(values.price)} · {formatDuration(values.durationMinutes)}
           </p>
-          {values.description && <p className="text-sm text-foreground/70">{values.description}</p>}
+          {values.description && <p className="text-sm text-muted">{values.description}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={onEdit}>

@@ -31,7 +31,7 @@ function ImageField({ ownerId, businessId, kind, path }: FieldProps) {
           className="h-24 w-full rounded-lg border border-border object-contain"
         />
       ) : (
-        <p className="flex h-24 items-center justify-center rounded-lg border border-border text-sm text-foreground/70">
+        <p className="flex h-24 items-center justify-center rounded-lg border border-border text-sm text-muted">
           No {kind} yet
         </p>
       )}
