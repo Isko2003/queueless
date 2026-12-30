@@ -19,7 +19,7 @@ export function SlotPicker({ slots, timezone, selectedStart, onSelect }: SlotPic
         {slots.map((slot) => (
           <label
             key={slot.startsAt}
-            className="relative cursor-pointer rounded-lg border border-border bg-surface py-2 text-center text-sm font-medium has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
+            className="relative cursor-pointer rounded-md border-[1.5px] border-primary bg-surface py-3 text-center text-sm font-semibold text-primary hover:bg-mint has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
           >
             <input
               type="radio"

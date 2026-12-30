@@ -1,15 +1,20 @@
+import { EmptyState } from '@/components/common/EmptyState'
 import { ErrorState } from '@/components/common/ErrorState'
 import { PageLoader } from '@/components/common/Spinner'
+import { LinkTabs } from '@/components/ui/LinkTabs'
 import { ROUTES } from '@/constants/routes'
 import { OwnerBookingCard } from '@/features/bookings/components/OwnerBookingCard'
 import { OWNER_TABS, parseOwnerTab, selectBookings } from '@/features/my-business/booking-actions'
 import { useBusinessBookings } from '@/features/my-business/booking-hooks'
-import { cn } from '@/lib/cn'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { useDashboardContext } from './use-dashboard-context'
 
-const LABELS = { requests: 'Requests', confirmed: 'Confirmed', history: 'History' }
+const LABELS = {
+  requests: 'Requests',
+  confirmed: 'Confirmed',
+  history: 'History',
+}
 
 function Bookings({ businessId, timezone }: { businessId: string; timezone: string }) {
   const [searchParams] = useSearchParams()
@@ -32,7 +37,7 @@ function Bookings({ businessId, timezone }: { businessId: string; timezone: stri
 
     content =
       list.length === 0 ? (
-        <p className="py-8 text-foreground/70">Nothing here.</p>
+        <EmptyState message="Nothing here." />
       ) : (
         <ul className="mt-4 space-y-3">
           {list.map((booking) => (
@@ -49,6 +54,15 @@ function Bookings({ businessId, timezone }: { businessId: string; timezone: stri
       )
   }
 
+  const tabs = OWNER_TABS.map((item) => ({
+    label: LABELS[item],
+    to: {
+      pathname: ROUTES.businessBookings,
+      search: `?tab=${item}`,
+    },
+    active: item === tab,
+  }))
+
   return (
     <section className="mt-6">
       <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold focus:outline-hidden">
@@ -57,20 +71,11 @@ function Bookings({ businessId, timezone }: { businessId: string; timezone: stri
       <p role="status" className="mt-1 text-sm text-foreground/70">
         {done.message}
       </p>
-      <nav aria-label="Booking lists" className="mt-3 flex gap-4 text-sm font-medium">
-        {OWNER_TABS.map((item) => (
-          <Link
-            key={item}
-            to={{ pathname: ROUTES.businessBookings, search: `?tab=${item}` }}
-            aria-current={item === tab ? 'page' : undefined}
-            className={cn(
-              item === tab ? 'text-primary underline underline-offset-4' : 'text-foreground/70',
-            )}
-          >
-            {LABELS[item]}
-          </Link>
-        ))}
-      </nav>
+
+      <div className="mt-3">
+        <LinkTabs label="Booking lists" tabs={tabs} />
+      </div>
+
       {content}
     </section>
   )
@@ -78,5 +83,6 @@ function Bookings({ businessId, timezone }: { businessId: string; timezone: stri
 
 export default function BusinessBookingsPage() {
   const { business } = useDashboardContext()
+
   return business ? <Bookings businessId={business.id} timezone={business.values.timezone} /> : null
 }

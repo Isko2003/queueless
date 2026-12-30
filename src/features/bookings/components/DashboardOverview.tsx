@@ -3,6 +3,7 @@ import type { Appointment } from '../api'
 import { getAppointmentStats, getNextAppointment } from '../overview'
 import { formatDateTime } from '../dates'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { StatTile } from '@/components/ui/StatTile'
 import { ROUTES } from '@/constants/routes'
 
 const STATS = [
@@ -29,13 +30,7 @@ export function DashboardOverview({ appointments, now }: DashboardOverviewProps)
       </h2>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {STATS.map(([key, label]) => (
-          <div
-            key={key}
-            className="flex flex-col-reverse justify-end rounded-xl border border-border bg-surface p-4"
-          >
-            <dt className="text-sm text-foreground/70">{label}</dt>
-            <dd className="text-2xl font-bold">{stats ? stats[key] : '–'}</dd>
-          </div>
+          <StatTile key={key} label={label} value={stats ? stats[key] : '–'} />
         ))}
       </dl>
       {next && (
