@@ -108,7 +108,10 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
         <Button type="submit">Search</Button>
       </form>
 
-      <nav aria-label="Categories" className="flex gap-2 overflow-x-auto p-1">
+      <nav
+        aria-label="Categories"
+        className="flex scrollbar-none gap-2 overflow-x-auto p-1 lg:flex-wrap"
+      >
         {CHIPS.map((chip) => {
           const active = filters.category === chip.slug
           return (

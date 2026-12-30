@@ -11,10 +11,12 @@ import { useBusiness } from '@/features/businesses/use-business'
 import { ErrorState } from '@/components/common/ErrorState'
 import { BusinessDetailsSkeleton } from './components/BusinessDetailsSkeleton'
 import { Container } from '@/components/layout/Container'
+import { isoWeekday, todayInTimeZone } from '@/features/bookings/dates'
 
 function BusinessDetailsContent({ business }: { business: BusinessDetails }) {
   const servicesHeadingId = useId()
   const hoursHeadingId = useId()
+  const weekday = isoWeekday(todayInTimeZone(business.timezone))
 
   return (
     <>
@@ -48,6 +50,7 @@ function BusinessDetailsContent({ business }: { business: BusinessDetails }) {
               week={business.week}
               hasWorkingHours={business.hasWorkingHours}
               timezone={business.timezone}
+              weekday={weekday}
             />
           </div>
         </section>
