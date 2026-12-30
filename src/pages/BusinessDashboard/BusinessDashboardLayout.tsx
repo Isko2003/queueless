@@ -32,7 +32,7 @@ export default function BusinessDashboardLayout() {
     <Container className="max-w-3xl py-10">
       <title>Business dashboard – QueueLess</title>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">
           {business ? 'Your business' : 'Create your business'}
         </h1>
         <div className="flex flex-wrap gap-2">

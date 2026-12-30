@@ -91,7 +91,7 @@ export default function DashboardPage() {
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-3xl font-bold tracking-tight focus:outline-hidden"
+          className="text-3xl font-extrabold focus:outline-hidden sm:text-4xl"
         >
           Your appointments
         </h1>

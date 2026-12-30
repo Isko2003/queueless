@@ -2,9 +2,10 @@ import { ErrorState } from '@/components/common/ErrorState'
 import { PageLoader } from '@/components/common/Spinner'
 import { Container } from '@/components/layout/Container'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { Ticket } from '@/components/ui/Ticket'
 import { ROUTES } from '@/constants/routes'
 import { STATUS_LABELS } from '@/features/bookings/appointments'
-import { formatDate, formatSlotTime, todayInTimeZone } from '@/features/bookings/dates'
+import { DateStub } from '@/features/bookings/components/DateStub'
 import { useAppointment } from '@/features/bookings/use-appointment'
 import { formatDuration, formatPrice } from '@/utils/format'
 import { useParams } from 'react-router'
@@ -41,12 +42,7 @@ export default function ConfirmationPage() {
       : data.status === 'pending'
         ? 'Request sent'
         : 'Your appointment'
-  const date = todayInTimeZone(business.timezone, new Date(data.startsAt))
-  const rows = [
-    ['Business', business.name],
-    ['Service', data.serviceName ?? 'Service no longer listed'],
-    ['Date', formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
-    ['Time', `${formatSlotTime(data.startsAt, business.timezone)} (${business.timezone})`],
+  const details = [
     ['Duration', formatDuration(data.durationMinutes)],
     ['Price', formatPrice(data.totalPrice)],
     ['Status', STATUS_LABELS[data.status]],
@@ -55,20 +51,29 @@ export default function ConfirmationPage() {
   return (
     <Container className="max-w-xl py-12">
       <title>{`${heading} - QueueLess`}</title>
-      <h1 ref={focusOnMount} tabIndex={-1} className="text-3xl font-bold tracking-tight">
+      <h1 ref={focusOnMount} tabIndex={-1} className="text-3xl font-extrabold sm:text-4xl">
         {heading}
       </h1>
       {data.status === 'pending' && (
         <p className="mt-2 text-muted">The business has not confirmed it yet.</p>
       )}
-      <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface px-5">
-        {rows.map(([term, value]) => (
-          <div key={term} className="flex justify-between gap-4 py-3 text-sm">
-            <dt className="text-muted">{term}</dt>
-            <dd className="text-right font-medium">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="mt-6">
+        <Ticket stub={<DateStub instant={data.startsAt} timeZone={business.timezone} />}>
+          <p className="font-display text-xl font-bold">
+            {data.serviceName ?? 'Service no longer listed'}
+          </p>
+          <p className="text-muted">{business.name}</p>
+          <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            {details.map(([term, value]) => (
+              <div key={term}>
+                <dt className="text-muted">{term}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-xs text-muted">Times are local ({business.timezone}).</p>
+        </Ticket>
+      </div>
       <div className="mt-6 flex flex-wrap gap-3">
         <ButtonLink to={ROUTES.dashboard}>Your appointments</ButtonLink>
         <ButtonLink to={ROUTES.business(business.slug)} variant="outline">

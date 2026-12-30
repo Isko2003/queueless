@@ -59,6 +59,25 @@ export function parseDateParam(value: string | null, min: string, max: string): 
   return value
 }
 
+export function getTicketParts(
+  instant: string,
+  timeZone: string,
+): {
+  weekday: string
+  day: string
+  month: string
+  time: string
+} {
+  const date = todayInTimeZone(timeZone, new Date(instant))
+
+  return {
+    weekday: formatDate(date, { weekday: 'short' }),
+    day: formatDate(date, { day: '2-digit' }),
+    month: formatDate(date, { month: 'short' }),
+    time: formatSlotTime(instant, timeZone),
+  }
+}
+
 export function formatDateTime(instant: string, timeZone: string): string {
   const date = todayInTimeZone(timeZone, new Date(instant))
   const day = formatDate(date, {

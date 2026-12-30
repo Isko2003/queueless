@@ -102,7 +102,7 @@ export default function BookingPage() {
   return (
     <Container className="py-10">
       <title>Book an appointment - QueueLess</title>
-      <h1 className="text-3xl font-bold tracking-tight">Book an appointment</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Book an appointment</h1>
       {business.data && <p className="mt-2 text-muted">{business.data.name}</p>}
       {content}
     </Container>

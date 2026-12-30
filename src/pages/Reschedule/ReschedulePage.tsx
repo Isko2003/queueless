@@ -136,7 +136,7 @@ export default function ReschedulePage() {
   return (
     <Container className="py-10">
       <title>Change appointment time – QueueLess</title>
-      <h1 className="text-3xl font-bold tracking-tight">Change appointment time</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Change appointment time</h1>
       {content}
     </Container>
   )

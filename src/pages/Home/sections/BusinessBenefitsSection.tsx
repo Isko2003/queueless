@@ -33,7 +33,7 @@ export function BusinessBenefitsSection() {
     >
       <Container className="grid items-center gap-12 lg:grid-cols-2">
         <div>
-          <h2 id={headingId} className="text-3xl font-bold tracking-tight text-balance">
+          <h2 id={headingId} className="text-3xl font-extrabold text-balance sm:text-4xl">
             Grow your business with QueueLess
           </h2>
           <p className="mt-4 text-muted">
