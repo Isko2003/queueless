@@ -10,9 +10,10 @@ export function HeroSection() {
         <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-12">
           <h1
             id="hero-heading"
-            className="text-5xl leading-none font-extrabold text-balance sm:text-6xl lg:text-7xl"
+            className="text-5xl leading-none font-extrabold text-balance sm:text-6xl lg:text-6xl"
           >
-            Your Time Matters. Book Smarter.
+            <span className="block">Your Time Matters.</span>{' '}
+            <span className="block">Book Smarter.</span>
           </h1>
           <div>
             <p className="text-lg text-muted">

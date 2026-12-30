@@ -14,7 +14,7 @@ export function Section({ heading, description, className, children, ...props }:
   return (
     <section aria-labelledby={headingId} className={cn('py-12 sm:py-16', className)} {...props}>
       <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
+        <Reveal className="max-w-2xl">
           <div className="max-w-2xl">
             <h2 id={headingId} className="text-3xl font-bold text-balance sm:text-4xl">
               {heading}

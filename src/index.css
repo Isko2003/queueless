@@ -23,6 +23,13 @@
   --color-warning-strong: #6b4700;
   --color-error-strong: #b91c1c;
 
+  --color-tone-clay: #f6e1da;
+  --color-tone-clay-ink: #8e2f1b;
+  --color-tone-iris: #e2e6f3;
+  --color-tone-iris-ink: #2e3f7a;
+  --color-tone-sand: #f5ecd2;
+  --color-tone-sand-ink: #6b4700;
+
   --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', sans-serif;
   --radius-xl: 0.875rem; /* panels: 14px */
 }

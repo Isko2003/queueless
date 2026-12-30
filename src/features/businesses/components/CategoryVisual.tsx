@@ -1,9 +1,19 @@
+import { getBusinessImageUrl } from '@/features/businesses/api'
+import type { CategorySlug } from '@/features/businesses/categories'
+import { CATEGORY_ICONS } from '@/features/businesses/category-icons'
+import { getMonogram, getToneIndex } from '@/features/businesses/monogram'
 import { cn } from '@/lib/cn'
-import type { CategorySlug } from '../categories'
-import { CATEGORY_ICONS } from '../category-icons'
-import { getBusinessImageUrl } from '../api'
+
+const TONES = [
+  'bg-mint text-primary',
+  'bg-tone-clay text-tone-clay-ink',
+  'bg-tone-iris text-tone-iris-ink',
+  'bg-tone-sand text-tone-sand-ink',
+]
 
 interface CategoryVisualProps {
+  name: string
+  slug: string
   categorySlug: CategorySlug
   coverPath: string | null
   logoPath: string | null
@@ -19,32 +29,38 @@ export function CategoryVisual(props: CategoryVisualProps) {
   return (
     <div
       className={cn(
-        'relative flex items-center justify-center overflow-hidden bg-linear-to-br from-primary/15 to-secondary/10',
+        'relative overflow-hidden',
+        TONES[getToneIndex(props.slug, TONES.length)],
         props.className,
       )}
     >
-      {coverUrl ? (
+      {coverUrl && (
         <img
           src={coverUrl}
           alt=""
           loading={props.eager ? 'eager' : 'lazy'}
           className="absolute inset-0 size-full object-cover"
         />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(var(--color-primary)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent)] bg-size-[16px_16px] opacity-30"
+      )}
+      {logoUrl ? (
+        <img
+          src={logoUrl}
+          alt=""
+          className="absolute bottom-3 left-4 size-16 rounded-xl border border-border bg-surface object-cover"
         />
+      ) : (
+        !coverUrl && (
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 left-5 font-display text-6xl leading-none font-extrabold"
+          >
+            {getMonogram(props.name)}
+          </span>
+        )
       )}
-      {(!coverUrl || logoUrl) && (
-        <span className="relative flex size-16 items-center justify-center overflow-hidden rounded-2xl bg-surface shadow-sm">
-          {logoUrl ? (
-            <img src={logoUrl} alt="" className="size-full object-cover" />
-          ) : (
-            <Icon size={32} className="text-primary" />
-          )}
-        </span>
-      )}
+      <span className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-lg bg-surface text-foreground">
+        <Icon size={18} aria-hidden="true" />
+      </span>
     </div>
   )
 }

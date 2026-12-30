@@ -18,6 +18,8 @@ export function BusinessHero({ business }: BusinessHeroProps) {
         categorySlug={business.categorySlug}
         coverPath={business.coverImageUrl}
         logoPath={business.logoUrl}
+        name={business.name}
+        slug={business.slug}
         eager
         className="h-48 rounded-2xl sm:h-56"
       />
