@@ -12,6 +12,7 @@ import { ErrorState } from '@/components/common/ErrorState'
 import { BusinessDetailsSkeleton } from './components/BusinessDetailsSkeleton'
 import { Container } from '@/components/layout/Container'
 import { isoWeekday, todayInTimeZone } from '@/features/bookings/dates'
+import { BusinessReviews } from '@/features/reviews/components/BusinessReviews'
 
 function BusinessDetailsContent({ business }: { business: BusinessDetails }) {
   const servicesHeadingId = useId()
@@ -55,6 +56,7 @@ function BusinessDetailsContent({ business }: { business: BusinessDetails }) {
           </div>
         </section>
       </div>
+      <BusinessReviews businessId={business.id} />
     </>
   )
 }

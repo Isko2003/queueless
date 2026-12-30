@@ -24,8 +24,13 @@ const exploreSchema = z.object({
   query: optionalText,
   location: optionalText,
   category,
-  sort: z.enum(['name', 'newest']).catch('name'),
+  sort: z.enum(['name', 'newest', 'rating']).catch('name'),
   page: z.coerce.number().int().min(1).max(MAX_PAGE).catch(1),
+  minRating: z
+    .literal('4')
+    .transform(() => 4 as const)
+    .optional()
+    .catch(undefined),
 })
 
 export function parseExploreSearch(params: URLSearchParams): ExploreFilters {
@@ -35,6 +40,7 @@ export function parseExploreSearch(params: URLSearchParams): ExploreFilters {
     category: params.get('category'),
     sort: params.get('sort'),
     page: params.get('page'),
+    minRating: params.get('rating') ?? undefined,
   })
 }
 
@@ -45,6 +51,7 @@ export function toSearchParams(filters: ExploreFilters): BusinessSearchParams {
     categorySlug: filters.category,
     sort: filters.sort,
     page: filters.page,
+    minRating: filters.minRating,
     pageSize: EXPLORE_PAGE_SIZE,
   }
 }

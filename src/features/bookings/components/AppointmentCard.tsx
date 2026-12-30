@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { getBookingErrorMessage, getErrorCode } from '../booking-errors'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { ReviewForm } from '@/features/reviews/components/ReviewForm'
 
 interface AppointmentCardProps {
   appointment: Appointment
@@ -93,6 +94,8 @@ export function AppointmentCard({ appointment, now, onCancelled }: AppointmentCa
           Changes need {business?.cancellationNoticeHours} h notice. Please contact the business.
         </p>
       )}
+
+      {status === 'completed' && <ReviewForm appointmentId={appointment.id} />}
 
       <ConfirmDialog
         open={open}

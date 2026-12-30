@@ -18,6 +18,7 @@ import { Link, useNavigate } from 'react-router'
 const SORT_OPTIONS: { value: BusinessSort; label: string }[] = [
   { value: 'name', label: 'Name (A–Z)' },
   { value: 'newest', label: 'Newest first' },
+  { value: 'rating', label: 'Top rated' },
 ]
 
 interface FormValues {
@@ -60,6 +61,7 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
       location: values.location,
       category: values.category,
       sort: values.sort,
+      rating: filters.minRating ? '4' : '',
     })
 
     const filterFromForm = parseExploreSearch(params)
@@ -134,6 +136,27 @@ export function ExploreSearchForm({ filters }: ExploreSearchFormProps) {
             </Link>
           )
         })}
+
+        <Link
+          to={{
+            pathname: ROUTES.explore,
+            search: buildExploreSearch({
+              ...filters,
+              minRating: filters.minRating ? undefined : 4,
+              page: 1,
+            }),
+          }}
+          replace
+          aria-current={filters.minRating ? 'true' : undefined}
+          className={cn(
+            'rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap',
+            filters.minRating
+              ? 'border-primary bg-primary text-primary-foreground'
+              : 'border-border bg-surface',
+          )}
+        >
+          Rated 4+
+        </Link>
       </nav>
 
       <div className="min-h-9">

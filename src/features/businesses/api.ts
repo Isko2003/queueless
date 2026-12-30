@@ -21,6 +21,7 @@ export async function searchBusinesses(
     p_sort: params.sort,
     p_limit: params.pageSize,
     p_offset: (params.page - 1) * params.pageSize,
+    p_min_rating: params.minRating,
   })
   if (error) throw error
   return toSearchResult(data)
