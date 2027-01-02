@@ -31,6 +31,7 @@ React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, React Ho
 - Authorisation lives in Row Level Security, column grants and checked functions.
 - Email uses an outbox with retries and idempotency keys.
 - CI runs lint, tests, a bundle budget and end-to-end tests with accessibility and CSP checks.
+- Database rules are tested with pgTAP against a fresh database in CI.
 
 ## Run locally
 
@@ -52,9 +53,7 @@ Run `supabase/demo-seed.sql` in the SQL editor for demo data. Email also needs t
 
 ## Known limitations
 
-- Reviews and ratings have a database model but no interface.
-- Without a verified domain, email reaches only the provider account owner; password reset works only for team addresses.
-- No email confirmation or CAPTCHA.
+- CAPTCHA is not enabled yet.
 - End-to-end tests use the live demo database.
 - The free database project pauses when idle.
 

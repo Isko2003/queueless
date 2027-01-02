@@ -20,7 +20,7 @@
 
 ## Reminders and expiry
 
-- pg_cron runs run_maintenance every 15 minutes. No client role can execute it.
+- pg_cron runs `run_maintenance` every 15 minutes. No client role can execute it.
 - Confirmed appointments get one reminder per start time, up to 24 hours ahead.
 - Unanswered pending requests are rejected at their start time.
 - Waiting entries expire after their date, or 12 hours after notification. The next person is not notified automatically.
@@ -28,7 +28,10 @@
 
 ## Email
 
-- notifications is the outbox; send-emails (Edge Function) runs every 5 minutes, at most 3 attempts.
-- Protected by x-cron-secret; the secret lives in function secrets and Vault, never in the repository.
-- Without a verified domain Resend only delivers to the account owner.
+- Gmail SMTP is used for both Supabase Auth emails and application notification emails.
+- Auth emails use Supabase Auth custom SMTP settings; application notifications use the `send-emails` Edge Function with Nodemailer.
+- `notifications` is the email outbox. `send-emails` runs every 5 minutes and processes up to 10 pending emails per run, with at most 3 attempts.
+- Delivery is at-least-once: an email may be delivered more than once if SMTP accepts it but the database is not updated successfully afterward.
+- Gmail account sending limits apply. Daily sending limits may affect delivery when usage is high.
+- The function is protected by `x-cron-secret`; the secret lives in function secrets and Vault, never in the repository.
 - No email preferences or unsubscribe yet.
