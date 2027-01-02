@@ -1,3 +1,4 @@
+import nodemailer from 'npm:nodemailer@11.4.1'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { buildEmail } from './email.ts'
 
@@ -35,38 +36,29 @@ Deno.serve(async (request): Promise<Response> => {
 
   let sent = 0
 
+  const transport = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: { user: env('SMTP_USER'), pass: env('SMTP_PASSWORD') },
+  })
+
   for (const item of items) {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env('RESEND_API_KEY')}`,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': `notification/${item.id}`,
-      },
-      body: JSON.stringify({
+    try {
+      await transport.sendMail({
         from: env('EMAIL_FROM'),
-        to: [item.email],
+        to: item.email,
         ...buildEmail(item, env('APP_URL')),
-      }),
-    })
-
-    if (response.ok) {
-      const marked = await supabase.rpc('mark_email_sent', {
-        p_id: item.id,
       })
-
-      if (marked.error) {
-        console.error(`Failed to mark email ${item.id} as sent: ${marked.error.message}`)
-      } else {
-        sent += 1
-      }
-    } else {
-      const errorBody = await response.text()
-
-      console.error(`Email ${item.id} failed with status ${response.status}: ${errorBody}`)
+      const marked = await supabase.rpc('mark_email_sent', { p_id: item.id })
+      if (marked.error) console.error(marked.error.message)
+      else sent += 1
+    } catch (sendError) {
+      // SMTP messages can contain addresses, so only the error type is logged.
+      console.error(
+        `Email ${item.id} failed: ${sendError instanceof Error ? sendError.name : 'unknown'}`,
+      )
     }
-
-    await new Promise((resolve) => setTimeout(resolve, 600))
   }
 
   return Response.json({ claimed: items.length, sent })
